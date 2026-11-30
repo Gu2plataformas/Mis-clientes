@@ -204,7 +204,7 @@
       margin-bottom: 5px;
     }
 
-    .campo input, .buscador input {
+    .campo input, .campo select, .buscador input {
       width: 100%;
       background: var(--bg-input);
       border: 1px solid var(--border);
@@ -215,7 +215,7 @@
       outline: none;
     }
 
-    .campo input:focus, .buscador input:focus {
+    .campo input:focus, .campo select:focus, .buscador input:focus {
       border-color: var(--accent);
     }
 
@@ -388,8 +388,13 @@
           </div>
 
           <div class="campo">
-            <label for="servicio">Servicio (ej. Premium)</label>
-            <input type="text" id="servicio" placeholder="Ej. AURIX TV / Combo" />
+            <label for="servicio">Servicio</label>
+            <select id="servicio" onchange="manejarCambioServicio()">
+              <option value="">Seleccionar servicio...</option>
+              <option value="AURIX TV">AURIX TV</option>
+              <option value="STELLA TV">STELLA TV</option>
+              <option value="__nuevo_servicio__">+ Agregar nuevo servicio...</option>
+            </select>
           </div>
 
           <div class="campo">
@@ -421,8 +426,89 @@
 
   <script>
     const STORAGE_KEY = 'tvdigital_clientes_pc_v1';
+    const SERVICIOS_KEY = 'tvdigital_servicios_pc_v1';
+    // Agregá acá cualquier otro servicio o combo fijo entre comillas simples y separado por coma:
+    const SERVICIOS_BASE = ['AURIX TV', 'STELLA TV'];
+
     let clientes = [];
+    let serviciosDisponibles = [...SERVICIOS_BASE];
     let filtroActual = 'todos';
+
+    function cargarServicios() {
+      let extra = [];
+      try {
+        const raw = localStorage.getItem(SERVICIOS_KEY);
+        if (raw) {
+          const parsed = JSON.parse(raw);
+          if (Array.isArray(parsed)) extra = parsed;
+        }
+      } catch (e) {
+        extra = [];
+      }
+
+      const combinados = [...SERVICIOS_BASE];
+      [...extra, ...clientes.map(c => c.servicio)].forEach(s => {
+        const limpio = String(s || '').trim();
+        if (limpio && !combinados.includes(limpio)) {
+          combinados.push(limpio);
+        }
+      });
+
+      serviciosDisponibles = combinados;
+      renderizarOpcionesServicio();
+    }
+
+    function guardarServiciosExtra() {
+      const extra = serviciosDisponibles.filter(s => !SERVICIOS_BASE.includes(s));
+      localStorage.setItem(SERVICIOS_KEY, JSON.stringify(extra));
+    }
+
+    function renderizarOpcionesServicio(valorSeleccionado = '') {
+      const select = document.getElementById('servicio');
+      if (!select) return;
+
+      const opciones = serviciosDisponibles.map(s =>
+        `<option value="${escaparHTML(s)}">${escaparHTML(s)}</option>`
+      ).join('');
+
+      select.innerHTML = `
+        <option value="">Seleccionar servicio...</option>
+        ${opciones}
+        <option value="__nuevo_servicio__">+ Agregar nuevo servicio...</option>
+      `;
+
+      if (valorSeleccionado) {
+        if (!serviciosDisponibles.includes(valorSeleccionado)) {
+          serviciosDisponibles.push(valorSeleccionado);
+          guardarServiciosExtra();
+          renderizarOpcionesServicio(valorSeleccionado);
+          return;
+        }
+        select.value = valorSeleccionado;
+      } else {
+        select.value = '';
+      }
+    }
+
+    function manejarCambioServicio() {
+      const select = document.getElementById('servicio');
+      if (select.value !== '__nuevo_servicio__') return;
+
+      const nombreNuevo = prompt('Escribí el nombre del nuevo servicio o combo:');
+      const limpio = String(nombreNuevo || '').trim();
+
+      if (!limpio) {
+        select.value = '';
+        return;
+      }
+
+      if (!serviciosDisponibles.includes(limpio)) {
+        serviciosDisponibles.push(limpio);
+        guardarServiciosExtra();
+      }
+
+      renderizarOpcionesServicio(limpio);
+    }
 
     function iniciarEnCero() {
       try {
@@ -574,10 +660,13 @@
     function guardarCliente(event) {
       event.preventDefault();
       const editIdx = document.getElementById('editIndex').value;
+      const servicioSel = document.getElementById('servicio').value;
+      const servicioFinal = servicioSel === '__nuevo_servicio__' ? '' : servicioSel.trim();
+
       const nuevo = {
         nombre: document.getElementById('nombre').value.trim(),
         usuario: document.getElementById('usuario').value.trim(),
-        servicio: document.getElementById('servicio').value.trim(),
+        servicio: servicioFinal,
         vencimiento: document.getElementById('vencimiento').value,
         whatsapp: document.getElementById('whatsapp').value.trim()
       };
@@ -601,7 +690,7 @@
       document.getElementById('editIndex').value = String(idx);
       document.getElementById('nombre').value = c.nombre || '';
       document.getElementById('usuario').value = c.usuario || '';
-      document.getElementById('servicio').value = c.servicio || '';
+      renderizarOpcionesServicio(c.servicio || '');
       document.getElementById('vencimiento').value = c.vencimiento || '';
       document.getElementById('whatsapp').value = c.whatsapp || '';
       document.getElementById('titulo-formulario').textContent = 'Editar cliente';
@@ -612,6 +701,7 @@
     function limpiarFormulario() {
       document.getElementById('formCliente').reset();
       document.getElementById('editIndex').value = '';
+      renderizarOpcionesServicio('');
       document.getElementById('titulo-formulario').textContent = 'Agregar nuevo cliente';
       document.getElementById('btnGuardar').textContent = 'Guardar Cliente';
     }
@@ -698,6 +788,7 @@
           }));
 
           persistirLocal();
+          cargarServicios();
           renderizar();
           alert(`Se cargaron ${clientes.length} clientes.`);
         } catch (err) {
@@ -710,6 +801,7 @@
     }
 
     iniciarEnCero();
+    cargarServicios();
     renderizar();
   </script>
 </body>
