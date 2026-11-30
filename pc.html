@@ -1,291 +1,716 @@
 <!DOCTYPE html>
 <html lang="es">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
-<title>GU2 - Mis Clientes</title>
-<style>
-* { box-sizing: border-box; margin: 0; padding: 0; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; }
-body { background-color: #0f172a; color: white; padding: 15px; display: flex; justify-content: center; }
-.box { width: 100%; max-width: 450px; background: #1e293b; padding: 20px; border-radius: 16px; box-shadow: 0 10px 25px rgba(0,0,0,0.4); }
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>TV Digital - Mis Clientes (PC)</title>
+  <style>
+    :root {
+      --bg-main: #0b0f19;
+      --bg-panel: #111623;
+      --bg-input: #171e30;
+      --border: #25304a;
+      --text-main: #f8fafc;
+      --text-muted: #94a3b8;
+      --accent: #0ea5e9;
+      --accent-hover: #0284c7;
+      --verde-bg: rgba(16, 185, 129, 0.12);
+      --verde-borde: rgba(16, 185, 129, 0.42);
+      --verde-texto: #6ee7b7;
+      --amarillo-bg: rgba(245, 158, 11, 0.12);
+      --amarillo-borde: rgba(245, 158, 11, 0.42);
+      --amarillo-texto: #fcd34d;
+      --rojo-bg: rgba(239, 68, 68, 0.12);
+      --rojo-borde: rgba(239, 68, 68, 0.42);
+      --rojo-texto: #fca5a5;
+    }
 
-/* Encabezado */
-.header-container {display: flex; justify-content: space-between; align-items: flex-start; margin-bottom: 20px; padding-bottom: 10px; border-bottom: 2px solid #0284c7; }
-.header-left {display: flex; flex-direction: column; align-items: flex-start; gap: 5px; }
-.app-logo {max-width: 150px; max-height: 70px; object-fit: contain; }
-h1 {font-size: 1.8rem; color: #ffffff; font-weight: 800; }
-.header-right {display: flex; flex-direction: column; gap: 8px; }
-.btn-top-backup {padding: 8px 12px; border-radius: 8px; font-weight: bold; font-size: 0.8rem; color: white; border: none; cursor: pointer; text-align: center; box-shadow: 0 2px 5px rgba(0,0,0,0.3); transition: transform 0.1s; }
-.btn-top-backup:active { transform: scale(0.95); }
-.btn-descargar { background-color: #00b029; }
-.btn-cargar { background-color: #ff9900; display: block; text-align: center; }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
 
-/* Formulario y Ajustes de Teclado Táctil */
-.form-card { background: #0f172a; padding: 15px; border-radius: 12px; margin-bottom: 20px; border: 1px solid #334155; }
-.form-card h2 { font-size: 1rem; margin-bottom: 10px; color: #94a3b8; }
-input, select {width: 100%; padding: 12px; margin-bottom: 10px; border-radius: 8px; border: 1px solid #334155; background: #1e293b; color: white; font-size: 16px !important; /* Fuerza 16px para evitar bloqueo de zoom */ outline: none; touch-action: manipulation; /* Desbloquea la respuesta táctil en móviles */ }
-input:focus { border-color: #38bdf8; }
-button { width: 100%; padding: 12px; border: none; border-radius: 8px; font-weight: bold; cursor: pointer; color: white; font-size: 14px; transition: 0.2s; }
-.btn-add { background-color: #0284c7; margin-top: 5px; }
-.btn-cancel { background-color: #64748b; margin-top: 5px; display: none; }
-.search-box { margin-bottom: 15px; }
-.search-box input { background: #0f172a; border-color: #38bdf8; font-size: 16px !important; }
-.counter-box { text-align: center; color: #94a3b8; font-size: 0.85rem; margin-top: -5px; margin-bottom: 15px; }
-ul { list-style: none; display: grid; grid-template-columns: 1fr; gap: 10px; }
-.client-card { background: #334155; padding: 12px 15px; border-radius: 10px; margin-bottom: 0; display: flex; flex-direction: column; gap: 6px; position: relative; border-left: 6px solid #94a3b8; }
-.status-active { border-left-color: #22c55e !important; }
-.status-warning { border-left-color: #f59e0b !important; }
-.status-expired { border-left-color: #ef4444 !important; }
-.status-tag { display: inline-block; padding: 3px 8px; border-radius: 6px; font-size: 0.75rem; font-weight: bold; width: fit-content; margin-bottom: 4px; }
-.tag-active { background: rgba(34, 197, 94, 0.2); color: #4ade80; }
-.tag-warning { background: rgba(245, 158, 11, 0.2); color: #fbbf24; }
-.tag-expired { background: rgba(239, 68, 68, 0.2); color: #f87171; }
-.client-title { font-weight: bold; font-size: 1.1rem; color: #f8fafc; }
-.client-info { font-size: 0.85rem; color: #cbd5e1; }
-.client-actions { display: flex; gap: 6px; margin-top: auto; padding-top: 8px; flex-wrap: wrap; }
-.btn-sm { width: auto; padding: 6px 10px; font-size: 12px; flex: 1; text-align: center; text-decoration: none; display: inline-block; border-radius: 6px; border: none; font-weight: bold; cursor: pointer; }
-.btn-renew { background: #0284c7; color: white; }
-.btn-edit { background: #f59e0b; color: white; }
-.btn-del { background: #ef4444; color: white; }
-.btn-wsp { background: #22c55e; color: white; }
-input[type="file"] { display: none; }
+    body {
+      font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      background-color: var(--bg-main);
+      color: var(--text-main);
+      padding: 24px;
+      line-height: 1.45;
+    }
 
-/* Vista adaptada para PC */
-@media (min-width: 768px) {
-  body { padding: 24px; }
-  .box { max-width: 1100px; padding: 28px; }
-  .header-right { flex-direction: row; align-items: center; }
-  .btn-top-backup { width: auto; padding: 10px 16px; }
-  .form-card { padding: 20px; }
-  .form-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; }
-  .form-grid input { margin-bottom: 0; }
-  .form-buttons { display: flex; gap: 10px; margin-top: 12px; }
-  .form-buttons button { margin-top: 0; }
-  ul { grid-template-columns: repeat(2, 1fr); gap: 14px; }
-}
+    .contenedor {
+      max-width: 1320px;
+      margin: 0 auto;
+    }
 
-@media (min-width: 1120px) {
-  ul { grid-template-columns: repeat(3, 1fr); }
-}
-</style>
+    /* Encabezado */
+    .header {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      background: var(--bg-panel);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 16px 20px;
+      margin-bottom: 20px;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+    }
+
+    .brand img {
+      height: 44px;
+      width: auto;
+      border-radius: 8px;
+      object-fit: contain;
+    }
+
+    .brand h1 {
+      font-size: 22px;
+      font-weight: 700;
+    }
+
+    .brand span {
+      font-size: 13px;
+      color: var(--text-muted);
+    }
+
+    .header-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      align-items: center;
+    }
+
+    button, .btn-link {
+      border: none;
+      border-radius: 10px;
+      padding: 10px 14px;
+      font-size: 14px;
+      font-weight: 600;
+      cursor: pointer;
+      color: #fff;
+      text-decoration: none;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      transition: opacity 0.15s ease, transform 0.1s ease, background-color 0.15s ease;
+    }
+
+    button:active { transform: scale(0.98); }
+
+    .btn-descargar { background: #10b981; }
+    .btn-cargar { background: #f59e0b; color: #111827; }
+    .btn-celu { background: #1e293b; border: 1px solid var(--border); color: var(--text-main); }
+    .btn-guardar { background: var(--accent); width: 100%; padding: 12px; }
+    .btn-guardar:hover { background: var(--accent-hover); }
+
+    /* Tarjetas de resumen con tonos y filtro */
+    .resumen-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 14px;
+      margin-bottom: 22px;
+    }
+
+    .stat-card {
+      text-align: left;
+      border-radius: 14px;
+      padding: 16px 18px;
+      display: flex;
+      align-items: center;
+      justify-content: flex-start;
+      min-height: 68px;
+      transition: transform 0.12s ease, box-shadow 0.15s ease, border-color 0.15s ease;
+    }
+
+    .stat-linea {
+      font-size: 18px;
+      font-weight: 600;
+      line-height: 1.2;
+    }
+
+    .stat-linea strong {
+      font-size: 24px;
+      font-weight: 800;
+      margin-left: 4px;
+    }
+
+    .tono-neutro {
+      background: var(--bg-panel);
+      border: 1.5px solid var(--border);
+      color: var(--text-main);
+    }
+
+    .tono-verde {
+      background: var(--verde-bg);
+      border: 1.5px solid var(--verde-borde);
+      color: var(--verde-texto);
+    }
+
+    .tono-amarillo {
+      background: var(--amarillo-bg);
+      border: 1.5px solid var(--amarillo-borde);
+      color: var(--amarillo-texto);
+    }
+
+    .tono-rojo {
+      background: var(--rojo-bg);
+      border: 1.5px solid var(--rojo-borde);
+      color: var(--rojo-texto);
+    }
+
+    .stat-card.activa {
+      box-shadow: 0 0 0 2px rgba(255, 255, 255, 0.25);
+      transform: translateY(-2px);
+    }
+
+    .tono-verde.activa { border-color: #34d399; }
+    .tono-amarillo.activa { border-color: #fbbf24; }
+    .tono-rojo.activa { border-color: #f87171; }
+    .tono-neutro.activa { border-color: #94a3b8; }
+
+    /* Layout 2 columnas para PC */
+    .layout-pc {
+      display: grid;
+      grid-template-columns: 350px 1fr;
+      gap: 20px;
+      align-items: start;
+    }
+
+    .panel {
+      background: var(--bg-panel);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 20px;
+    }
+
+    .panel h2 {
+      font-size: 18px;
+      margin-bottom: 14px;
+    }
+
+    .campo {
+      margin-bottom: 12px;
+    }
+
+    .campo label {
+      display: block;
+      font-size: 13px;
+      color: var(--text-muted);
+      margin-bottom: 5px;
+    }
+
+    .campo input, .buscador input {
+      width: 100%;
+      background: var(--bg-input);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 11px 13px;
+      color: var(--text-main);
+      font-size: 14px;
+      outline: none;
+    }
+
+    .campo input:focus, .buscador input:focus {
+      border-color: var(--accent);
+    }
+
+    .barra-superior-lista {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 16px;
+    }
+
+    .buscador {
+      flex: 1;
+      min-width: 240px;
+    }
+
+    .filtro-info {
+      font-size: 15px;
+      font-weight: 700;
+      color: var(--text-main);
+      background: var(--bg-input);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 8px 14px;
+    }
+
+    /* Grilla de tarjetas de clientes en PC */
+    .clientes-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(290px, 1fr));
+      gap: 14px;
+    }
+
+    .cliente-card {
+      background: var(--bg-input);
+      border: 1px solid var(--border);
+      border-left-width: 5px;
+      border-radius: 14px;
+      padding: 15px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    .cliente-card.estado-activos { border-left-color: #10b981; }
+    .cliente-card.estado-por-vencer { border-left-color: #f59e0b; }
+    .cliente-card.estado-vencidos { border-left-color: #ef4444; }
+
+    .cliente-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 8px;
+    }
+
+    .cliente-nombre {
+      font-size: 16px;
+      font-weight: 700;
+      word-break: break-word;
+    }
+
+    .badge {
+      font-size: 11px;
+      font-weight: 700;
+      padding: 4px 8px;
+      border-radius: 999px;
+      white-space: nowrap;
+      text-transform: uppercase;
+    }
+
+    .badge-activos { background: var(--verde-bg); color: var(--verde-texto); }
+    .badge-por-vencer { background: var(--amarillo-bg); color: var(--amarillo-texto); }
+    .badge-vencidos { background: var(--rojo-bg); color: var(--rojo-texto); }
+
+    .cliente-meta {
+      font-size: 13px;
+      color: var(--text-muted);
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+    }
+
+    .cliente-acciones {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .cliente-acciones button {
+      padding: 7px 10px;
+      font-size: 12px;
+      flex: 1;
+      min-width: 64px;
+    }
+
+    .btn-30d { background: #2563eb; }
+    .btn-wa { background: #16a34a; }
+    .btn-editar { background: #d97706; color: #111827; }
+    .btn-eliminar { background: #dc2626; }
+
+    .vacio {
+      grid-column: 1 / -1;
+      text-align: center;
+      padding: 40px 20px;
+      color: var(--text-muted);
+      background: var(--bg-input);
+      border: 1px dashed var(--border);
+      border-radius: 14px;
+    }
+
+    @media (max-width: 960px) {
+      .resumen-grid { grid-template-columns: repeat(2, 1fr); }
+      .layout-pc { grid-template-columns: 1fr; }
+    }
+  </style>
 </head>
 <body>
-<div class="box">
-  <!-- Encabezado con Logo, Título y Botones de Backup arriba -->
-  <div class="header-container">
-    <div class="header-left">
-      <img src="LogoTvDigital1.png" alt="TV Digital Logo" class="app-logo">
-      <h1>Mis Clientes</h1>
-    </div>
-    <div class="header-right">
-      <button type="button" class="btn-top-backup btn-descargar" onclick="exportData()">Descargar Backup</button>
-      <label class="btn-top-backup btn-cargar">
-        Cargar Backup
-        <input type="file" id="fileInput" onchange="importData(event)">
-      </label>
-    </div>
+  <div class="contenedor">
+    <header class="header">
+      <div class="brand">
+        <img src="LogoTvDigital1.png" alt="TV Digital" onerror="this.style.display='none'" />
+        <div>
+          <h1>Mis Clientes</h1>
+          <span>Panel PC · Inicia en 0 en dispositivos nuevos</span>
+        </div>
+      </div>
+
+      <div class="header-actions">
+        <button type="button" class="btn-descargar" onclick="descargarBackup()">Descargar Backup</button>
+        <button type="button" class="btn-cargar" onclick="document.getElementById('inputBackup').click()">Cargar Backup</button>
+        <input type="file" id="inputBackup" accept=".json,application/json" style="display:none" onchange="cargarBackup(event)" />
+        <a href="./" class="btn-link btn-celu">Versión Celular</a>
+      </div>
+    </header>
+
+    <section class="resumen-grid" aria-label="Resumen de clientes">
+      <button type="button" class="stat-card tono-neutro activa" data-filtro="todos" onclick="seleccionarFiltro('todos')">
+        <span class="stat-linea">Clientes: <strong id="total-clientes">0</strong></span>
+      </button>
+
+      <button type="button" class="stat-card tono-verde" data-filtro="activos" onclick="seleccionarFiltro('activos')">
+        <span class="stat-linea">Activos: <strong id="clientes-activos">0</strong></span>
+      </button>
+
+      <button type="button" class="stat-card tono-amarillo" data-filtro="por-vencer" onclick="seleccionarFiltro('por-vencer')">
+        <span class="stat-linea">Por vencer: <strong id="clientes-por-vencer">0</strong></span>
+      </button>
+
+      <button type="button" class="stat-card tono-rojo" data-filtro="vencidos" onclick="seleccionarFiltro('vencidos')">
+        <span class="stat-linea">Vencidos: <strong id="clientes-vencidos">0</strong></span>
+      </button>
+    </section>
+
+    <main class="layout-pc">
+      <aside class="panel">
+        <h2 id="titulo-formulario">Agregar nuevo cliente</h2>
+        <form id="formCliente" onsubmit="guardarCliente(event)">
+          <input type="hidden" id="editIndex" value="" />
+
+          <div class="campo">
+            <label for="nombre">Nombre completo *</label>
+            <input type="text" id="nombre" required placeholder="Ej. Juan Pérez" />
+          </div>
+
+          <div class="campo">
+            <label for="usuario">Usuario</label>
+            <input type="text" id="usuario" placeholder="Ej. usuario@u2.com" />
+          </div>
+
+          <div class="campo">
+            <label for="servicio">Servicio (ej. Premium)</label>
+            <input type="text" id="servicio" placeholder="Ej. AURIX TV / Combo" />
+          </div>
+
+          <div class="campo">
+            <label for="vencimiento">Fecha de vencimiento *</label>
+            <input type="date" id="vencimiento" required />
+          </div>
+
+          <div class="campo">
+            <label for="whatsapp">WhatsApp (ej. 549343...)</label>
+            <input type="text" id="whatsapp" placeholder="549343..." />
+          </div>
+
+          <button type="submit" class="btn-guardar" id="btnGuardar">Guardar Cliente</button>
+        </form>
+      </aside>
+
+      <section class="panel">
+        <div class="barra-superior-lista">
+          <div class="buscador">
+            <input type="search" id="buscador" placeholder="Buscar cliente por nombre, usuario o servicio..." oninput="renderizar()" />
+          </div>
+          <div class="filtro-info" id="filtroInfo">Clientes: 0</div>
+        </div>
+
+        <div class="clientes-grid" id="listaClientes"></div>
+      </section>
+    </main>
   </div>
 
-  <!-- Formulario Agregar / Editar Cliente -->
-  <div class="form-card">
-    <h2 id="formTitle">Agregar nuevo cliente</h2>
-    <input type="hidden" id="editIndex" value="-1">
-    <div class="form-grid">
-      <input type="text" id="inputName" placeholder="Nombre completo *" required autocomplete="off" readonly onfocus="this.removeAttribute('readonly');">
-      <input type="text" id="inputUser" placeholder="Usuario" autocomplete="off" readonly onfocus="this.removeAttribute('readonly');">
-      <input type="text" id="inputService" placeholder="Servicio (ej. Premium)" autocomplete="off" readonly onfocus="this.removeAttribute('readonly');">
-      <input type="date" id="inputDate" placeholder="Fecha Vencimiento">
-      <input type="tel" id="inputWsp" placeholder="WhatsApp (ej. 549343...)" inputmode="numeric" autocomplete="off" readonly onfocus="this.removeAttribute('readonly');">
-    </div>
-    <div class="form-buttons">
-      <button type="button" class="btn-add" id="btnSubmit" onclick="saveClient()">Guardar Cliente</button>
-      <button type="button" class="btn-cancel" id="btnCancel" onclick="resetForm()">Cancelar Edición</button>
-    </div>
-  </div>
+  <script>
+    const STORAGE_KEY = 'tvdigital_clientes_pc_v1';
+    let clientes = [];
+    let filtroActual = 'todos';
 
-  <!-- Búsqueda y Contador -->
-  <div class="search-box">
-    <input type="text" id="searchInput" placeholder="🔍 Buscar cliente por nombre o usuario..." oninput="render()" autocomplete="off" readonly onfocus="this.removeAttribute('readonly');">
-    <div id="counter" class="counter-box"></div>
-  </div>
-
-  <!-- Lista de Clientes -->
-  <ul id="list"></ul>
-</div>
-
-<script>
-const initialClients = [];
-let stored = localStorage.getItem('gu2_full_clients');
-let clients = stored ? JSON.parse(stored) : initialClients;
-
-function getStatus(dateString) {
-  if (!dateString) return { class: '', tagClass: '', text: 'Sin Fecha', type: 'none' };
-  const today = new Date();
-  today.setHours(0, 0, 0, 0);
-  const parts = dateString.split('-');
-  const expDate = new Date(parts[0], parts[1] - 1, parts[2]);
-  const diffTime = expDate - today;
-  const diffDays = Math.ceil(diffTime / (1000 * 60 * 60 * 24));
-  if (diffDays < 0) return { class: 'status-expired', tagClass: 'tag-expired', text: '🔴 VENCIDO', type: 'expired' };
-  if (diffDays <= 2) return { class: 'status-warning', tagClass: 'tag-warning', text: '🟡 POR VENCER', type: 'warning' };
-  return { class: 'status-active', tagClass: 'tag-active', text: '🟢 ACTIVO', type: 'active' };
-}
-
-function getWspMessage(c, status) {
-  const serviceName = c.service ? ` de ${c.service}` : '';
-  const dateInfo = c.date ? ` (${c.date})` : '';
-  if (status.type === 'expired') {
-    return encodeURIComponent(`¡Hola ${c.name}! ¿Cómo estás? Te escribo porque tu servicio${serviceName} llegó a su fecha de vencimiento${dateInfo}. Cuando quieras renovarlo para seguir mirando sin cortes, avisame por acá y lo dejamos listo. ¡Saludos!`);
-  }
-  if (status.type === 'warning') {
-    return encodeURIComponent(`¡Hola ${c.name}! ¿Todo bien? Te paso un recordatorio amable de que tu servicio${serviceName} está próximo a vencer${dateInfo}. Si querés renovarlo para mantenerlo activo, escribime cuando puedas. ¡Un saludo!`);
-  }
-  return encodeURIComponent(`¡Hola ${c.name}! ¿Cómo andás? Gracias por elegirnos y usar nuestro servicio${serviceName}. Cualquier consulta estoy a disposición.`);
-}
-
-function renewClient(index) {
-  const c = clients[index];
-  let baseDate;
-  if (c.date) {
-    const parts = c.date.split('-');
-    baseDate = new Date(parts[0], parts[1] - 1, parts[2]);
-    const today = new Date();
-    today.setHours(0, 0, 0, 0);
-    if (baseDate < today) baseDate = today;
-  } else {
-    baseDate = new Date();
-  }
-  baseDate.setDate(baseDate.getDate() + 30);
-  const year = baseDate.getFullYear();
-  const month = String(baseDate.getMonth() + 1).padStart(2, '0');
-  const day = String(baseDate.getDate()).padStart(2, '0');
-  c.date = `${year}-${month}-${day}`;
-  render();
-}
-
-function render() {
-  const list = document.getElementById('list');
-  const counter = document.getElementById('counter');
-  const filter = document.getElementById('searchInput').value.toLowerCase();
-  const sortedClients = [...clients].sort((a, b) => {
-    if (!a.date) return 1;
-    if (!b.date) return -1;
-    return new Date(a.date) - new Date(b.date);
-  });
-  list.innerHTML = '';
-  sortedClients.forEach((c) => {
-    const matchesName = c.name && c.name.toLowerCase().includes(filter);
-    const matchesUser = c.user && c.user.toLowerCase().includes(filter);
-    if (matchesName || matchesUser) {
-      const originalIndex = clients.indexOf(c);
-      const status = getStatus(c.date);
-      const li = document.createElement('li');
-      li.className = `client-card ${status.class}`;
-      let wspBtn = '';
-      if (c.wsp) {
-        const wspUrl = `https://wa.me/${c.wsp.replace(/[^0-9]/g, '')}?text=${getWspMessage(c, status)}`;
-        wspBtn = `<a href="${wspUrl}" target="_blank" class="btn-sm btn-wsp">WhatsApp</a>`;
+    function iniciarEnCero() {
+      try {
+        const raw = localStorage.getItem(STORAGE_KEY);
+        if (!raw) {
+          clientes = [];
+          return;
+        }
+        const parsed = JSON.parse(raw);
+        clientes = Array.isArray(parsed) ? parsed : [];
+      } catch (e) {
+        clientes = [];
       }
-      let userHtml = c.user ? `<div class="client-info">👤 <b>Usuario:</b> ${c.user}</div>` : '';
-      li.innerHTML = `
-        <div style="display:flex; justify-content:space-between; align-items:center;">
-          <div class="client-title">${c.name}</div>
-          <span class="status-tag ${status.tagClass}">${status.text}</span>
-        </div>
-        ${userHtml}
-        <div class="client-info">📺 <b>Servicio:</b> ${c.service || 'N/A'}</div>
-        <div class="client-info">📅 <b>Vence:</b> ${c.date || 'N/A'}</div>
-        <div class="client-actions">
-          <button class="btn-sm btn-renew" onclick="renewClient(${originalIndex})">➕ 30d</button>
-          ${wspBtn}
-          <button class="btn-sm btn-edit" onclick="editClient(${originalIndex})">Editar</button>
-          <button class="btn-sm btn-del" onclick="delClient(${originalIndex})">Eliminar</button>
-        </div>
-      `;
-      list.appendChild(li);
     }
-  });
-  counter.innerText = `Total de clientes: ${clients.length}`;
-  localStorage.setItem('gu2_full_clients', JSON.stringify(clients));
-}
 
-function saveClient() {
-  const name = document.getElementById('inputName').value.trim();
-  const user = document.getElementById('inputUser').value.trim();
-  const service = document.getElementById('inputService').value.trim();
-  const date = document.getElementById('inputDate').value;
-  const wsp = document.getElementById('inputWsp').value.trim();
-  const editIndex = parseInt(document.getElementById('editIndex').value);
-  if (!name) { alert('Por favor, ingresá el nombre.'); return; }
-  const clientData = { name, user, service, date, wsp };
-  if (editIndex === -1) { clients.push(clientData); } else { clients[editIndex] = clientData; }
-  resetForm();
-  render();
-}
+    function persistirLocal() {
+      localStorage.setItem(STORAGE_KEY, JSON.stringify(clientes));
+    }
 
-function editClient(index) {
-  const c = clients[index];
-  document.getElementById('inputName').value = c.name;
-  document.getElementById('inputUser').value = c.user || '';
-  document.getElementById('inputService').value = c.service || '';
-  document.getElementById('inputDate').value = c.date || '';
-  document.getElementById('inputWsp').value = c.wsp || '';
-  document.getElementById('editIndex').value = index;
-  document.getElementById('formTitle').innerText = 'Editando a: ' + c.name;
-  document.getElementById('btnSubmit').innerText = 'Guardar Cambios';
-  document.getElementById('btnCancel').style.display = 'block';
-  window.scrollTo({ top: 0, behavior: 'smooth' });
-}
+    function obtenerEstado(fechaStr) {
+      if (!fechaStr) return 'vencidos';
+      const hoy = new Date();
+      hoy.setHours(0, 0, 0, 0);
 
-function resetForm() {
-  document.getElementById('inputName').value = '';
-  document.getElementById('inputUser').value = '';
-  document.getElementById('inputService').value = '';
-  document.getElementById('inputDate').value = '';
-  document.getElementById('inputWsp').value = '';
-  document.getElementById('editIndex').value = '-1';
-  document.getElementById('formTitle').innerText = 'Agregar nuevo cliente';
-  document.getElementById('btnSubmit').innerText = 'Guardar Cliente';
-  document.getElementById('btnCancel').style.display = 'none';
-}
+      const partes = String(fechaStr).split('-');
+      if (partes.length !== 3) return 'vencidos';
+      const venc = new Date(Number(partes[0]), Number(partes[1]) - 1, Number(partes[2]));
+      venc.setHours(0, 0, 0, 0);
 
-function delClient(index) {
-  if (confirm('¿Eliminar a ' + clients[index].name + '?')) { clients.splice(index, 1); render(); }
-}
+      const diffDias = Math.round((venc - hoy) / (1000 * 60 * 60 * 24));
+      if (diffDias < 0) return 'vencidos';
+      if (diffDias <= 7) return 'por-vencer';
+      return 'activos';
+    }
 
-function exportData() {
-  const dataStr = "data:text/json;charset=utf-8," + encodeURIComponent(JSON.stringify(clients, null, 2));
-  const a = document.createElement('a');
-  a.href = dataStr;
-  a.download = "mis_clientes_backup.json";
-  a.click();
-}
+    function etiquetaEstado(estado) {
+      if (estado === 'por-vencer') return 'Por vencer';
+      if (estado === 'vencidos') return 'Vencido';
+      return 'Activo';
+    }
 
-function importData(event) {
-  const file = event.target.files[0];
-  if (!file) return;
-  const reader = new FileReader();
-  reader.onload = function(e) {
-    try {
-      let rawText = e.target.result.trim();
-      if (rawText.charCodeAt(0) === 0xFEFF) { rawText = rawText.substr(1); }
-      const parsedData = JSON.parse(rawText);
-      if (Array.isArray(parsedData)) {
-        clients = parsedData;
-        render();
-        alert('¡' + clients.length + ' clientes cargados con éxito!');
+    function actualizarContadores() {
+      let activos = 0;
+      let porVencer = 0;
+      let vencidos = 0;
+
+      clientes.forEach(c => {
+        const est = obtenerEstado(c.vencimiento);
+        if (est === 'vencidos') {
+          vencidos++;
+        } else if (est === 'por-vencer') {
+          porVencer++;
+          activos++;
+        } else {
+          activos++;
+        }
+      });
+
+      document.getElementById('total-clientes').textContent = clientes.length;
+      document.getElementById('clientes-activos').textContent = activos;
+      document.getElementById('clientes-por-vencer').textContent = porVencer;
+      document.getElementById('clientes-vencidos').textContent = vencidos;
+    }
+
+    function seleccionarFiltro(nuevoFiltro) {
+      if (filtroActual === nuevoFiltro && nuevoFiltro !== 'todos') {
+        filtroActual = 'todos';
       } else {
-        alert('El archivo no contiene una lista válida de clientes.');
+        filtroActual = nuevoFiltro;
       }
-    } catch(err) {
-      alert('Archivo no válido. Asegurate de seleccionar un archivo .json correcto.');
-    }
-    document.getElementById('fileInput').value = '';
-  };
-  reader.readAsText(file);
-}
 
-render();
-</script>
+      document.querySelectorAll('.stat-card').forEach(card => {
+        card.classList.toggle('activa', card.dataset.filtro === filtroActual);
+      });
+
+      renderizar();
+    }
+
+    function escaparHTML(str) {
+      return String(str || '').replace(/[&<>"']/g, m => ({
+        '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;'
+      }[m]));
+    }
+
+    function renderizar() {
+      actualizarContadores();
+
+      const consulta = (document.getElementById('buscador').value || '').trim().toLowerCase();
+      const contenedor = document.getElementById('listaClientes');
+
+      const filtrados = clientes.map((c, idx) => ({ cliente: c, idx }))
+        .filter(({ cliente }) => {
+          const est = obtenerEstado(cliente.vencimiento);
+          if (filtroActual === 'activos' && est === 'vencidos') return false;
+          if (filtroActual === 'por-vencer' && est !== 'por-vencer') return false;
+          if (filtroActual === 'vencidos' && est !== 'vencidos') return false;
+
+          if (!consulta) return true;
+          const texto = [cliente.nombre, cliente.usuario, cliente.servicio, cliente.whatsapp]
+            .join(' ').toLowerCase();
+          return texto.includes(consulta);
+        });
+
+      const etiquetas = {
+        'todos': 'Clientes',
+        'activos': 'Activos',
+        'por-vencer': 'Por vencer',
+        'vencidos': 'Vencidos'
+      };
+      const tituloActual = etiquetas[filtroActual] || 'Clientes';
+      document.getElementById('filtroInfo').textContent = `${tituloActual}: ${filtrados.length}`;
+
+      if (filtrados.length === 0) {
+        contenedor.innerHTML = `<div class="vacio">No hay clientes para mostrar en esta vista.<br>Podés agregar uno a la izquierda o tocar "Cargar Backup".</div>`;
+        return;
+      }
+
+      contenedor.innerHTML = filtrados.map(({ cliente, idx }) => {
+        const est = obtenerEstado(cliente.vencimiento);
+        const telLimpio = String(cliente.whatsapp || '').replace(/\D/g, '');
+        const waBtn = telLimpio
+          ? `<button type="button" class="btn-wa" onclick="abrirWhatsApp(${idx})">WhatsApp</button>`
+          : '';
+
+        return `
+          <article class="cliente-card estado-${est}">
+            <div>
+              <div class="cliente-top">
+                <div class="cliente-nombre">${escaparHTML(cliente.nombre)}</div>
+                <span class="badge badge-${est}">${etiquetaEstado(est)}</span>
+              </div>
+              <div class="cliente-meta" style="margin-top:8px">
+                <div>Usuario: <strong>${escaparHTML(cliente.usuario || 'N/A')}</strong></div>
+                <div>Servicio: <strong>${escaparHTML(cliente.servicio || 'N/A')}</strong></div>
+                <div>Vence: <strong>${escaparHTML(cliente.vencimiento || 'Sin fecha')}</strong></div>
+              </div>
+            </div>
+            <div class="cliente-acciones">
+              <button type="button" class="btn-30d" onclick="sumar30Dias(${idx})">+30d</button>
+              ${waBtn}
+              <button type="button" class="btn-editar" onclick="editarCliente(${idx})">Editar</button>
+              <button type="button" class="btn-eliminar" onclick="eliminarCliente(${idx})">Eliminar</button>
+            </div>
+          </article>
+        `;
+      }).join('');
+    }
+
+    function guardarCliente(event) {
+      event.preventDefault();
+      const editIdx = document.getElementById('editIndex').value;
+      const nuevo = {
+        nombre: document.getElementById('nombre').value.trim(),
+        usuario: document.getElementById('usuario').value.trim(),
+        servicio: document.getElementById('servicio').value.trim(),
+        vencimiento: document.getElementById('vencimiento').value,
+        whatsapp: document.getElementById('whatsapp').value.trim()
+      };
+
+      if (!nuevo.nombre || !nuevo.vencimiento) return;
+
+      if (editIdx !== '' && clientes[Number(editIdx)]) {
+        clientes[Number(editIdx)] = nuevo;
+      } else {
+        clientes.unshift(nuevo);
+      }
+
+      persistirLocal();
+      limpiarFormulario();
+      renderizar();
+    }
+
+    function editarCliente(idx) {
+      const c = clientes[idx];
+      if (!c) return;
+      document.getElementById('editIndex').value = String(idx);
+      document.getElementById('nombre').value = c.nombre || '';
+      document.getElementById('usuario').value = c.usuario || '';
+      document.getElementById('servicio').value = c.servicio || '';
+      document.getElementById('vencimiento').value = c.vencimiento || '';
+      document.getElementById('whatsapp').value = c.whatsapp || '';
+      document.getElementById('titulo-formulario').textContent = 'Editar cliente';
+      document.getElementById('btnGuardar').textContent = 'Actualizar Cliente';
+      document.getElementById('nombre').focus();
+    }
+
+    function limpiarFormulario() {
+      document.getElementById('formCliente').reset();
+      document.getElementById('editIndex').value = '';
+      document.getElementById('titulo-formulario').textContent = 'Agregar nuevo cliente';
+      document.getElementById('btnGuardar').textContent = 'Guardar Cliente';
+    }
+
+    function sumar30Dias(idx) {
+      const c = clientes[idx];
+      if (!c) return;
+
+      const hoy = new Date();
+      hoy.setHours(0, 0, 0, 0);
+
+      let base = hoy;
+      if (c.vencimiento) {
+        const partes = String(c.vencimiento).split('-');
+        if (partes.length === 3) {
+          const f = new Date(Number(partes[0]), Number(partes[1]) - 1, Number(partes[2]));
+          f.setHours(0, 0, 0, 0);
+          if (f >= hoy) base = f;
+        }
+      }
+
+      base.setDate(base.getDate() + 30);
+      const yyyy = base.getFullYear();
+      const mm = String(base.getMonth() + 1).padStart(2, '0');
+      const dd = String(base.getDate()).padStart(2, '0');
+      c.vencimiento = `${yyyy}-${mm}-${dd}`;
+
+      persistirLocal();
+      renderizar();
+    }
+
+    function eliminarCliente(idx) {
+      const c = clientes[idx];
+      if (!c) return;
+      if (confirm(`¿Eliminar a "${c.nombre}"?`)) {
+        clientes.splice(idx, 1);
+        persistirLocal();
+        renderizar();
+      }
+    }
+
+    function abrirWhatsApp(idx) {
+      const c = clientes[idx];
+      if (!c) return;
+      const tel = String(c.whatsapp || '').replace(/\D/g, '');
+      if (!tel) return;
+      const msg = encodeURIComponent(`Hola ${c.nombre}, te escribimos de TV Digital por tu servicio (${c.servicio || 'TV'}) con vencimiento ${c.vencimiento || ''}.`);
+      window.open(`https://wa.me/${tel}?text=${msg}`, '_blank');
+    }
+
+    function descargarBackup() {
+      const blob = new Blob([JSON.stringify(clientes, null, 2)], { type: 'application/json' });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url;
+      a.download = `clientes-tvdigital-${new Date().toISOString().slice(0, 10)}.json`;
+      a.click();
+      URL.revokeObjectURL(url);
+    }
+
+    function cargarBackup(event) {
+      const archivo = event.target.files && event.target.files[0];
+      if (!archivo) return;
+
+      const lector = new FileReader();
+      lector.onload = function(e) {
+        try {
+          const datos = JSON.parse(e.target.result);
+          const lista = Array.isArray(datos)
+            ? datos
+            : (Array.isArray(datos.clientes) ? datos.clientes : null);
+
+          if (!lista) {
+            alert('El archivo JSON no tiene una lista válida de clientes.');
+            return;
+          }
+
+          clientes = lista.map(item => ({
+            nombre: item.nombre || item.name || '',
+            usuario: item.usuario || item.user || '',
+            servicio: item.servicio || item.service || '',
+            vencimiento: item.vencimiento || item.vence || item.fechaVencimiento || '',
+            whatsapp: item.whatsapp || item.telefono || item.tel || ''
+          }));
+
+          persistirLocal();
+          renderizar();
+          alert(`Se cargaron ${clientes.length} clientes.`);
+        } catch (err) {
+          alert('No se pudo leer el archivo JSON.');
+        } finally {
+          event.target.value = '';
+        }
+      };
+      lector.readAsText(archivo);
+    }
+
+    iniciarEnCero();
+    renderizar();
+  </script>
 </body>
 </html>
