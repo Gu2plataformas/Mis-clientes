@@ -36,7 +36,7 @@
     }
 
     .contenedor {
-      max-width: 1320px;
+      max-width: 1380px;
       margin: 0 auto;
     }
 
@@ -178,7 +178,7 @@
     /* Layout 2 columnas para PC */
     .layout-pc {
       display: grid;
-      grid-template-columns: 360px 1fr;
+      grid-template-columns: 350px 1fr;
       gap: 20px;
       align-items: start;
     }
@@ -194,6 +194,7 @@
       border: 1px solid var(--border);
       border-radius: 16px;
       padding: 20px;
+      min-width: 0;
     }
 
     .panel h2 {
@@ -264,46 +265,78 @@
       padding: 8px 14px;
     }
 
-    /* Grilla de tarjetas de clientes en PC */
-    .clientes-grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fill, minmax(290px, 1fr));
-      gap: 14px;
+    /* Lista en línea (una fila por cliente) */
+    .lista-lineas-wrap {
+      overflow-x: auto;
     }
 
-    .cliente-card {
+    .clientes-lineas {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      min-width: 760px;
+    }
+
+    .cliente-fila {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 14px;
       background: var(--bg-input);
       border: 1px solid var(--border);
       border-left-width: 5px;
-      border-radius: 14px;
-      padding: 15px;
-      display: flex;
-      flex-direction: column;
-      justify-content: space-between;
-      gap: 12px;
+      border-radius: 12px;
+      padding: 11px 15px;
     }
 
-    .cliente-card.estado-activos { border-left-color: #10b981; }
-    .cliente-card.estado-por-vencer { border-left-color: #f59e0b; }
-    .cliente-card.estado-vencidos { border-left-color: #ef4444; }
+    .cliente-fila.estado-activos { border-left-color: #10b981; }
+    .cliente-fila.estado-por-vencer { border-left-color: #f59e0b; }
+    .cliente-fila.estado-vencidos { border-left-color: #ef4444; }
 
-    .cliente-top {
+    .fila-datos {
       display: flex;
-      justify-content: space-between;
-      align-items: flex-start;
-      gap: 8px;
+      align-items: center;
+      flex-wrap: nowrap;
+      gap: 16px;
+      flex: 1;
+      min-width: 0;
+      font-size: 14px;
     }
 
-    .cliente-nombre {
-      font-size: 16px;
+    .dato-nombre {
       font-weight: 700;
-      word-break: break-word;
+      color: var(--text-main);
+      min-width: 150px;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .dato-usuario {
+      color: var(--text-muted);
+      min-width: 120px;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .dato-servicio {
+      font-weight: 600;
+      color: #7dd3fc;
+      min-width: 110px;
+      white-space: nowrap;
+    }
+
+    .dato-fecha {
+      color: var(--text-main);
+      white-space: nowrap;
+      font-variant-numeric: tabular-nums;
     }
 
     .badge {
       font-size: 11px;
       font-weight: 700;
-      padding: 4px 8px;
+      padding: 3px 8px;
       border-radius: 999px;
       white-space: nowrap;
       text-transform: uppercase;
@@ -313,25 +346,17 @@
     .badge-por-vencer { background: var(--amarillo-bg); color: var(--amarillo-texto); }
     .badge-vencidos { background: var(--rojo-bg); color: var(--rojo-texto); }
 
-    .cliente-meta {
-      font-size: 13px;
-      color: var(--text-muted);
+    .fila-acciones {
       display: flex;
-      flex-direction: column;
-      gap: 4px;
+      align-items: center;
+      gap: 6px;
+      flex-shrink: 0;
     }
 
-    .cliente-acciones {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 8px;
-    }
-
-    .cliente-acciones button {
-      padding: 7px 10px;
+    .fila-acciones button {
+      padding: 6px 10px;
       font-size: 12px;
-      flex: 1;
-      min-width: 64px;
+      white-space: nowrap;
     }
 
     .btn-30d { background: #2563eb; }
@@ -340,7 +365,6 @@
     .btn-eliminar { background: #dc2626; }
 
     .vacio {
-      grid-column: 1 / -1;
       text-align: center;
       padding: 40px 20px;
       color: var(--text-muted);
@@ -362,7 +386,7 @@
         <img src="LogoTvDigital1.png" alt="TV Digital" onerror="this.style.display='none'" />
         <div>
           <h1>Mis Clientes · PC 2</h1>
-          <span>Panel PC 2 · Carga individual y por lista</span>
+          <span>Panel PC 2 · Vista en línea</span>
         </div>
       </div>
 
@@ -473,7 +497,9 @@
           <div class="filtro-info" id="filtroInfo">Clientes: 0</div>
         </div>
 
-        <div class="clientes-grid" id="listaClientes"></div>
+        <div class="lista-lineas-wrap">
+          <div class="clientes-lineas" id="listaClientes"></div>
+        </div>
       </section>
     </main>
   </div>
@@ -539,7 +565,7 @@
       select.value = valorSeleccionado && serviciosDisponibles.includes(valorSeleccionado) ? valorSeleccionado : '';
     }
 
-    function procesarNuevoServicioEnSelect(selectId, reRenderFn) {
+    function procesarNuevoServicioEnSelect(selectId) {
       const select = document.getElementById(selectId);
       if (!select || select.value !== '__nuevo_servicio__') return;
 
@@ -556,9 +582,11 @@
         guardarServiciosExtra();
       }
 
-      renderizarOpcionesServicio(selectId === 'servicio' ? limpio : document.getElementById('servicio').value);
-      renderizarOpcionesServicioLista(selectId === 'servicioLista' ? limpio : document.getElementById('servicioLista').value);
-      if (typeof reRenderFn === 'function') reRenderFn(limpio);
+      const actualForm = document.getElementById('servicio').value;
+      const actualLista = document.getElementById('servicioLista').value;
+
+      renderizarOpcionesServicio(selectId === 'servicio' ? limpio : actualForm);
+      renderizarOpcionesServicioLista(selectId === 'servicioLista' ? limpio : actualLista);
     }
 
     function manejarCambioServicio() {
@@ -762,25 +790,21 @@
           : '';
 
         return `
-          <article class="cliente-card estado-${est}">
-            <div>
-              <div class="cliente-top">
-                <div class="cliente-nombre">${escaparHTML(cliente.nombre)}</div>
-                <span class="badge badge-${est}">${etiquetaEstado(est)}</span>
-              </div>
-              <div class="cliente-meta" style="margin-top:8px">
-                <div>Usuario: <strong>${escaparHTML(cliente.usuario || 'N/A')}</strong></div>
-                <div>Servicio: <strong>${escaparHTML(cliente.servicio || 'N/A')}</strong></div>
-                <div>Vence: <strong>${escaparHTML(cliente.vencimiento || 'Sin fecha')}</strong></div>
-              </div>
+          <div class="cliente-fila estado-${est}">
+            <div class="fila-datos">
+              <span class="dato-nombre" title="${escaparHTML(cliente.nombre)}">${escaparHTML(cliente.nombre)}</span>
+              <span class="dato-usuario" title="${escaparHTML(cliente.usuario || '')}">${escaparHTML(cliente.usuario || 'Sin usuario')}</span>
+              <span class="dato-servicio">${escaparHTML(cliente.servicio || 'Sin servicio')}</span>
+              <span class="dato-fecha">${escaparHTML(cliente.vencimiento || 'Sin fecha')}</span>
+              <span class="badge badge-${est}">${etiquetaEstado(est)}</span>
             </div>
-            <div class="cliente-acciones">
+            <div class="fila-acciones">
               <button type="button" class="btn-30d" onclick="sumar30Dias(${idx})">+30d</button>
               ${waBtn}
               <button type="button" class="btn-editar" onclick="editarCliente(${idx})">Editar</button>
               <button type="button" class="btn-eliminar" onclick="eliminarCliente(${idx})">Eliminar</button>
             </div>
-          </article>
+          </div>
         `;
       }).join('');
     }
