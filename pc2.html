@@ -107,8 +107,6 @@
     .btn-celu { background: #1e293b; border: 1px solid var(--border); color: var(--text-main); }
     .btn-guardar { background: var(--accent); width: 100%; padding: 12px; }
     .btn-guardar:hover { background: var(--accent-hover); }
-    .btn-lista { background: #8b5cf6; width: 100%; padding: 11px; margin-top: 8px; }
-    .btn-lista:hover { background: #7c3aed; }
 
     /* Tarjetas de resumen con tonos y filtro */
     .resumen-grid {
@@ -183,12 +181,6 @@
       align-items: start;
     }
 
-    .col-izquierda {
-      display: flex;
-      flex-direction: column;
-      gap: 18px;
-    }
-
     .panel {
       background: var(--bg-panel);
       border: 1px solid var(--border);
@@ -213,7 +205,7 @@
       margin-bottom: 5px;
     }
 
-    .campo input, .campo select, .campo textarea, .buscador input {
+    .campo input, .campo select, .buscador input {
       width: 100%;
       background: var(--bg-input);
       border: 1px solid var(--border);
@@ -225,20 +217,8 @@
       font-family: inherit;
     }
 
-    .campo textarea {
-      min-height: 110px;
-      resize: vertical;
-      font-size: 13px;
-    }
-
-    .campo input:focus, .campo select:focus, .campo textarea:focus, .buscador input:focus {
+    .campo input:focus, .campo select:focus, .buscador input:focus {
       border-color: var(--accent);
-    }
-
-    .ayuda-lista {
-      font-size: 12px;
-      color: var(--text-muted);
-      margin-bottom: 10px;
     }
 
     .barra-superior-lista {
@@ -418,57 +398,25 @@
     </section>
 
     <main class="layout-pc">
-      <div class="col-izquierda">
-        <aside class="panel">
-          <h2 id="titulo-formulario">Agregar nuevo cliente</h2>
-          <form id="formCliente" onsubmit="guardarCliente(event)">
-            <input type="hidden" id="editIndex" value="" />
-
-            <div class="campo">
-              <label for="nombre">Nombre completo *</label>
-              <input type="text" id="nombre" required placeholder="Ej. Juan Pérez" />
-            </div>
-
-            <div class="campo">
-              <label for="usuario">Usuario</label>
-              <input type="text" id="usuario" placeholder="Ej. usuario@u2.com" />
-            </div>
-
-            <div class="campo">
-              <label for="servicio">Servicio</label>
-              <select id="servicio" onchange="manejarCambioServicio()">
-                <option value="">Seleccionar servicio...</option>
-                <option value="AURIX TV">AURIX TV</option>
-                <option value="STELLA TV">STELLA TV</option>
-                <option value="__nuevo_servicio__">+ Agregar nuevo servicio...</option>
-              </select>
-            </div>
-
-            <div class="campo">
-              <label for="vencimiento">Fecha de vencimiento *</label>
-              <input type="date" id="vencimiento" required />
-            </div>
-
-            <div class="campo">
-              <label for="whatsapp">WhatsApp (ej. 549343...)</label>
-              <input type="text" id="whatsapp" placeholder="549343..." />
-            </div>
-
-            <button type="submit" class="btn-guardar" id="btnGuardar">Guardar Cliente</button>
-          </form>
-        </aside>
-
-        <aside class="panel">
-          <h2>Ingresar por lista</h2>
-          <p class="ayuda-lista">
-            Un cliente por renglón, separado por <strong>|</strong>, <strong>;</strong>, tabulación o coma:<br />
-            <code>Nombre | Usuario | Servicio | AAAA-MM-DD | WhatsApp</code>
-          </p>
+      <aside class="panel">
+        <h2 id="titulo-formulario">Agregar nuevo cliente</h2>
+        <form id="formCliente" onsubmit="guardarCliente(event)">
+          <input type="hidden" id="editIndex" value="" />
 
           <div class="campo">
-            <label for="servicioLista">Servicio por defecto (si no va en el renglón)</label>
-            <select id="servicioLista" onchange="manejarCambioServicioLista()">
-              <option value="">Sin servicio por defecto</option>
+            <label for="nombre">Nombre completo *</label>
+            <input type="text" id="nombre" required placeholder="Ej. Juan Pérez" />
+          </div>
+
+          <div class="campo">
+            <label for="usuario">Usuario</label>
+            <input type="text" id="usuario" placeholder="Ej. usuario@u2.com" />
+          </div>
+
+          <div class="campo">
+            <label for="servicio">Servicio</label>
+            <select id="servicio" onchange="manejarCambioServicio()">
+              <option value="">Seleccionar servicio...</option>
               <option value="AURIX TV">AURIX TV</option>
               <option value="STELLA TV">STELLA TV</option>
               <option value="__nuevo_servicio__">+ Agregar nuevo servicio...</option>
@@ -476,18 +424,18 @@
           </div>
 
           <div class="campo">
-            <label for="vencimientoLista">Vencimiento por defecto (opcional)</label>
-            <input type="date" id="vencimientoLista" />
+            <label for="vencimiento">Fecha de vencimiento *</label>
+            <input type="date" id="vencimiento" required />
           </div>
 
           <div class="campo">
-            <label for="textoLista">Pegar lista de usuarios</label>
-            <textarea id="textoLista" placeholder="Juan Pérez | juan01 | AURIX TV | 2026-12-30 | 5493434001122&#10;Ana Gómez | ana02 | STELLA TV | 2026-12-25 | 5493434003344"></textarea>
+            <label for="whatsapp">WhatsApp (ej. 549343...)</label>
+            <input type="text" id="whatsapp" placeholder="549343..." />
           </div>
 
-          <button type="button" class="btn-lista" onclick="importarLista()">Agregar Lista de Usuarios</button>
-        </aside>
-      </div>
+          <button type="submit" class="btn-guardar" id="btnGuardar">Guardar Cliente</button>
+        </form>
+      </aside>
 
       <section class="panel">
         <div class="barra-superior-lista">
@@ -535,7 +483,6 @@
 
       serviciosDisponibles = combinados;
       renderizarOpcionesServicio('');
-      renderizarOpcionesServicioLista('');
     }
 
     function guardarServiciosExtra() {
@@ -543,30 +490,25 @@
       localStorage.setItem(SERVICIOS_KEY, JSON.stringify(extra));
     }
 
-    function construirOpcionesHTML(incluirVacio, textoVacio) {
-      const base = incluirVacio ? `<option value="">${escaparHTML(textoVacio)}</option>` : '';
-      const items = serviciosDisponibles.map(s =>
-        `<option value="${escaparHTML(s)}">${escaparHTML(s)}</option>`
-      ).join('');
-      return `${base}${items}<option value="__nuevo_servicio__">+ Agregar nuevo servicio...</option>`;
-    }
-
     function renderizarOpcionesServicio(valorSeleccionado = '') {
       const select = document.getElementById('servicio');
       if (!select) return;
-      select.innerHTML = construirOpcionesHTML(true, 'Seleccionar servicio...');
+
+      const opciones = serviciosDisponibles.map(s =>
+        `<option value="${escaparHTML(s)}">${escaparHTML(s)}</option>`
+      ).join('');
+
+      select.innerHTML = `
+        <option value="">Seleccionar servicio...</option>
+        ${opciones}
+        <option value="__nuevo_servicio__">+ Agregar nuevo servicio...</option>
+      `;
+
       select.value = valorSeleccionado && serviciosDisponibles.includes(valorSeleccionado) ? valorSeleccionado : '';
     }
 
-    function renderizarOpcionesServicioLista(valorSeleccionado = '') {
-      const select = document.getElementById('servicioLista');
-      if (!select) return;
-      select.innerHTML = construirOpcionesHTML(true, 'Sin servicio por defecto');
-      select.value = valorSeleccionado && serviciosDisponibles.includes(valorSeleccionado) ? valorSeleccionado : '';
-    }
-
-    function procesarNuevoServicioEnSelect(selectId) {
-      const select = document.getElementById(selectId);
+    function manejarCambioServicio() {
+      const select = document.getElementById('servicio');
       if (!select || select.value !== '__nuevo_servicio__') return;
 
       const nombreNuevo = prompt('Escribí el nombre del nuevo servicio o combo:');
@@ -582,88 +524,7 @@
         guardarServiciosExtra();
       }
 
-      const actualForm = document.getElementById('servicio').value;
-      const actualLista = document.getElementById('servicioLista').value;
-
-      renderizarOpcionesServicio(selectId === 'servicio' ? limpio : actualForm);
-      renderizarOpcionesServicioLista(selectId === 'servicioLista' ? limpio : actualLista);
-    }
-
-    function manejarCambioServicio() {
-      procesarNuevoServicioEnSelect('servicio');
-    }
-
-    function manejarCambioServicioLista() {
-      procesarNuevoServicioEnSelect('servicioLista');
-    }
-
-    function normalizarFecha(raw) {
-      const s = String(raw || '').trim();
-      if (!s) return '';
-      if (/^\d{4}-\d{2}-\d{2}$/.test(s)) return s;
-      const m = s.match(/^(\d{1,2})[\/\-](\d{1,2})[\/\-](\d{4})$/);
-      if (m) {
-        const dd = m[1].padStart(2, '0');
-        const mm = m[2].padStart(2, '0');
-        return `${m[3]}-${mm}-${dd}`;
-      }
-      return '';
-    }
-
-    function importarLista() {
-      const textarea = document.getElementById('textoLista');
-      const rawTexto = (textarea.value || '').trim();
-      if (!rawTexto) {
-        alert('Pegá al menos un renglón con datos en el cuadro de lista.');
-        return;
-      }
-
-      const srvDef = document.getElementById('servicioLista').value;
-      const servicioDefecto = srvDef === '__nuevo_servicio__' ? '' : srvDef.trim();
-      const vencDefecto = document.getElementById('vencimientoLista').value || '';
-
-      const lineas = rawTexto.split(/\r?\n/).map(l => l.trim()).filter(Boolean);
-      let agregados = 0;
-
-      lineas.forEach(linea => {
-        let partes = linea.split(/\s*[\|;\t]\s*/);
-        if (partes.length === 1 && linea.includes(',')) {
-          partes = linea.split(/\s*,\s*/);
-        }
-
-        const nombre = (partes[0] || '').trim();
-        if (!nombre) return;
-
-        const usuario = (partes[1] || '').trim();
-        const servicio = (partes[2] || '').trim() || servicioDefecto;
-        const vencimiento = normalizarFecha(partes[3]) || vencDefecto;
-        const whatsapp = (partes[4] || '').trim();
-
-        if (servicio && !serviciosDisponibles.includes(servicio)) {
-          serviciosDisponibles.push(servicio);
-          guardarServiciosExtra();
-        }
-
-        clientes.unshift({
-          nombre,
-          usuario,
-          servicio,
-          vencimiento,
-          whatsapp
-        });
-        agregados++;
-      });
-
-      if (agregados === 0) {
-        alert('No se pudo leer ningún usuario válido de la lista.');
-        return;
-      }
-
-      persistirLocal();
-      cargarServicios();
-      renderizar();
-      textarea.value = '';
-      alert(`Se agregaron ${agregados} usuarios desde la lista.`);
+      renderizarOpcionesServicio(limpio);
     }
 
     function iniciarEnCero() {
@@ -778,7 +639,7 @@
       document.getElementById('filtroInfo').textContent = `${tituloActual}: ${filtrados.length}`;
 
       if (filtrados.length === 0) {
-        contenedor.innerHTML = `<div class="vacio">No hay clientes para mostrar en esta vista.<br>Podés agregar uno a la izquierda, cargar por lista o tocar "Cargar Backup".</div>`;
+        contenedor.innerHTML = `<div class="vacio">No hay clientes para mostrar en esta vista.<br>Podés agregar uno a la izquierda o tocar "Cargar Backup".</div>`;
         return;
       }
 
