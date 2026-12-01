@@ -3,19 +3,21 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Mis Clientes - TV Digital</title>
+  <title>TV Digital - Mis Clientes</title>
   <style>
     :root {
-      --bg: #0f172a;
-      --panel: #1e293b;
-      --panel-2: #0b1220;
+      --bg: #070d19;
+      --bg-grad: radial-gradient(circle at top right, #132547 0%, #070d19 55%);
+      --panel: #101b30;
+      --panel-2: #0a1222;
       --text: #f8fafc;
       --muted: #94a3b8;
-      --border: #334155;
-      --accent: #38bdf8;
-      --green: #22c55e;
+      --border: #233554;
+      --accent: #00d2ff;
+      --accent-2: #3b82f6;
+      --green: #10b981;
       --amber: #f59e0b;
-      --red: #ef4444;
+      --red: #f43f5e;
       --wa: #25d366;
     }
 
@@ -28,13 +30,15 @@
     body {
       font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
       background: var(--bg);
+      background-image: var(--bg-grad);
+      min-height: 100vh;
       color: var(--text);
       line-height: 1.45;
       padding: 16px;
     }
 
     .container {
-      max-width: 1200px;
+      max-width: 1240px;
       margin: 0 auto;
     }
 
@@ -43,20 +47,52 @@
       flex-wrap: wrap;
       align-items: center;
       justify-content: space-between;
-      gap: 12px;
+      gap: 14px;
       margin-bottom: 18px;
-      padding-bottom: 12px;
-      border-bottom: 1px solid var(--border);
+      padding: 14px 18px;
+      background: linear-gradient(135deg, #0f1c34 0%, #162849 100%);
+      border: 1px solid #2b4470;
+      border-radius: 14px;
+      box-shadow: 0 10px 25px rgba(0, 0, 0, 0.35);
     }
 
-    h1 {
-      font-size: 1.35rem;
-      font-weight: 700;
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 12px;
     }
 
-    .sub {
-      color: var(--muted);
-      font-size: 0.88rem;
+    .brand-icon {
+      width: 44px;
+      height: 44px;
+      border-radius: 12px;
+      background: linear-gradient(135deg, #00d2ff 0%, #2563eb 100%);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: 900;
+      font-size: 1.1rem;
+      color: #041326;
+      box-shadow: 0 0 18px rgba(0, 210, 255, 0.45);
+      letter-spacing: -0.03em;
+      flex-shrink: 0;
+    }
+
+    .brand-title {
+      font-size: 1.45rem;
+      font-weight: 900;
+      letter-spacing: 0.03em;
+      text-transform: uppercase;
+      background: linear-gradient(180deg, #ffffff 15%, #cbd5e1 55%, #64748b 95%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      filter: drop-shadow(0 2px 4px rgba(0, 0, 0, 0.6));
+    }
+
+    .brand-title span {
+      background: linear-gradient(135deg, #38bdf8 0%, #00f2fe 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
     }
 
     .header-actions {
@@ -70,7 +106,7 @@
     input {
       font-family: inherit;
       font-size: 0.92rem;
-      border-radius: 8px;
+      border-radius: 9px;
       border: 1px solid var(--border);
       background: var(--panel-2);
       color: var(--text);
@@ -85,71 +121,135 @@
 
     button {
       cursor: pointer;
-      font-weight: 600;
-      transition: opacity 0.15s ease, transform 0.1s ease;
+      font-weight: 700;
+      transition: transform 0.12s ease, box-shadow 0.15s ease, opacity 0.15s ease;
     }
 
     button:hover {
-      opacity: 0.92;
+      opacity: 0.94;
+      transform: translateY(-1px);
     }
 
     button:active {
-      transform: scale(0.99);
+      transform: translateY(0);
     }
 
     .btn-primary {
-      background: var(--accent);
-      color: #062033;
+      background: linear-gradient(135deg, #00d2ff 0%, #3b82f6 100%);
+      color: #041326;
       border-color: transparent;
+      box-shadow: 0 4px 14px rgba(0, 210, 255, 0.28);
+    }
+
+    .btn-mode {
+      background: linear-gradient(135deg, #6366f1 0%, #8b5cf6 100%);
+      color: #ffffff;
+      border-color: transparent;
+      box-shadow: 0 4px 14px rgba(139, 92, 246, 0.3);
     }
 
     .btn-wa {
-      background: var(--wa);
-      color: #062814;
+      background: linear-gradient(135deg, #25d366 0%, #16a34a 100%);
+      color: #041f0e;
       border-color: transparent;
     }
 
     .btn-danger {
-      background: rgba(239, 68, 68, 0.16);
-      color: #fca5a5;
-      border-color: rgba(239, 68, 68, 0.4);
+      background: rgba(244, 63, 94, 0.18);
+      color: #fda4af;
+      border-color: rgba(244, 63, 94, 0.45);
     }
 
     .btn-ghost {
-      background: var(--panel);
-      color: var(--text);
+      background: #16243e;
+      color: #e2e8f0;
+      border-color: #2c436b;
     }
 
+    /* Tarjetas clicables de resumen */
     .stats {
       display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(140px, 1fr));
-      gap: 10px;
-      margin-bottom: 16px;
+      grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+      gap: 12px;
+      margin-bottom: 18px;
     }
 
     .stat-card {
       background: var(--panel);
-      border: 1px solid var(--border);
-      border-radius: 10px;
-      padding: 12px;
+      border: 2px solid var(--border);
+      border-radius: 13px;
+      padding: 14px;
+      text-align: left;
+      cursor: pointer;
+      position: relative;
+      overflow: hidden;
+      transition: transform 0.14s ease, border-color 0.15s ease, box-shadow 0.15s ease;
+    }
+
+    .stat-card:hover {
+      transform: translateY(-2px);
     }
 
     .stat-card .num {
-      font-size: 1.45rem;
-      font-weight: 800;
+      font-size: 1.65rem;
+      font-weight: 900;
+      line-height: 1.1;
+      margin-bottom: 4px;
     }
 
     .stat-card .lbl {
-      font-size: 0.82rem;
-      color: var(--muted);
+      font-size: 0.84rem;
+      font-weight: 700;
+      color: #cbd5e1;
+    }
+
+    .stat-total {
+      background: linear-gradient(145deg, #112240 0%, #0d1930 100%);
+      border-color: rgba(56, 189, 248, 0.35);
+    }
+    .stat-total .num { color: #38bdf8; }
+    .stat-total.active-filter {
+      border-color: #38bdf8;
+      box-shadow: 0 0 18px rgba(56, 189, 248, 0.32);
+    }
+
+    .stat-activo {
+      background: linear-gradient(145deg, #0d2b26 0%, #0b1f22 100%);
+      border-color: rgba(16, 185, 129, 0.35);
+    }
+    .stat-activo .num { color: #34d399; }
+    .stat-activo.active-filter {
+      border-color: #10b981;
+      box-shadow: 0 0 18px rgba(16, 185, 129, 0.32);
+    }
+
+    .stat-por-vencer {
+      background: linear-gradient(145deg, #2d2211 0%, #1e1812 100%);
+      border-color: rgba(245, 158, 11, 0.4);
+    }
+    .stat-por-vencer .num { color: #fbbf24; }
+    .stat-por-vencer.active-filter {
+      border-color: #f59e0b;
+      box-shadow: 0 0 18px rgba(245, 158, 11, 0.34);
+    }
+
+    .stat-vencido {
+      background: linear-gradient(145deg, #2e121d 0%, #1f101a 100%);
+      border-color: rgba(244, 63, 94, 0.4);
+    }
+    .stat-vencido .num { color: #fb7185; }
+    .stat-vencido.active-filter {
+      border-color: #f43f5e;
+      box-shadow: 0 0 18px rgba(244, 63, 94, 0.34);
     }
 
     .form-panel {
       background: var(--panel);
       border: 1px solid var(--border);
-      border-radius: 12px;
-      padding: 14px;
+      border-radius: 13px;
+      padding: 15px;
       margin-bottom: 16px;
+      box-shadow: 0 6px 18px rgba(0, 0, 0, 0.22);
     }
 
     .form-grid {
@@ -164,7 +264,8 @@
       flex-direction: column;
       gap: 5px;
       font-size: 0.82rem;
-      color: var(--muted);
+      font-weight: 600;
+      color: #cbd5e1;
     }
 
     .toolbar {
@@ -183,30 +284,35 @@
       display: none;
       background: var(--panel);
       border: 1px solid var(--border);
-      border-radius: 12px;
+      border-radius: 13px;
       overflow-x: auto;
+      box-shadow: 0 6px 18px rgba(0, 0, 0, 0.25);
     }
 
     table {
       width: 100%;
       border-collapse: collapse;
-      min-width: 760px;
+      min-width: 780px;
     }
 
     th,
     td {
-      padding: 11px 12px;
+      padding: 12px 13px;
       text-align: left;
       border-bottom: 1px solid var(--border);
       font-size: 0.9rem;
     }
 
     th {
-      background: var(--panel-2);
-      color: var(--muted);
+      background: #0b1426;
+      color: #7dd3fc;
       font-size: 0.78rem;
       text-transform: uppercase;
-      letter-spacing: 0.04em;
+      letter-spacing: 0.05em;
+    }
+
+    tbody tr:hover {
+      background: rgba(56, 189, 248, 0.05);
     }
 
     tr:last-child td {
@@ -217,17 +323,18 @@
     .cards-wrap {
       display: grid;
       grid-template-columns: 1fr;
-      gap: 10px;
+      gap: 11px;
     }
 
     .client-card {
-      background: var(--panel);
-      border: 1px solid var(--border);
-      border-radius: 12px;
-      padding: 13px;
+      background: linear-gradient(145deg, #111d35 0%, #0d1628 100%);
+      border: 1px solid #294066;
+      border-radius: 13px;
+      padding: 14px;
       display: flex;
       flex-direction: column;
       gap: 8px;
+      box-shadow: 0 4px 14px rgba(0, 0, 0, 0.25);
     }
 
     .card-top {
@@ -238,37 +345,46 @@
     }
 
     .client-name {
-      font-weight: 700;
-      font-size: 1rem;
+      font-weight: 800;
+      font-size: 1.04rem;
+      color: #ffffff;
     }
 
     .meta {
-      font-size: 0.85rem;
-      color: var(--muted);
+      font-size: 0.86rem;
+      color: #cbd5e1;
+    }
+
+    .price-tag {
+      color: #38bdf8;
+      font-weight: 700;
     }
 
     .badge {
       display: inline-block;
-      padding: 3px 8px;
+      padding: 4px 10px;
       border-radius: 999px;
-      font-size: 0.75rem;
-      font-weight: 700;
+      font-size: 0.76rem;
+      font-weight: 800;
       white-space: nowrap;
     }
 
     .b-activo {
-      background: rgba(34, 197, 94, 0.16);
-      color: #86efac;
+      background: rgba(16, 185, 129, 0.2);
+      color: #6ee7b7;
+      border: 1px solid rgba(16, 185, 129, 0.4);
     }
 
     .b-por-vencer {
-      background: rgba(245, 158, 11, 0.18);
+      background: rgba(245, 158, 11, 0.22);
       color: #fcd34d;
+      border: 1px solid rgba(245, 158, 11, 0.45);
     }
 
     .b-vencido {
-      background: rgba(239, 68, 68, 0.18);
-      color: #fca5a5;
+      background: rgba(244, 63, 94, 0.22);
+      color: #fda4af;
+      border: 1px solid rgba(244, 63, 94, 0.45);
     }
 
     .actions {
@@ -288,28 +404,41 @@
       color: var(--muted);
       background: var(--panel);
       border: 1px dashed var(--border);
-      border-radius: 12px;
+      border-radius: 13px;
     }
 
     @media (min-width: 820px) {
-      .table-wrap {
+      body:not(.force-mobile) .table-wrap {
         display: block;
       }
 
-      .cards-wrap {
+      body:not(.force-mobile) .cards-wrap {
         display: none;
       }
+    }
+
+    body.force-mobile .container {
+      max-width: 480px;
+    }
+
+    body.force-mobile .table-wrap {
+      display: none !important;
+    }
+
+    body.force-mobile .cards-wrap {
+      display: grid !important;
     }
   </style>
 </head>
 <body>
   <div class="container">
     <header>
-      <div>
-        <h1>Mis Clientes</h1>
-        <div class="sub">Panel local con aviso de WhatsApp sin nombre y cálculo de importe automático</div>
+      <div class="brand">
+        <div class="brand-icon">TV</div>
+        <div class="brand-title">TV <span>Digital</span></div>
       </div>
       <div class="header-actions">
+        <button class="btn-mode" type="button" id="btnToggleVista" onclick="alternarVista()">📱 Vista Móvil</button>
         <button class="btn-ghost" type="button" onclick="exportarJSON()">Exportar JSON</button>
         <button class="btn-ghost" type="button" onclick="document.getElementById('importFile').click()">Importar JSON</button>
         <input id="importFile" type="file" accept=".json,application/json" style="display:none" onchange="importarJSON(event)" />
@@ -399,6 +528,20 @@
     const DIAS_POR_VENCER = 3;
 
     let clientes = cargarClientes();
+    let vistaMovilForzada = false;
+
+    function alternarVista() {
+      vistaMovilForzada = !vistaMovilForzada;
+      document.body.classList.toggle('force-mobile', vistaMovilForzada);
+      const btn = document.getElementById('btnToggleVista');
+      btn.textContent = vistaMovilForzada ? '💻 Vista PC' : '📱 Vista Móvil';
+    }
+
+    function filtrarDesdeTarjeta(estado) {
+      const selectEstado = document.getElementById('filtroEstado');
+      selectEstado.value = (selectEstado.value === estado && estado !== 'todos') ? 'todos' : estado;
+      render();
+    }
 
     function cargarClientes() {
       try {
@@ -562,7 +705,8 @@
 
       const fechaTexto = formatearFecha(c.vencimiento);
       const servicioLimpio = c.servicio ? c.servicio.trim() : '';
-      const esCombo = detectarTipoCombo(servicioLimpio).includes('-') || detectarTipoCombo(servicioLimpio) === 'triple';
+      const tipo = detectarTipoCombo(servicioLimpio);
+      const esCombo = tipo.includes('-') || tipo === 'triple';
       const etiquetaTipo = esCombo ? 'combo' : 'servicio';
       const detalleServicio = servicioLimpio ? ` *${servicioLimpio}*` : '';
       const importe = obtenerImportePorServicio(servicioLimpio);
@@ -634,11 +778,25 @@
         else if (st === 'vencido') vencidos++;
       });
 
+      const estadoActual = document.getElementById('filtroEstado').value;
+
       document.getElementById('stats').innerHTML = `
-        <div class="stat-card"><div class="num">${clientes.length}</div><div class="lbl">Total clientes</div></div>
-        <div class="stat-card"><div class="num">${activos}</div><div class="lbl">Activos</div></div>
-        <div class="stat-card"><div class="num">${porVencer}</div><div class="lbl">Por vencer</div></div>
-        <div class="stat-card"><div class="num">${vencidos}</div><div class="lbl">Vencidos</div></div>
+        <button type="button" class="stat-card stat-total ${estadoActual === 'todos' ? 'active-filter' : ''}" onclick="filtrarDesdeTarjeta('todos')">
+          <div class="num">${clientes.length}</div>
+          <div class="lbl">Total clientes</div>
+        </button>
+        <button type="button" class="stat-card stat-activo ${estadoActual === 'activo' ? 'active-filter' : ''}" onclick="filtrarDesdeTarjeta('activo')">
+          <div class="num">${activos}</div>
+          <div class="lbl">Activos</div>
+        </button>
+        <button type="button" class="stat-card stat-por-vencer ${estadoActual === 'por-vencer' ? 'active-filter' : ''}" onclick="filtrarDesdeTarjeta('por-vencer')">
+          <div class="num">${porVencer}</div>
+          <div class="lbl">Por vencer</div>
+        </button>
+        <button type="button" class="stat-card stat-vencido ${estadoActual === 'vencido' ? 'active-filter' : ''}" onclick="filtrarDesdeTarjeta('vencido')">
+          <div class="num">${vencidos}</div>
+          <div class="lbl">Vencidos</div>
+        </button>
       `;
     }
 
@@ -674,7 +832,7 @@
         <tr>
           <td><strong>${escapeHTML(c.nombre)}</strong></td>
           <td>${escapeHTML(c.whatsapp)}</td>
-          <td>${escapeHTML(c.servicio)} <span class="meta">(${obtenerImportePorServicio(c.servicio)})</span></td>
+          <td>${escapeHTML(c.servicio)} <span class="price-tag">(${obtenerImportePorServicio(c.servicio)})</span></td>
           <td>${escapeHTML(formatearFecha(c.vencimiento))}</td>
           <td><span class="badge ${st.cls}">${escapeHTML(st.label)}</span></td>
           <td>
@@ -697,7 +855,7 @@
             </div>
             <span class="badge ${st.cls}">${escapeHTML(st.label)}</span>
           </div>
-          <div class="meta"><strong>Servicio:</strong> ${escapeHTML(c.servicio)} (${obtenerImportePorServicio(c.servicio)})</div>
+          <div class="meta"><strong>Servicio:</strong> ${escapeHTML(c.servicio)} <span class="price-tag">(${obtenerImportePorServicio(c.servicio)})</span></div>
           <div class="meta"><strong>Vencimiento:</strong> ${escapeHTML(formatearFecha(c.vencimiento))}</div>
           <div class="actions">
             <button class="btn-wa" type="button" onclick="abrirWhatsApp(${idx})">WhatsApp</button>
