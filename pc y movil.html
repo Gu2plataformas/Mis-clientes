@@ -62,6 +62,21 @@
       gap: 12px;
     }
 
+    .brand-logo {
+      height: 48px;
+      max-width: 190px;
+      width: auto;
+      object-fit: contain;
+      border-radius: 8px;
+      display: block;
+    }
+
+    .brand-fallback {
+      display: none;
+      align-items: center;
+      gap: 10px;
+    }
+
     .brand-icon {
       width: 44px;
       height: 44px;
@@ -434,8 +449,16 @@
   <div class="container">
     <header>
       <div class="brand">
-        <div class="brand-icon">TV</div>
-        <div class="brand-title">TV <span>Digital</span></div>
+        <img
+          src="LogoTvDigital1.png"
+          alt="Logo TV Digital"
+          class="brand-logo"
+          onerror="this.style.display='none'; document.getElementById('brandFallback').style.display='flex';"
+        />
+        <div class="brand-fallback" id="brandFallback">
+          <div class="brand-icon">TV</div>
+          <div class="brand-title">TV <span>Digital</span></div>
+        </div>
       </div>
       <div class="header-actions">
         <button class="btn-mode" type="button" id="btnToggleVista" onclick="alternarVista()">📱 Vista Móvil</button>
