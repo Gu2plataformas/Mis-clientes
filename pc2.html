@@ -31,12 +31,12 @@
       font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
       background-color: var(--bg-main);
       color: var(--text-main);
-      padding: 24px;
-      line-height: 1.45;
+      padding: 20px;
+      line-height: 1.4;
     }
 
     .contenedor {
-      max-width: 1380px;
+      max-width: 1440px;
       margin: 0 auto;
     }
 
@@ -46,29 +46,29 @@
       flex-wrap: wrap;
       align-items: center;
       justify-content: space-between;
-      gap: 16px;
+      gap: 14px;
       background: var(--bg-panel);
       border: 1px solid var(--border);
       border-radius: 16px;
-      padding: 16px 20px;
-      margin-bottom: 20px;
+      padding: 14px 18px;
+      margin-bottom: 18px;
     }
 
     .brand {
       display: flex;
       align-items: center;
-      gap: 14px;
+      gap: 12px;
     }
 
     .brand img {
-      height: 44px;
+      height: 42px;
       width: auto;
       border-radius: 8px;
       object-fit: contain;
     }
 
     .brand h1 {
-      font-size: 22px;
+      font-size: 21px;
       font-weight: 700;
     }
 
@@ -80,15 +80,15 @@
     .header-actions {
       display: flex;
       flex-wrap: wrap;
-      gap: 10px;
+      gap: 8px;
       align-items: center;
     }
 
     button, .btn-link {
       border: none;
       border-radius: 10px;
-      padding: 10px 14px;
-      font-size: 14px;
+      padding: 9px 13px;
+      font-size: 13px;
       font-weight: 600;
       cursor: pointer;
       color: #fff;
@@ -105,36 +105,36 @@
     .btn-descargar { background: #10b981; }
     .btn-cargar { background: #f59e0b; color: #111827; }
     .btn-celu { background: #1e293b; border: 1px solid var(--border); color: var(--text-main); }
-    .btn-guardar { background: var(--accent); width: 100%; padding: 12px; }
+    .btn-guardar { background: var(--accent); width: 100%; padding: 11px; font-size: 14px; }
     .btn-guardar:hover { background: var(--accent-hover); }
 
     /* Tarjetas de resumen con tonos y filtro */
     .resumen-grid {
       display: grid;
       grid-template-columns: repeat(4, 1fr);
-      gap: 14px;
-      margin-bottom: 22px;
+      gap: 12px;
+      margin-bottom: 18px;
     }
 
     .stat-card {
       text-align: left;
       border-radius: 14px;
-      padding: 16px 18px;
+      padding: 14px 16px;
       display: flex;
       align-items: center;
       justify-content: flex-start;
-      min-height: 68px;
+      min-height: 62px;
       transition: transform 0.12s ease, box-shadow 0.15s ease, border-color 0.15s ease;
     }
 
     .stat-linea {
-      font-size: 18px;
+      font-size: 17px;
       font-weight: 600;
       line-height: 1.2;
     }
 
     .stat-linea strong {
-      font-size: 24px;
+      font-size: 22px;
       font-weight: 800;
       margin-left: 4px;
     }
@@ -176,8 +176,8 @@
     /* Layout 2 columnas para PC */
     .layout-pc {
       display: grid;
-      grid-template-columns: 350px 1fr;
-      gap: 20px;
+      grid-template-columns: 310px minmax(0, 1fr);
+      gap: 18px;
       align-items: start;
     }
 
@@ -185,24 +185,24 @@
       background: var(--bg-panel);
       border: 1px solid var(--border);
       border-radius: 16px;
-      padding: 20px;
+      padding: 18px;
       min-width: 0;
     }
 
     .panel h2 {
-      font-size: 18px;
-      margin-bottom: 14px;
+      font-size: 17px;
+      margin-bottom: 12px;
     }
 
     .campo {
-      margin-bottom: 12px;
+      margin-bottom: 11px;
     }
 
     .campo label {
       display: block;
-      font-size: 13px;
+      font-size: 12px;
       color: var(--text-muted);
-      margin-bottom: 5px;
+      margin-bottom: 4px;
     }
 
     .campo input, .campo select, .buscador input {
@@ -210,7 +210,7 @@
       background: var(--bg-input);
       border: 1px solid var(--border);
       border-radius: 10px;
-      padding: 11px 13px;
+      padding: 10px 12px;
       color: var(--text-main);
       font-size: 14px;
       outline: none;
@@ -224,49 +224,47 @@
     .barra-superior-lista {
       display: flex;
       flex-wrap: wrap;
-      gap: 12px;
+      gap: 10px;
       align-items: center;
       justify-content: space-between;
-      margin-bottom: 16px;
+      margin-bottom: 14px;
     }
 
     .buscador {
       flex: 1;
-      min-width: 240px;
+      min-width: 200px;
     }
 
     .filtro-info {
-      font-size: 15px;
+      font-size: 14px;
       font-weight: 700;
       color: var(--text-main);
       background: var(--bg-input);
       border: 1px solid var(--border);
       border-radius: 10px;
-      padding: 8px 14px;
+      padding: 8px 12px;
+      white-space: nowrap;
     }
 
-    /* Lista en línea (una fila por cliente) */
-    .lista-lineas-wrap {
-      overflow-x: auto;
-    }
-
+    /* Lista en línea adaptable sin cortes */
     .clientes-lineas {
       display: flex;
       flex-direction: column;
       gap: 8px;
-      min-width: 760px;
+      width: 100%;
     }
 
     .cliente-fila {
       display: flex;
+      flex-wrap: wrap;
       align-items: center;
       justify-content: space-between;
-      gap: 14px;
+      gap: 10px;
       background: var(--bg-input);
       border: 1px solid var(--border);
       border-left-width: 5px;
       border-radius: 12px;
-      padding: 11px 15px;
+      padding: 10px 14px;
     }
 
     .cliente-fila.estado-activos { border-left-color: #10b981; }
@@ -276,34 +274,36 @@
     .fila-datos {
       display: flex;
       align-items: center;
-      flex-wrap: nowrap;
-      gap: 16px;
-      flex: 1;
+      flex-wrap: wrap;
+      gap: 12px;
+      flex: 1 1 360px;
       min-width: 0;
-      font-size: 14px;
+      font-size: 13px;
     }
 
     .dato-nombre {
       font-weight: 700;
+      font-size: 14px;
       color: var(--text-main);
-      min-width: 150px;
-      white-space: nowrap;
+      min-width: 90px;
+      max-width: 180px;
       overflow: hidden;
       text-overflow: ellipsis;
+      white-space: nowrap;
     }
 
     .dato-usuario {
       color: var(--text-muted);
-      min-width: 120px;
-      white-space: nowrap;
+      min-width: 110px;
+      max-width: 200px;
       overflow: hidden;
       text-overflow: ellipsis;
+      white-space: nowrap;
     }
 
     .dato-servicio {
       font-weight: 600;
       color: #7dd3fc;
-      min-width: 110px;
       white-space: nowrap;
     }
 
@@ -329,12 +329,13 @@
     .fila-acciones {
       display: flex;
       align-items: center;
+      flex-wrap: wrap;
       gap: 6px;
       flex-shrink: 0;
     }
 
     .fila-acciones button {
-      padding: 6px 10px;
+      padding: 6px 9px;
       font-size: 12px;
       white-space: nowrap;
     }
@@ -346,7 +347,7 @@
 
     .vacio {
       text-align: center;
-      padding: 40px 20px;
+      padding: 36px 18px;
       color: var(--text-muted);
       background: var(--bg-input);
       border: 1px dashed var(--border);
@@ -445,9 +446,7 @@
           <div class="filtro-info" id="filtroInfo">Clientes: 0</div>
         </div>
 
-        <div class="lista-lineas-wrap">
-          <div class="clientes-lineas" id="listaClientes"></div>
-        </div>
+        <div class="clientes-lineas" id="listaClientes"></div>
       </section>
     </main>
   </div>
