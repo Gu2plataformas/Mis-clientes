@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>TV Digital - Mis Clientes</title>
+  <title>TV Digital - Gestión de clientes</title>
   <style>
     :root {
       --bg: #070d19;
@@ -59,16 +59,26 @@
     .brand {
       display: flex;
       align-items: center;
-      gap: 12px;
+      gap: 14px;
+      flex-wrap: wrap;
     }
 
     .brand-logo {
-      height: 48px;
-      max-width: 190px;
+      height: 60px;
+      max-width: 240px;
       width: auto;
       object-fit: contain;
-      border-radius: 8px;
+      border-radius: 9px;
       display: block;
+    }
+
+    .brand-label {
+      font-size: 1.2rem;
+      font-weight: 800;
+      letter-spacing: 0.01em;
+      color: #e2e8f0;
+      border-left: 2px solid rgba(56, 189, 248, 0.45);
+      padding-left: 14px;
     }
 
     .brand-fallback {
@@ -78,15 +88,15 @@
     }
 
     .brand-icon {
-      width: 44px;
-      height: 44px;
+      width: 48px;
+      height: 48px;
       border-radius: 12px;
       background: linear-gradient(135deg, #00d2ff 0%, #2563eb 100%);
       display: flex;
       align-items: center;
       justify-content: center;
       font-weight: 900;
-      font-size: 1.1rem;
+      font-size: 1.15rem;
       color: #041326;
       box-shadow: 0 0 18px rgba(0, 210, 255, 0.45);
       letter-spacing: -0.03em;
@@ -459,6 +469,7 @@
           <div class="brand-icon">TV</div>
           <div class="brand-title">TV <span>Digital</span></div>
         </div>
+        <span class="brand-label">Gestión de clientes</span>
       </div>
       <div class="header-actions">
         <button class="btn-mode" type="button" id="btnToggleVista" onclick="alternarVista()">📱 Vista Móvil</button>
