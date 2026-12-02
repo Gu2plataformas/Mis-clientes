@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>TV Digital - Rubén 2</title>
+  <title>TV Digital - Gaby</title>
   <style>
     :root {
       --bg: #070d19;
@@ -219,7 +219,6 @@
       border-color: #2c436b;
     }
 
-    /* Panel de importes por compañero */
     .prices-panel {
       display: none;
       background: linear-gradient(145deg, #13223d 0%, #0d172a 100%);
@@ -362,7 +361,6 @@
       min-height: 1.2em;
     }
 
-    /* Tarjetas clicables de resumen */
     .stats {
       display: grid;
       grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
@@ -519,7 +517,6 @@
       flex: 1 1 220px;
     }
 
-    /* Vista PC: tabla horizontal */
     .table-wrap {
       display: none;
       background: var(--panel);
@@ -614,7 +611,6 @@
       box-shadow: 0 0 8px rgba(244, 63, 94, 0.8);
     }
 
-    /* Colores por plataforma / servicio */
     .svc-wrap {
       display: inline-flex;
       flex-wrap: wrap;
@@ -656,7 +652,6 @@
       border: 1px solid rgba(52, 211, 153, 0.38);
     }
 
-    /* Vista Móvil: tarjetas verticales */
     .cards-wrap {
       display: grid;
       grid-template-columns: 1fr;
@@ -799,7 +794,7 @@
           <div class="brand-icon">TV</div>
           <div class="brand-title">TV <span>Digital</span></div>
         </div>
-        <span class="brand-label">Gestión de clientes — Rubén 2</span>
+        <span class="brand-label">Gestión de clientes — Gabyu2</span>
       </div>
       <div class="header-actions">
         <button class="btn-prices" type="button" onclick="togglePanelImportes()">💰 Mis importes</button>
@@ -822,7 +817,7 @@
       <div class="prices-grid">
         <label>
           Alias para pagos
-          <input type="text" id="cfgAlias" placeholder="Ej. PARKCITO" />
+          <input type="text" id="cfgAlias" placeholder="Ej. Gabyu2" />
         </label>
         <label>
           Aurix TV
@@ -897,11 +892,11 @@
         <input type="hidden" id="editIndex" value="-1" />
         <label>
           Nombre / Referencia
-          <input type="text" id="nombre" placeholder="Ej. Ruben" required />
+          <input type="text" id="nombre" placeholder="Ej. Cliente" required />
         </label>
         <label>
           Usuario
-          <input type="text" id="usuario" placeholder="Ej. ruben123" />
+          <input type="text" id="usuario" placeholder="Ej. usuario123" />
         </label>
         <label>
           WhatsApp (con código país)
@@ -981,9 +976,9 @@
   </div>
 
   <script>
-    const STORAGE_KEY = 'mis_clientes_tv_digital_ruben2_v1';
-    const CONFIG_KEY = 'config_importes_tv_digital_ruben2_v1';
-    const SERVICIOS_KEY = 'servicios_custom_tv_digital_ruben2_v1';
+    const STORAGE_KEY = 'mis_clientes_tv_digital_gaby_v1';
+    const CONFIG_KEY = 'config_importes_tv_digital_gaby_v1';
+    const SERVICIOS_KEY = 'servicios_custom_tv_digital_gaby_v1';
     const DIAS_POR_VENCER = 3;
     const OPCION_MANUAL = '__MANUAL__';
 
@@ -1006,7 +1001,7 @@
     ];
 
     const IMPORTES_BASE = {
-      alias: 'PARKCITO',
+      alias: 'Gabyu2',
       aurix: '$12.000',
       mia3: '$10.000',
       mia5: '$12.000',
@@ -1628,7 +1623,7 @@
       const url = URL.createObjectURL(blob);
       const a = document.createElement('a');
       a.href = url;
-      a.download = `clientes-tv-digital-ruben2-${new Date().toISOString().slice(0, 10)}.json`;
+      a.download = `clientes-tv-digital-gaby-${new Date().toISOString().slice(0, 10)}.json`;
       a.click();
       URL.revokeObjectURL(url);
     }
@@ -1650,10 +1645,8 @@
             .map(item => {
               if (!item || typeof item !== 'object') return null;
 
-              const nombreBase = String(item.nombre || item.name || '').trim();
+              const nombreFinal = String(item.nombre || item.name || '').trim();
               const usuario = String(item.usuario ?? item.user ?? '').trim();
-              const nombreFinal = nombreBase;
-
               const whatsapp = String(item.whatsapp || item.wsp || item.telefono || item.tel || '').trim();
               const servicio = String(item.servicio || item.service || item.combo || '').trim();
               const vencimiento = String(item.vencimiento || item.date || item.fecha || '').trim();
