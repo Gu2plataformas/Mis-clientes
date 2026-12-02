@@ -462,6 +462,12 @@
       gap: 6px;
     }
 
+    .srv-combo-stack {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+
     .nuevo-servicio-box {
       display: none;
       margin-top: 12px;
@@ -886,7 +892,12 @@
             <span>Servicio / Combo</span>
             <button class="btn-mini-add" type="button" onclick="toggleNuevoServicio()">+ Agregar servicio</button>
           </span>
-          <input type="text" id="servicio" list="serviciosSugeridos" placeholder="Ej. AURIX TV + STELLA TV" required />
+          <span class="srv-combo-stack">
+            <select id="servicioSelector" onchange="seleccionarServicioDesplegable()">
+              <option value="">Elegir de la lista...</option>
+            </select>
+            <input type="text" id="servicio" list="serviciosSugeridos" placeholder="O escribir / editar servicio o combo" required oninput="sincronizarSelectorConInput()" />
+          </span>
           <datalist id="serviciosSugeridos"></datalist>
         </label>
         <label>
@@ -1006,10 +1017,42 @@
 
     function renderDatalistServicios() {
       const dl = document.getElementById('serviciosSugeridos');
-      if (!dl) return;
-      dl.innerHTML = serviciosSugeridos
-        .map(s => `<option value="${escapeHTML(s)}"></option>`)
-        .join('');
+      if (dl) {
+        dl.innerHTML = serviciosSugeridos
+          .map(s => `<option value="${escapeHTML(s)}"></option>`)
+          .join('');
+      }
+
+      const sel = document.getElementById('servicioSelector');
+      if (sel) {
+        const valorActual = (document.getElementById('servicio')?.value || '').trim();
+        sel.innerHTML =
+          '<option value="">Elegir de la lista...</option>' +
+          serviciosSugeridos
+            .map(s => `<option value="${escapeHTML(s)}">${escapeHTML(s)}</option>`)
+            .join('');
+        sincronizarSelectorConInput(valorActual);
+      }
+    }
+
+    function seleccionarServicioDesplegable() {
+      const sel = document.getElementById('servicioSelector');
+      const inp = document.getElementById('servicio');
+      if (!sel || !inp) return;
+      if (sel.value) {
+        inp.value = sel.value;
+      }
+    }
+
+    function sincronizarSelectorConInput(forzarValor) {
+      const sel = document.getElementById('servicioSelector');
+      const inp = document.getElementById('servicio');
+      if (!sel || !inp) return;
+      const val = typeof forzarValor === 'string' ? forzarValor : inp.value.trim();
+      const match = Array.from(sel.options).find(
+        opt => opt.value && normalizarTexto(opt.value) === normalizarTexto(val)
+      );
+      sel.value = match ? match.value : '';
     }
 
     function toggleNuevoServicio(forzarEstado) {
@@ -1049,6 +1092,7 @@
       }
 
       document.getElementById('servicio').value = nombreSrv;
+      sincronizarSelectorConInput(nombreSrv);
       inputSrv.value = '';
       inputImp.value = '';
       toggleNuevoServicio(false);
@@ -1429,6 +1473,7 @@
       document.getElementById('nombre').value = c.nombre;
       document.getElementById('whatsapp').value = c.whatsapp;
       document.getElementById('servicio').value = c.servicio;
+      sincronizarSelectorConInput(c.servicio);
       document.getElementById('vencimiento').value = c.vencimiento;
       document.getElementById('btnSubmit').textContent = 'Guardar cambios';
       document.getElementById('btnCancelar').style.display = 'inline-block';
@@ -1438,6 +1483,7 @@
     function cancelarEdicion() {
       document.getElementById('editIndex').value = '-1';
       document.getElementById('clienteForm').reset();
+      sincronizarSelectorConInput('');
       document.getElementById('btnSubmit').textContent = 'Agregar clientes';
       document.getElementById('btnCancelar').style.display = 'none';
     }
@@ -1521,9 +1567,31 @@
       reader.onload = () => {
         try {
           const data = JSON.parse(reader.result);
-          const lista = Array.isArray(data) ? data : (data && Array.isArray(data.clientes) ? data.clientes : null);
-          if (!lista) throw new Error('Formato inválido');
-          clientes = lista.filter(item => item && item.nombre && item.whatsapp);
+          const listaRaw = Array.isArray(data)
+            ? data
+            : (data && Array.isArray(data.clientes) ? data.clientes : null);
+
+          if (!listaRaw) throw new Error('Formato inválido');
+
+          clientes = listaRaw
+            .map(item => {
+              if (!item || typeof item !== 'object') return null;
+
+              const nombreBase = String(item.nombre || item.name || '').trim();
+              const usuario = String(item.user || item.usuario || '').trim();
+              const nombreFinal = usuario && !nombreBase.includes(usuario)
+                ? `${nombreBase} (${usuario})`
+                : nombreBase;
+
+              const whatsapp = String(item.whatsapp || item.wsp || item.telefono || item.tel || '').trim();
+              const servicio = String(item.servicio || item.service || item.combo || '').trim();
+              const vencimiento = String(item.vencimiento || item.date || item.fecha || '').trim();
+
+              if (!nombreFinal || !whatsapp) return null;
+              return { nombre: nombreFinal, whatsapp, servicio, vencimiento };
+            })
+            .filter(Boolean);
+
           guardarStorage();
 
           if (!Array.isArray(data) && data && data.configImportes && typeof data.configImportes === 'object') {
