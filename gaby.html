@@ -266,4 +266,1583 @@
 
     .prices-grid {
       display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(185px, 
+      grid-template-columns: repeat(auto-fit, minmax(185px, 1fr));
+      gap: 10px;
+      margin-bottom: 10px;
+    }
+
+    .custom-price-card {
+      background: rgba(10, 18, 34, 0.72);
+      border: 1px solid rgba(56, 189, 248, 0.3);
+      border-radius: 10px;
+      padding: 8px;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+
+    .custom-price-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 6px;
+      font-size: 0.8rem;
+      font-weight: 700;
+      color: #e2e8f0;
+    }
+
+    .btn-x {
+      padding: 2px 7px;
+      font-size: 0.75rem;
+      border-radius: 6px;
+    }
+
+    .combo-builder-box {
+      margin-top: 14px;
+      padding: 13px;
+      border-radius: 11px;
+      background: #0b1528;
+      border: 1px solid #2b4470;
+    }
+
+    .combo-builder-title {
+      font-size: 0.9rem;
+      font-weight: 800;
+      color: #fbbf24;
+      margin-bottom: 8px;
+    }
+
+    .combo-checks {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 10px;
+    }
+
+    .combo-chip {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 6px 10px;
+      border-radius: 8px;
+      background: #101b30;
+      border: 1px solid #2c436b;
+      font-size: 0.82rem;
+      font-weight: 700;
+      color: #e2e8f0;
+      cursor: pointer;
+    }
+
+    .combo-chip input {
+      width: auto;
+      padding: 0;
+      accent-color: #00d2ff;
+    }
+
+    .combo-builder-row {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(175px, 1fr));
+      gap: 10px;
+      align-items: end;
+    }
+
+    .prices-footer {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      margin-top: 14px;
+    }
+
+    .saved-msg {
+      font-size: 0.85rem;
+      font-weight: 700;
+      color: #34d399;
+      min-height: 1.2em;
+    }
+
+    /* Tarjetas clicables de resumen */
+    .stats {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+      gap: 12px;
+      margin-bottom: 18px;
+    }
+
+    .stat-card {
+      background: var(--panel);
+      border: 2px solid var(--border);
+      border-radius: 13px;
+      padding: 14px;
+      text-align: left;
+      cursor: pointer;
+      position: relative;
+      overflow: hidden;
+      transition: transform 0.14s ease, border-color 0.15s ease, box-shadow 0.15s ease;
+    }
+
+    .stat-card:hover {
+      transform: translateY(-2px);
+    }
+
+    .stat-card .num {
+      font-size: 1.65rem;
+      font-weight: 900;
+      line-height: 1.1;
+      margin-bottom: 4px;
+    }
+
+    .stat-card .lbl {
+      font-size: 0.84rem;
+      font-weight: 700;
+      color: #cbd5e1;
+    }
+
+    .stat-total {
+      background: linear-gradient(145deg, #112240 0%, #0d1930 100%);
+      border-color: rgba(56, 189, 248, 0.35);
+    }
+    .stat-total .num { color: #38bdf8; }
+    .stat-total.active-filter {
+      border-color: #38bdf8;
+      box-shadow: 0 0 18px rgba(56, 189, 248, 0.32);
+    }
+
+    .stat-activo {
+      background: linear-gradient(145deg, #0d2b26 0%, #0b1f22 100%);
+      border-color: rgba(16, 185, 129, 0.35);
+    }
+    .stat-activo .num { color: #34d399; }
+    .stat-activo.active-filter {
+      border-color: #10b981;
+      box-shadow: 0 0 18px rgba(16, 185, 129, 0.32);
+    }
+
+    .stat-por-vencer {
+      background: linear-gradient(145deg, #2d2211 0%, #1e1812 100%);
+      border-color: rgba(245, 158, 11, 0.4);
+    }
+    .stat-por-vencer .num { color: #fbbf24; }
+    .stat-por-vencer.active-filter {
+      border-color: #f59e0b;
+      box-shadow: 0 0 18px rgba(245, 158, 11, 0.34);
+    }
+
+    .stat-vencido {
+      background: linear-gradient(145deg, #2e121d 0%, #1f101a 100%);
+      border-color: rgba(244, 63, 94, 0.4);
+    }
+    .stat-vencido .num { color: #fb7185; }
+    .stat-vencido.active-filter {
+      border-color: #f43f5e;
+      box-shadow: 0 0 18px rgba(244, 63, 94, 0.34);
+    }
+
+    .form-panel {
+      background: var(--panel);
+      border: 1px solid var(--border);
+      border-radius: 13px;
+      padding: 15px;
+      margin-bottom: 16px;
+      box-shadow: 0 6px 18px rgba(0, 0, 0, 0.22);
+    }
+
+    .form-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(175px, 1fr));
+      gap: 10px;
+      align-items: end;
+    }
+
+    .label-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 6px;
+    }
+
+    #servicioManual {
+      display: none;
+      margin-top: 6px;
+    }
+
+    #servicioManual.open {
+      display: block;
+    }
+
+    .nuevo-servicio-box {
+      display: none;
+      margin-top: 12px;
+      padding: 12px;
+      border-radius: 10px;
+      background: #0b1528;
+      border: 1px dashed #38bdf8;
+      gap: 10px;
+      flex-wrap: wrap;
+      align-items: center;
+    }
+
+    .nuevo-servicio-box.open {
+      display: flex;
+    }
+
+    .nuevo-servicio-box input {
+      flex: 1 1 200px;
+    }
+
+    .form-submit-wrap {
+      display: flex;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 8px;
+      min-height: 42px;
+    }
+
+    label {
+      display: flex;
+      flex-direction: column;
+      gap: 5px;
+      font-size: 0.82rem;
+      font-weight: 600;
+      color: #cbd5e1;
+    }
+
+    .toolbar {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-bottom: 14px;
+    }
+
+    .toolbar input {
+      flex: 1 1 220px;
+    }
+
+    /* Vista PC: tabla horizontal */
+    .table-wrap {
+      display: none;
+      background: var(--panel);
+      border: 1px solid var(--border);
+      border-radius: 13px;
+      overflow-x: auto;
+      box-shadow: 0 6px 18px rgba(0, 0, 0, 0.25);
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      min-width: 940px;
+    }
+
+    th,
+    td {
+      padding: 12px 13px;
+      text-align: left;
+      border-bottom: 1px solid var(--border);
+      font-size: 0.9rem;
+    }
+
+    th {
+      background: #0b1426;
+      color: #7dd3fc;
+      font-size: 0.78rem;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+    }
+
+    tbody tr.row-activo {
+      border-left: 4px solid #10b981;
+    }
+
+    tbody tr.row-por-vencer {
+      border-left: 4px solid #f59e0b;
+      background: rgba(245, 158, 11, 0.04);
+    }
+
+    tbody tr.row-vencido {
+      border-left: 4px solid #f43f5e;
+      background: rgba(244, 63, 94, 0.04);
+    }
+
+    tbody tr:hover {
+      background: rgba(56, 189, 248, 0.06);
+    }
+
+    tr:last-child td {
+      border-bottom: none;
+    }
+
+    .cliente-cell {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .usuario-tag {
+      color: #93c5fd;
+      font-weight: 700;
+      font-size: 0.86rem;
+    }
+
+    .nota-texto {
+      color: #cbd5e1;
+      font-size: 0.85rem;
+      max-width: 240px;
+      word-break: break-word;
+    }
+
+    .status-dot {
+      width: 10px;
+      height: 10px;
+      border-radius: 50%;
+      flex-shrink: 0;
+    }
+
+    .dot-activo {
+      background: #10b981;
+      box-shadow: 0 0 8px rgba(16, 185, 129, 0.75);
+    }
+
+    .dot-por-vencer {
+      background: #f59e0b;
+      box-shadow: 0 0 8px rgba(245, 158, 11, 0.8);
+    }
+
+    .dot-vencido {
+      background: #f43f5e;
+      box-shadow: 0 0 8px rgba(244, 63, 94, 0.8);
+    }
+
+    /* Colores por plataforma / servicio */
+    .svc-wrap {
+      display: inline-flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 5px;
+      vertical-align: middle;
+    }
+
+    .svc-pill {
+      display: inline-block;
+      padding: 2px 8px;
+      border-radius: 7px;
+      font-size: 0.78rem;
+      font-weight: 800;
+      letter-spacing: 0.01em;
+    }
+
+    .svc-aurix {
+      background: rgba(56, 189, 248, 0.18);
+      color: #7dd3fc;
+      border: 1px solid rgba(56, 189, 248, 0.42);
+    }
+
+    .svc-mia {
+      background: rgba(168, 85, 247, 0.2);
+      color: #d8b4fe;
+      border: 1px solid rgba(168, 85, 247, 0.45);
+    }
+
+    .svc-stella {
+      background: rgba(244, 114, 182, 0.2);
+      color: #f9a8d4;
+      border: 1px solid rgba(244, 114, 182, 0.45);
+    }
+
+    .svc-otro {
+      background: rgba(52, 211, 153, 0.16);
+      color: #6ee7b7;
+      border: 1px solid rgba(52, 211, 153, 0.38);
+    }
+
+    /* Vista Móvil: tarjetas verticales */
+    .cards-wrap {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 11px;
+    }
+
+    .client-card {
+      background: linear-gradient(145deg, #111d35 0%, #0d1628 100%);
+      border: 1px solid #294066;
+      border-radius: 13px;
+      padding: 14px;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      box-shadow: 0 4px 14px rgba(0, 0, 0, 0.25);
+    }
+
+    .card-activo {
+      border-left: 4px solid #10b981;
+    }
+
+    .card-por-vencer {
+      border-left: 4px solid #f59e0b;
+    }
+
+    .card-vencido {
+      border-left: 4px solid #f43f5e;
+    }
+
+    .card-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 8px;
+    }
+
+    .client-name {
+      font-weight: 800;
+      font-size: 1.04rem;
+      color: #ffffff;
+    }
+
+    .meta {
+      font-size: 0.86rem;
+      color: #cbd5e1;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .price-tag {
+      color: #34d399;
+      font-weight: 800;
+    }
+
+    .badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 4px 10px;
+      border-radius: 999px;
+      font-size: 0.76rem;
+      font-weight: 800;
+      white-space: nowrap;
+    }
+
+    .b-activo {
+      background: rgba(16, 185, 129, 0.2);
+      color: #6ee7b7;
+      border: 1px solid rgba(16, 185, 129, 0.4);
+    }
+
+    .b-por-vencer {
+      background: rgba(245, 158, 11, 0.22);
+      color: #fcd34d;
+      border: 1px solid rgba(245, 158, 11, 0.45);
+    }
+
+    .b-vencido {
+      background: rgba(244, 63, 94, 0.22);
+      color: #fda4af;
+      border: 1px solid rgba(244, 63, 94, 0.45);
+    }
+
+    .actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+    }
+
+    .actions button {
+      padding: 6px 10px;
+      font-size: 0.82rem;
+    }
+
+    .empty {
+      text-align: center;
+      padding: 28px 14px;
+      color: var(--muted);
+      background: var(--panel);
+      border: 1px dashed var(--border);
+      border-radius: 13px;
+    }
+
+    @media (min-width: 820px) {
+      body:not(.force-mobile) .table-wrap {
+        display: block;
+      }
+
+      body:not(.force-mobile) .cards-wrap {
+        display: none;
+      }
+    }
+
+    body.force-mobile .container {
+      max-width: 480px;
+    }
+
+    body.force-mobile .table-wrap {
+      display: none !important;
+    }
+
+    body.force-mobile .cards-wrap {
+      display: grid !important;
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <header>
+      <div class="brand">
+        <img
+          src="LogoTvDigital1.png"
+          alt="Logo TV Digital"
+          class="brand-logo"
+          onerror="this.style.display='none'; document.getElementById('brandFallback').style.display='flex';"
+        />
+        <div class="brand-fallback" id="brandFallback">
+          <div class="brand-icon">TV</div>
+          <div class="brand-title">TV <span>Digital</span></div>
+        </div>
+        <span class="brand-label">Gestión de clientes — Rubén 2</span>
+      </div>
+      <div class="header-actions">
+        <button class="btn-prices" type="button" onclick="togglePanelImportes()">💰 Mis importes</button>
+        <button class="btn-mode" type="button" id="btnToggleVista" onclick="alternarVista()">📱 Vista Móvil</button>
+        <button class="btn-ghost" type="button" onclick="exportarJSON()">Exportar JSON</button>
+        <button class="btn-ghost" type="button" onclick="document.getElementById('importFile').click()">Importar JSON</button>
+        <input id="importFile" type="file" accept="*/*" style="display:none" onchange="importarJSON(event)" />
+      </div>
+    </header>
+
+    <section class="prices-panel" id="pricesPanel">
+      <div class="prices-head">
+        <div>
+          <div class="prices-title">Mis importes — Servicios y combos</div>
+          <div class="prices-sub">Acá figuran los servicios y combos base y también los nuevos que agregues o armes. Poneles su importe y guardá.</div>
+        </div>
+        <button class="btn-ghost" type="button" onclick="restaurarImportesBase()">Restablecer base</button>
+      </div>
+
+      <div class="prices-grid">
+        <label>
+          Alias para pagos
+          <input type="text" id="cfgAlias" placeholder="Ej. PARKCITO" />
+        </label>
+        <label>
+          Aurix TV
+          <input type="text" id="cfgAurix" placeholder="Ej. $12.000" />
+        </label>
+        <label>
+          Mia TV (3 disp.)
+          <input type="text" id="cfgMia3" placeholder="Ej. $10.000" />
+        </label>
+        <label>
+          Mia TV (5 disp.)
+          <input type="text" id="cfgMia5" placeholder="Ej. $12.000" />
+        </label>
+        <label>
+          Stella TV
+          <input type="text" id="cfgStella" placeholder="Ej. $16.000" />
+        </label>
+        <label>
+          Aurix + Mia
+          <input type="text" id="cfgAurixMia" placeholder="Ej. $15.000" />
+        </label>
+        <label>
+          Aurix + Stella
+          <input type="text" id="cfgAurixStella" placeholder="Ej. $22.000" />
+        </label>
+        <label>
+          Mia + Stella
+          <input type="text" id="cfgMiaStella" placeholder="Ej. $22.000" />
+        </label>
+        <label>
+          Triple (Aurix + Stella + Mia)
+          <input type="text" id="cfgTriple" placeholder="Ej. $25.000" />
+        </label>
+      </div>
+
+      <div id="customPricesBlock" style="display:none;">
+        <div class="prices-section-label">Servicios y combos agregados por vos</div>
+        <div class="prices-grid" id="customPricesGrid"></div>
+      </div>
+
+      <div class="combo-builder-box">
+        <div class="combo-builder-title">Armar combo o sumar servicio y asignarle importe</div>
+        <div class="combo-checks" id="comboChecks"></div>
+        <div class="combo-builder-row">
+          <label>
+            Nombre del servicio o combo
+            <input type="text" id="comboNombreInput" placeholder="Marcá servicios o escribí uno" />
+          </label>
+          <label>
+            Importe correspondiente
+            <input type="text" id="comboImporteInput" placeholder="Ej. $18.000" />
+          </label>
+          <div class="form-submit-wrap">
+            <button class="btn-primary" type="button" onclick="guardarComboOServicioEnImportes()">Guardar en Mis importes</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="prices-footer">
+        <span class="saved-msg" id="pricesSavedMsg"></span>
+        <div class="actions">
+          <button class="btn-primary" type="button" onclick="guardarImportes()">Guardar importes</button>
+          <button class="btn-ghost" type="button" onclick="togglePanelImportes(false)">Cerrar</button>
+        </div>
+      </div>
+    </section>
+
+    <section class="stats" id="stats"></section>
+
+    <section class="form-panel">
+      <form class="form-grid" id="clienteForm" onsubmit="guardarCliente(event)">
+        <input type="hidden" id="editIndex" value="-1" />
+        <label>
+          Nombre / Referencia
+          <input type="text" id="nombre" placeholder="Ej. Ruben" required />
+        </label>
+        <label>
+          Usuario
+          <input type="text" id="usuario" placeholder="Ej. ruben123" />
+        </label>
+        <label>
+          WhatsApp (con código país)
+          <input type="tel" id="whatsapp" placeholder="Ej. 549343..." required />
+        </label>
+        <label>
+          <span class="label-row">
+            <span>Servicio / Combo</span>
+            <button class="btn-mini-add" type="button" onclick="toggleNuevoServicio()">+ Agregar servicio</button>
+          </span>
+          <select id="servicioSelector" required onchange="manejarCambioServicioSelector()">
+            <option value="">Elegir servicio o combo...</option>
+          </select>
+          <input type="text" id="servicioManual" placeholder="Escribí el servicio o combo..." />
+        </label>
+        <label>
+          Vencimiento
+          <input type="date" id="vencimiento" required />
+        </label>
+        <label>
+          Notas
+          <input type="text" id="notas" placeholder="Ej. Paga por transferencia..." />
+        </label>
+        <div class="form-submit-wrap">
+          <button class="btn-primary btn-add" type="submit" id="btnSubmit">Agregar clientes</button>
+          <button class="btn-ghost" type="button" id="btnCancelar" onclick="cancelarEdicion()" style="display:none">Cancelar</button>
+        </div>
+      </form>
+
+      <div class="nuevo-servicio-box" id="nuevoServicioBox">
+        <input type="text" id="nuevoServicioInput" placeholder="Nombre del nuevo servicio (ej. FLOW TV)" />
+        <input type="text" id="nuevoServicioImporteInput" placeholder="Importe (opcional, ej. $11.000)" style="max-width:190px;" />
+        <button class="btn-primary" type="button" onclick="agregarServicioPersonalizado()">Agregar servicio</button>
+        <button class="btn-ghost" type="button" onclick="toggleNuevoServicio(false)">Cerrar</button>
+      </div>
+    </section>
+
+    <section class="toolbar">
+      <input type="search" id="buscar" placeholder="Buscar por nombre, usuario, servicio, nota o número..." oninput="render()" />
+      <select id="filtroEstado" onchange="render()">
+        <option value="todos">Todos los estados</option>
+        <option value="activo">Activos</option>
+        <option value="por-vencer">Por vencer (≤ 3 días)</option>
+        <option value="vencido">Vencidos</option>
+      </select>
+      <select id="filtroCombo" onchange="render()">
+        <option value="todos">Todos los servicios/combos</option>
+        <option value="aurix">Aurix TV</option>
+        <option value="mia">Mia TV</option>
+        <option value="stella">Stella TV</option>
+        <option value="aurix-mia">Aurix + Mia</option>
+        <option value="aurix-stella">Aurix + Stella</option>
+        <option value="mia-stella">Mia + Stella</option>
+        <option value="triple">Triple (Aurix + Stella + Mia)</option>
+      </select>
+    </section>
+
+    <section class="table-wrap">
+      <table>
+        <thead>
+          <tr>
+            <th>Cliente</th>
+            <th>Usuario</th>
+            <th>WhatsApp</th>
+            <th>Servicio / Combo</th>
+            <th>Vencimiento</th>
+            <th>Notas</th>
+            <th>Estado</th>
+            <th>Acciones</th>
+          </tr>
+        </thead>
+        <tbody id="tbodyClientes"></tbody>
+      </table>
+    </section>
+
+    <section class="cards-wrap" id="cardsClientes"></section>
+  </div>
+
+  <script>
+    const STORAGE_KEY = 'mis_clientes_tv_digital_ruben2_v1';
+    const CONFIG_KEY = 'config_importes_tv_digital_ruben2_v1';
+    const SERVICIOS_KEY = 'servicios_custom_tv_digital_ruben2_v1';
+    const DIAS_POR_VENCER = 3;
+    const OPCION_MANUAL = '__MANUAL__';
+
+    const SERVICIOS_BASE = [
+      'AURIX TV',
+      'MIA TV (3 dispositivos)',
+      'MIA TV (5 dispositivos)',
+      'STELLA TV',
+      'AURIX TV + MIA TV',
+      'AURIX TV + STELLA TV',
+      'MIA TV + STELLA TV',
+      'AURIX TV + STELLA TV + MIA TV'
+    ];
+
+    const SERVICIOS_INDIVIDUALES_BASE = [
+      'AURIX TV',
+      'MIA TV (3 dispositivos)',
+      'MIA TV (5 dispositivos)',
+      'STELLA TV'
+    ];
+
+    const IMPORTES_BASE = {
+      alias: 'PARKCITO',
+      aurix: '$12.000',
+      mia3: '$10.000',
+      mia5: '$12.000',
+      stella: '$16.000',
+      aurixMia: '$15.000',
+      aurixStella: '$22.000',
+      miaStella: '$22.000',
+      triple: '$25.000',
+      personalizados: {}
+    };
+
+    let serviciosSugeridos = cargarServiciosSugeridos();
+    let configImportes = cargarConfigImportes();
+    let clientes = cargarClientes();
+    let vistaMovilForzada = false;
+
+    function cargarServiciosSugeridos() {
+      try {
+        const raw = localStorage.getItem(SERVICIOS_KEY);
+        const parsed = raw ? JSON.parse(raw) : [];
+        const extras = Array.isArray(parsed) ? parsed : [];
+        return [...new Set([...SERVICIOS_BASE, ...extras])];
+      } catch {
+        return [...SERVICIOS_BASE];
+      }
+    }
+
+    function guardarServiciosSugeridos() {
+      const extras = serviciosSugeridos.filter(s => !SERVICIOS_BASE.includes(s));
+      localStorage.setItem(SERVICIOS_KEY, JSON.stringify(extras));
+    }
+
+    function renderDatalistServicios() {
+      const sel = document.getElementById('servicioSelector');
+      if (!sel) return;
+      const valorActual = obtenerValorServicioFormulario();
+      sel.innerHTML =
+        '<option value="">Elegir servicio o combo...</option>' +
+        serviciosSugeridos
+          .map(s => `<option value="${escapeHTML(s)}">${escapeHTML(s)}</option>`)
+          .join('') +
+        `<option value="${OPCION_MANUAL}">Otro / Escribir manual...</option>`;
+      asignarValorServicioFormulario(valorActual);
+    }
+
+    function manejarCambioServicioSelector() {
+      const sel = document.getElementById('servicioSelector');
+      const manual = document.getElementById('servicioManual');
+      if (!sel || !manual) return;
+
+      if (sel.value === OPCION_MANUAL) {
+        manual.classList.add('open');
+        manual.required = true;
+        manual.focus();
+      } else {
+        manual.classList.remove('open');
+        manual.required = false;
+        manual.value = '';
+      }
+    }
+
+    function obtenerValorServicioFormulario() {
+      const sel = document.getElementById('servicioSelector');
+      const manual = document.getElementById('servicioManual');
+      if (!sel) return '';
+      if (sel.value === OPCION_MANUAL) {
+        return (manual?.value || '').trim();
+      }
+      return (sel.value || '').trim();
+    }
+
+    function asignarValorServicioFormulario(valor) {
+      const sel = document.getElementById('servicioSelector');
+      const manual = document.getElementById('servicioManual');
+      if (!sel || !manual) return;
+
+      const limpio = String(valor || '').trim();
+      if (!limpio) {
+        sel.value = '';
+        manual.classList.remove('open');
+        manual.required = false;
+        manual.value = '';
+        return;
+      }
+
+      const match = Array.from(sel.options).find(
+        opt => opt.value && opt.value !== OPCION_MANUAL && normalizarTexto(opt.value) === normalizarTexto(limpio)
+      );
+
+      if (match) {
+        sel.value = match.value;
+        manual.classList.remove('open');
+        manual.required = false;
+        manual.value = '';
+      } else {
+        sel.value = OPCION_MANUAL;
+        manual.classList.add('open');
+        manual.required = true;
+        manual.value = limpio;
+      }
+    }
+
+    function toggleNuevoServicio(forzarEstado) {
+      const box = document.getElementById('nuevoServicioBox');
+      const abrir = typeof forzarEstado === 'boolean' ? forzarEstado : !box.classList.contains('open');
+      box.classList.toggle('open', abrir);
+      if (abrir) {
+        document.getElementById('nuevoServicioInput').focus();
+      }
+    }
+
+    function agregarServicioPersonalizado() {
+      const inputSrv = document.getElementById('nuevoServicioInput');
+      const inputImp = document.getElementById('nuevoServicioImporteInput');
+      const nombreSrv = (inputSrv.value || '').trim();
+      if (!nombreSrv) {
+        inputSrv.focus();
+        return;
+      }
+
+      const existe = serviciosSugeridos.some(s => normalizarTexto(s) === normalizarTexto(nombreSrv));
+      if (!existe) {
+        serviciosSugeridos.push(nombreSrv);
+        guardarServiciosSugeridos();
+        renderDatalistServicios();
+      }
+
+      const impLimpio = (inputImp.value || '').trim();
+      if (impLimpio) {
+        configImportes.personalizados = configImportes.personalizados || {};
+        configImportes.personalizados[nombreSrv] = formatearMontoInput(impLimpio, configImportes.aurix);
+        guardarConfigStorage();
+      } else if (!buscarImportePersonalizado(nombreSrv)) {
+        configImportes.personalizados = configImportes.personalizados || {};
+        configImportes.personalizados[nombreSrv] = '';
+        guardarConfigStorage();
+      }
+
+      asignarValorServicioFormulario(nombreSrv);
+      inputSrv.value = '';
+      inputImp.value = '';
+      toggleNuevoServicio(false);
+      renderCustomPricesUI();
+      renderComboBuilderChecks();
+      render();
+    }
+
+    function cargarConfigImportes() {
+      try {
+        const raw = localStorage.getItem(CONFIG_KEY);
+        const parsed = raw ? JSON.parse(raw) : {};
+        const personalizados = (parsed && typeof parsed.personalizados === 'object' && parsed.personalizados !== null)
+          ? parsed.personalizados
+          : {};
+        return {
+          ...IMPORTES_BASE,
+          ...(parsed && typeof parsed === 'object' ? parsed : {}),
+          personalizados
+        };
+      } catch {
+        return { ...IMPORTES_BASE, personalizados: {} };
+      }
+    }
+
+    function guardarConfigStorage() {
+      localStorage.setItem(CONFIG_KEY, JSON.stringify(configImportes));
+    }
+
+    function formatearMontoInput(valor, respaldo) {
+      const limpio = String(valor || '').trim();
+      if (!limpio) return respaldo;
+      return limpio.startsWith('$') ? limpio : `$${limpio}`;
+    }
+
+    function leerInputsPersonalizadosDesdeDOM() {
+      const actual = { ...(configImportes.personalizados || {}) };
+      document.querySelectorAll('[data-custom-key]').forEach(inp => {
+        const key = inp.getAttribute('data-custom-key');
+        const val = inp.value.trim();
+        actual[key] = val ? formatearMontoInput(val, '') : '';
+      });
+      return actual;
+    }
+
+    function renderCustomPricesUI() {
+      const block = document.getElementById('customPricesBlock');
+      const grid = document.getElementById('customPricesGrid');
+      const personalizados = configImportes.personalizados || {};
+      const keys = Object.keys(personalizados);
+
+      if (!keys.length) {
+        block.style.display = 'none';
+        grid.innerHTML = '';
+        return;
+      }
+
+      block.style.display = 'block';
+      grid.innerHTML = keys.map(key => `
+        <div class="custom-price-card">
+          <div class="custom-price-top">
+            <span>${escapeHTML(key)}</span>
+            <button class="btn-danger btn-x" type="button" title="Quitar" onclick="quitarServicioOComboPersonalizado(${JSON.stringify(key).replace(/"/g, '&quot;')})">✕</button>
+          </div>
+          <input
+            type="text"
+            data-custom-key="${escapeHTML(key)}"
+            value="${escapeHTML(personalizados[key] || '')}"
+            placeholder="Ej. $18.000"
+          />
+        </div>
+      `).join('');
+    }
+
+    function quitarServicioOComboPersonalizado(key) {
+      if (!configImportes.personalizados || !(key in configImportes.personalizados)) return;
+      delete configImportes.personalizados[key];
+      serviciosSugeridos = serviciosSugeridos.filter(s => s !== key);
+      guardarServiciosSugeridos();
+      guardarConfigStorage();
+      renderDatalistServicios();
+      renderCustomPricesUI();
+      renderComboBuilderChecks();
+      render();
+      document.getElementById('pricesSavedMsg').textContent = `✓ Se quitó "${key}"`;
+    }
+
+    function obtenerCandidatosParaCombo() {
+      const personalizados = Object.keys(configImportes.personalizados || {});
+      const extras = serviciosSugeridos.filter(s => !SERVICIOS_BASE.includes(s));
+      const baseUnicos = SERVICIOS_INDIVIDUALES_BASE.filter(s => !extras.includes(s));
+      return [...new Set([...baseUnicos, ...extras, ...personalizados])];
+    }
+
+    function renderComboBuilderChecks() {
+      const wrap = document.getElementById('comboChecks');
+      if (!wrap) return;
+      const candidatos = obtenerCandidatosParaCombo();
+
+      wrap.innerHTML = candidatos.map(srv => `
+        <label class="combo-chip">
+          <input type="checkbox" value="${escapeHTML(srv)}" onchange="actualizarNombreComboDesdeChecks()" />
+          <span>${escapeHTML(srv)}</span>
+        </label>
+      `).join('');
+    }
+
+    function actualizarNombreComboDesdeChecks() {
+      const marcados = Array.from(document.querySelectorAll('#comboChecks input[type="checkbox"]:checked'))
+        .map(cb => cb.value.trim())
+        .filter(Boolean);
+
+      const inputNombre = document.getElementById('comboNombreInput');
+      if (marcados.length) {
+        inputNombre.value = marcados.join(' + ');
+      }
+    }
+
+    function guardarComboOServicioEnImportes() {
+      const nombreInput = document.getElementById('comboNombreInput');
+      const importeInput = document.getElementById('comboImporteInput');
+      const nombre = (nombreInput.value || '').trim();
+      if (!nombre) {
+        nombreInput.focus();
+        return;
+      }
+
+      const importe = importeInput.value.trim()
+        ? formatearMontoInput(importeInput.value, '')
+        : '';
+
+      configImportes.personalizados = leerInputsPersonalizadosDesdeDOM();
+      configImportes.personalizados[nombre] = importe;
+      guardarConfigStorage();
+
+      if (!serviciosSugeridos.some(s => normalizarTexto(s) === normalizarTexto(nombre))) {
+        serviciosSugeridos.push(nombre);
+        guardarServiciosSugeridos();
+        renderDatalistServicios();
+      }
+
+      nombreInput.value = '';
+      importeInput.value = '';
+      document.querySelectorAll('#comboChecks input[type="checkbox"]').forEach(cb => {
+        cb.checked = false;
+      });
+
+      renderCustomPricesUI();
+      renderComboBuilderChecks();
+      render();
+      document.getElementById('pricesSavedMsg').textContent = `✓ Guardado "${nombre}" en Mis importes`;
+    }
+
+    function llenarFormularioImportes() {
+      document.getElementById('cfgAlias').value = configImportes.alias || IMPORTES_BASE.alias;
+      document.getElementById('cfgAurix').value = configImportes.aurix;
+      document.getElementById('cfgMia3').value = configImportes.mia3;
+      document.getElementById('cfgMia5').value = configImportes.mia5;
+      document.getElementById('cfgStella').value = configImportes.stella;
+      document.getElementById('cfgAurixMia').value = configImportes.aurixMia;
+      document.getElementById('cfgAurixStella').value = configImportes.aurixStella;
+      document.getElementById('cfgMiaStella').value = configImportes.miaStella;
+      document.getElementById('cfgTriple').value = configImportes.triple;
+      renderCustomPricesUI();
+      renderComboBuilderChecks();
+    }
+
+    function togglePanelImportes(forzarEstado) {
+      const panel = document.getElementById('pricesPanel');
+      const abrir = typeof forzarEstado === 'boolean' ? forzarEstado : !panel.classList.contains('open');
+      panel.classList.toggle('open', abrir);
+      document.getElementById('pricesSavedMsg').textContent = '';
+      if (abrir) llenarFormularioImportes();
+    }
+
+    function guardarImportes() {
+      configImportes = {
+        alias: document.getElementById('cfgAlias').value.trim() || IMPORTES_BASE.alias,
+        aurix: formatearMontoInput(document.getElementById('cfgAurix').value, IMPORTES_BASE.aurix),
+        mia3: formatearMontoInput(document.getElementById('cfgMia3').value, IMPORTES_BASE.mia3),
+        mia5: formatearMontoInput(document.getElementById('cfgMia5').value, IMPORTES_BASE.mia5),
+        stella: formatearMontoInput(document.getElementById('cfgStella').value, IMPORTES_BASE.stella),
+        aurixMia: formatearMontoInput(document.getElementById('cfgAurixMia').value, IMPORTES_BASE.aurixMia),
+        aurixStella: formatearMontoInput(document.getElementById('cfgAurixStella').value, IMPORTES_BASE.aurixStella),
+        miaStella: formatearMontoInput(document.getElementById('cfgMiaStella').value, IMPORTES_BASE.miaStella),
+        triple: formatearMontoInput(document.getElementById('cfgTriple').value, IMPORTES_BASE.triple),
+        personalizados: leerInputsPersonalizadosDesdeDOM()
+      };
+      guardarConfigStorage();
+      llenarFormularioImportes();
+      render();
+      document.getElementById('pricesSavedMsg').textContent = '✓ Importes guardados';
+    }
+
+    function restaurarImportesBase() {
+      const personalizadosActuales = { ...(configImportes.personalizados || {}) };
+      configImportes = {
+        ...IMPORTES_BASE,
+        personalizados: personalizadosActuales
+      };
+      guardarConfigStorage();
+      llenarFormularioImportes();
+      render();
+      document.getElementById('pricesSavedMsg').textContent = '✓ Valores base restaurados';
+    }
+
+    function alternarVista() {
+      vistaMovilForzada = !vistaMovilForzada;
+      document.body.classList.toggle('force-mobile', vistaMovilForzada);
+      const btn = document.getElementById('btnToggleVista');
+      btn.textContent = vistaMovilForzada ? '💻 Vista PC' : '📱 Vista Móvil';
+    }
+
+    function filtrarDesdeTarjeta(estado) {
+      const selectEstado = document.getElementById('filtroEstado');
+      selectEstado.value = (selectEstado.value === estado && estado !== 'todos') ? 'todos' : estado;
+      render();
+    }
+
+    function cargarClientes() {
+      try {
+        const raw = localStorage.getItem(STORAGE_KEY);
+        const parsed = raw ? JSON.parse(raw) : [];
+        if (!Array.isArray(parsed)) return [];
+        return parsed.map(item => ({
+          ...item,
+          usuario: String(item?.usuario ?? item?.user ?? '').trim(),
+          notas: String(item?.notas ?? item?.nota ?? item?.observaciones ?? '').trim()
+        }));
+      } catch {
+        return [];
+      }
+    }
+
+    function guardarStorage() {
+      localStorage.setItem(STORAGE_KEY, JSON.stringify(clientes));
+    }
+
+    function normalizarTexto(txt) {
+      return String(txt || '')
+        .toLowerCase()
+        .normalize('NFD')
+        .replace(/[\u0300-\u036f]/g, '');
+    }
+
+    function detectarTipoCombo(nombreServicio) {
+      const s = normalizarTexto(nombreServicio);
+      const tieneAurix = s.includes('aurix');
+      const tieneMia = s.includes('mia');
+      const tieneStella = s.includes('stella');
+
+      if (tieneAurix && tieneMia && tieneStella) return 'triple';
+      if (tieneMia && tieneStella) return 'mia-stella';
+      if (tieneAurix && tieneStella) return 'aurix-stella';
+      if (tieneAurix && tieneMia) return 'aurix-mia';
+      if (tieneStella) return 'stella';
+      if (tieneMia) return 'mia';
+      if (tieneAurix) return 'aurix';
+      return 'otro';
+    }
+
+    function clasePorParteServicio(parte) {
+      const p = normalizarTexto(parte);
+      if (p.includes('aurix')) return 'svc-aurix';
+      if (p.includes('mia')) return 'svc-mia';
+      if (p.includes('stella')) return 'svc-stella';
+      return 'svc-otro';
+    }
+
+    function renderServicioColoreado(nombreServicio) {
+      const limpio = String(nombreServicio || '').trim();
+      if (!limpio) return '<span class="svc-pill svc-otro">-</span>';
+
+      const partes = limpio
+        .split(/\s*\+\s*|\s*,\s*|\s+y\s+/i)
+        .map(x => x.trim())
+        .filter(Boolean);
+
+      const lista = partes.length ? partes : [limpio];
+      const pills = lista
+        .map(parte => `<span class="svc-pill ${clasePorParteServicio(parte)}">${escapeHTML(parte)}</span>`)
+        .join('');
+
+      return `<span class="svc-wrap">${pills}</span>`;
+    }
+
+    function buscarImportePersonalizado(nombreServicio) {
+      const personalizados = configImportes.personalizados || {};
+      if (personalizados[nombreServicio]) {
+        return personalizados[nombreServicio];
+      }
+      const objetivo = normalizarTexto(nombreServicio).replace(/\s+/g, ' ').trim();
+      for (const [clave, monto] of Object.entries(personalizados)) {
+        if (!monto) continue;
+        if (normalizarTexto(clave).replace(/\s+/g, ' ').trim() === objetivo) {
+          return monto;
+        }
+      }
+      return '';
+    }
+
+    function obtenerImportePorServicio(nombreServicio) {
+      const personalizado = buscarImportePersonalizado(nombreServicio);
+      if (personalizado) return personalizado;
+
+      const s = normalizarTexto(nombreServicio);
+      const tipo = detectarTipoCombo(s);
+
+      if (tipo === 'triple') return configImportes.triple;
+      if (tipo === 'aurix-stella') return configImportes.aurixStella;
+      if (tipo === 'mia-stella') return configImportes.miaStella;
+      if (tipo === 'aurix-mia') return configImportes.aurixMia;
+      if (tipo === 'stella') return configImportes.stella;
+      if (tipo === 'mia') {
+        if (/\b5\b/.test(s) || s.includes('5 disp') || s.includes('cinco')) {
+          return configImportes.mia5;
+        }
+        return configImportes.mia3;
+      }
+      return configImportes.aurix;
+    }
+
+    function formatearFecha(fechaStr) {
+      const partes = String(fechaStr || '').split('-');
+      if (partes.length !== 3) return fechaStr || '-';
+      return `${partes[2]}/${partes[1]}/${partes[0]}`;
+    }
+
+    function fechaAValorOrden(fechaStr) {
+      const partes = String(fechaStr || '').split('-').map(Number);
+      if (partes.length !== 3 || partes.some(Number.isNaN)) return Number.MAX_SAFE_INTEGER;
+      return (partes[0] * 10000) + (partes[1] * 100) + partes[2];
+    }
+
+    function prioridadEstadoOrden(estadoKey) {
+      if (estadoKey === 'vencido') return 0;
+      if (estadoKey === 'por-vencer') return 1;
+      return 2;
+    }
+
+    function obtenerEstado(fechaStr) {
+      if (!fechaStr) return { key: 'activo', label: 'Activo', cls: 'b-activo', dot: 'dot-activo' };
+      const partes = fechaStr.split('-').map(Number);
+      if (partes.length !== 3 || partes.some(Number.isNaN)) {
+        return { key: 'activo', label: 'Activo', cls: 'b-activo', dot: 'dot-activo' };
+      }
+
+      const hoy = new Date();
+      hoy.setHours(0, 0, 0, 0);
+
+      const vence = new Date(partes[0], partes[1] - 1, partes[2]);
+      vence.setHours(0, 0, 0, 0);
+
+      const diffDias = Math.round((vence - hoy) / (1000 * 60 * 60 * 24));
+
+      if (diffDias < 0) return { key: 'vencido', label: 'Vencido', cls: 'b-vencido', dot: 'dot-vencido' };
+      if (diffDias <= DIAS_POR_VENCER) {
+        return {
+          key: 'por-vencer',
+          label: diffDias === 0 ? 'Vence hoy' : `Vence en ${diffDias}d`,
+          cls: 'b-por-vencer',
+          dot: 'dot-por-vencer'
+        };
+      }
+      return { key: 'activo', label: 'Activo', cls: 'b-activo', dot: 'dot-activo' };
+    }
+
+    function guardarCliente(e) {
+      e.preventDefault();
+      const idx = parseInt(document.getElementById('editIndex').value, 10);
+      const nombre = document.getElementById('nombre').value.trim();
+      const usuario = document.getElementById('usuario').value.trim();
+      const whatsapp = document.getElementById('whatsapp').value.trim();
+      const servicio = obtenerValorServicioFormulario();
+      const vencimiento = document.getElementById('vencimiento').value;
+      const notas = document.getElementById('notas').value.trim();
+
+      if (!nombre || !whatsapp || !servicio || !vencimiento) return;
+
+      const item = { nombre, usuario, whatsapp, servicio, vencimiento, notas };
+
+      if (idx >= 0 && clientes[idx]) {
+        clientes[idx] = item;
+      } else {
+        clientes.push(item);
+      }
+
+      guardarStorage();
+      cancelarEdicion();
+      render();
+    }
+
+    function editarCliente(idx) {
+      const c = clientes[idx];
+      if (!c) return;
+      document.getElementById('editIndex').value = idx;
+      document.getElementById('nombre').value = c.nombre;
+      document.getElementById('usuario').value = c.usuario || '';
+      document.getElementById('whatsapp').value = c.whatsapp;
+      asignarValorServicioFormulario(c.servicio);
+      document.getElementById('vencimiento').value = c.vencimiento;
+      document.getElementById('notas').value = c.notas || '';
+      document.getElementById('btnSubmit').textContent = 'Guardar cambios';
+      document.getElementById('btnCancelar').style.display = 'inline-block';
+      document.getElementById('nombre').focus();
+    }
+
+    function cancelarEdicion() {
+      document.getElementById('editIndex').value = '-1';
+      document.getElementById('clienteForm').reset();
+      asignarValorServicioFormulario('');
+      document.getElementById('btnSubmit').textContent = 'Agregar clientes';
+      document.getElementById('btnCancelar').style.display = 'none';
+    }
+
+    function eliminarCliente(idx) {
+      const c = clientes[idx];
+      if (!c) return;
+      if (!confirm(`¿Eliminar a "${c.nombre}"?`)) return;
+      clientes.splice(idx, 1);
+      guardarStorage();
+      render();
+    }
+
+    function renovarCliente(idx, dias = 30) {
+      const c = clientes[idx];
+      if (!c) return;
+      const base = c.vencimiento ? new Date(`${c.vencimiento}T12:00:00`) : new Date();
+      const hoy = new Date();
+      hoy.setHours(12, 0, 0, 0);
+      const inicio = base < hoy ? hoy : base;
+      inicio.setDate(inicio.getDate() + dias);
+      const y = inicio.getFullYear();
+      const m = String(inicio.getMonth() + 1).padStart(2, '0');
+      const d = String(inicio.getDate()).padStart(2, '0');
+      c.vencimiento = `${y}-${m}-${d}`;
+      guardarStorage();
+      render();
+    }
+
+    function abrirWhatsApp(idx) {
+      const c = clientes[idx];
+      if (!c) return;
+      const tel = String(c.whatsapp || '').replace(/\D/g, '');
+      if (!tel) return;
+
+      const fechaTexto = formatearFecha(c.vencimiento);
+      const servicioLimpio = c.servicio ? c.servicio.trim() : '';
+      const tipo = detectarTipoCombo(servicioLimpio);
+      const esCombo = tipo.includes('-') || tipo === 'triple' || servicioLimpio.includes('+');
+      const etiquetaTipo = esCombo ? 'combo' : 'servicio';
+      const detalleServicio = servicioLimpio ? ` *${servicioLimpio}*` : '';
+      const importe = obtenerImportePorServicio(servicioLimpio);
+      const aliasTexto = configImportes.alias || IMPORTES_BASE.alias;
+
+      const mensaje = [
+        '¡Hola! Buen día.',
+        `Te recordamos que el *${fechaTexto}* vence tu ${etiquetaTipo}${detalleServicio} de TV Digital.`,
+        '',
+        'Datos para el pago:',
+        `*Alias:* ${aliasTexto}`,
+        `*Importe:* ${importe}`,
+        '',
+        '*Nota:* Si no deseás continuar con el servicio, por favor desestimá este mensaje.',
+        '',
+        '¡Muchas gracias!'
+      ].join('\n');
+
+      const url = `https://wa.me/${tel}?text=${encodeURIComponent(mensaje)}`;
+      window.open(url, '_blank');
+    }
+
+    function exportarJSON() {
+      const paquete = {
+        clientes,
+        configImportes,
+        serviciosSugeridos
+      };
+      const blob = new Blob([JSON.stringify(paquete, null, 2)], { type: 'application/json' });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url;
+      a.download = `clientes-tv-digital-ruben2-${new Date().toISOString().slice(0, 10)}.json`;
+      a.click();
+      URL.revokeObjectURL(url);
+    }
+
+    function importarJSON(event) {
+      const file = event.target.files && event.target.files[0];
+      if (!file) return;
+      const reader = new FileReader();
+      reader.onload = () => {
+        try {
+          const data = JSON.parse(reader.result);
+          const listaRaw = Array.isArray(data)
+            ? data
+            : (data && Array.isArray(data.clientes) ? data.clientes : null);
+
+          if (!listaRaw) throw new Error('Formato inválido');
+
+          clientes = listaRaw
+            .map(item => {
+              if (!item || typeof item !== 'object') return null;
+
+              const nombreBase = String(item.nombre || item.name || '').trim();
+              const usuario = String(item.usuario ?? item.user ?? '').trim();
+              const nombreFinal = nombreBase;
+
+              const whatsapp = String(item.whatsapp || item.wsp || item.telefono || item.tel || '').trim();
+              const servicio = String(item.servicio || item.service || item.combo || '').trim();
+              const vencimiento = String(item.vencimiento || item.date || item.fecha || '').trim();
+              const notas = String(item.notas ?? item.nota ?? item.observaciones ?? '').trim();
+
+              if (!nombreFinal || !whatsapp) return null;
+              return { nombre: nombreFinal, usuario, whatsapp, servicio, vencimiento, notas };
+            })
+            .filter(Boolean);
+
+          guardarStorage();
+
+          if (!Array.isArray(data) && data && data.configImportes && typeof data.configImportes === 'object') {
+            configImportes = {
+              ...IMPORTES_BASE,
+              ...data.configImportes,
+              personalizados: {
+                ...(IMPORTES_BASE.personalizados || {}),
+                ...((data.configImportes && data.configImportes.personalizados) || {})
+              }
+            };
+            guardarConfigStorage();
+          }
+
+          if (!Array.isArray(data) && data && Array.isArray(data.serviciosSugeridos)) {
+            serviciosSugeridos = [...new Set([...SERVICIOS_BASE, ...data.serviciosSugeridos])];
+            guardarServiciosSugeridos();
+            renderDatalistServicios();
+          }
+
+          render();
+        } catch {
+          alert('No se pudo importar el archivo JSON.');
+        } finally {
+          event.target.value = '';
+        }
+      };
+      reader.readAsText(file);
+    }
+
+    function escapeHTML(str) {
+      return String(str || '')
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;');
+    }
+
+    function renderStats() {
+      let activos = 0;
+      let porVencer = 0;
+      let vencidos = 0;
+
+      clientes.forEach(c => {
+        const st = obtenerEstado(c.vencimiento).key;
+        if (st === 'activo') activos++;
+        else if (st === 'por-vencer') porVencer++;
+        else if (st === 'vencido') vencidos++;
+      });
+
+      const estadoActual = document.getElementById('filtroEstado').value;
+
+      document.getElementById('stats').innerHTML = `
+        <button type="button" class="stat-card stat-total ${estadoActual === 'todos' ? 'active-filter' : ''}" onclick="filtrarDesdeTarjeta('todos')">
+          <div class="num">${clientes.length}</div>
+          <div class="lbl">Total clientes</div>
+        </button>
+        <button type="button" class="stat-card stat-activo ${estadoActual === 'activo' ? 'active-filter' : ''}" onclick="filtrarDesdeTarjeta('activo')">
+          <div class="num">${activos}</div>
+          <div class="lbl">Activos</div>
+        </button>
+        <button type="button" class="stat-card stat-por-vencer ${estadoActual === 'por-vencer' ? 'active-filter' : ''}" onclick="filtrarDesdeTarjeta('por-vencer')">
+          <div class="num">${porVencer}</div>
+          <div class="lbl">Por vencer</div>
+        </button>
+        <button type="button" class="stat-card stat-vencido ${estadoActual === 'vencido' ? 'active-filter' : ''}" onclick="filtrarDesdeTarjeta('vencido')">
+          <div class="num">${vencidos}</div>
+          <div class="lbl">Vencidos</div>
+        </button>
+      `;
+    }
+
+    function render() {
+      renderStats();
+
+      const q = normalizarTexto(document.getElementById('buscar').value);
+      const estadoFiltro = document.getElementById('filtroEstado').value;
+      const comboFiltro = document.getElementById('filtroCombo').value;
+
+      const filtrados = clientes
+        .map((c, idx) => ({ c, idx, st: obtenerEstado(c.vencimiento), tipo: detectarTipoCombo(c.servicio) }))
+        .filter(({ c, st, tipo }) => {
+          if (estadoFiltro !== 'todos' && st.key !== estadoFiltro) return false;
+          if (comboFiltro !== 'todos' && tipo !== comboFiltro) return false;
+          if (q) {
+            const haystack = normalizarTexto(`${c.nombre} ${c.usuario || ''} ${c.whatsapp} ${c.servicio} ${formatearFecha(c.vencimiento)} ${c.notas || ''}`);
+            if (!haystack.includes(q)) return false;
+          }
+          return true;
+        })
+        .sort((a, b) => {
+          const prioDiff = prioridadEstadoOrden(a.st.key) - prioridadEstadoOrden(b.st.key);
+          if (prioDiff !== 0) return prioDiff;
+
+          const fechaDiff = fechaAValorOrden(a.c.vencimiento) - fechaAValorOrden(b.c.vencimiento);
+          if (fechaDiff !== 0) return fechaDiff;
+
+          return a.idx - b.idx;
+        });
+
+      const tbody = document.getElementById('tbodyClientes');
+      const cards = document.getElementById('cardsClientes');
+
+      if (!filtrados.length) {
+        tbody.innerHTML = `<tr><td colspan="8" style="text-align:center;color:var(--muted);padding:24px;">No hay clientes para mostrar.</td></tr>`;
+        cards.innerHTML = `<div class="empty">No hay clientes para mostrar.</div>`;
+        return;
+      }
+
+      tbody.innerHTML = filtrados.map(({ c, idx, st }) => `
+        <tr class="row-${st.key}">
+          <td>
+            <span class="cliente-cell">
+              <span class="status-dot ${st.dot}" title="${escapeHTML(st.label)}"></span>
+              <strong>${escapeHTML(c.nombre)}</strong>
+            </span>
+          </td>
+          <td><span class="usuario-tag">${c.usuario ? escapeHTML(c.usuario) : '-'}</span></td>
+          <td>${escapeHTML(c.whatsapp)}</td>
+          <td>
+            ${renderServicioColoreado(c.servicio)}
+            <span class="price-tag">(${escapeHTML(obtenerImportePorServicio(c.servicio))})</span>
+          </td>
+          <td>${escapeHTML(formatearFecha(c.vencimiento))}</td>
+          <td><span class="nota-texto">${c.notas ? escapeHTML(c.notas) : '-'}</span></td>
+          <td>
+            <span class="badge ${st.cls}">
+              <span class="status-dot ${st.dot}"></span>
+              ${escapeHTML(st.label)}
+            </span>
+          </td>
+          <td>
+            <div class="actions">
+              <button class="btn-wa" type="button" onclick="abrirWhatsApp(${idx})">WhatsApp</button>
+              <button class="btn-ghost" type="button" onclick="renovarCliente(${idx}, 30)">+30d</button>
+              <button class="btn-ghost" type="button" onclick="editarCliente(${idx})">Editar</button>
+              <button class="btn-danger" type="button" onclick="eliminarCliente(${idx})">Borrar</button>
+            </div>
+          </td>
+        </tr>
+      `).join('');
+
+      cards.innerHTML = filtrados.map(({ c, idx, st }) => `
+        <article class="client-card card-${st.key}">
+          <div class="card-top">
+            <div>
+              <div class="client-name">
+                <span class="cliente-cell">
+                  <span class="status-dot ${st.dot}"></span>
+                  <span>${escapeHTML(c.nombre)}</span>
+                </span>
+              </div>
+              <div class="meta">${escapeHTML(c.whatsapp)}</div>
+            </div>
+            <span class="badge ${st.cls}">
+              <span class="status-dot ${st.dot}"></span>
+              ${escapeHTML(st.label)}
+            </span>
+          </div>
+          ${c.usuario ? `<div class="meta"><strong>Usuario:</strong> <span class="usuario-tag">${escapeHTML(c.usuario)}</span></div>` : ''}
+          <div class="meta">
+            <strong>Servicio:</strong>
+            ${renderServicioColoreado(c.servicio)}
+            <span class="price-tag">(${escapeHTML(obtenerImportePorServicio(c.servicio))})</span>
+          </div>
+          <div class="meta"><strong>Vencimiento:</strong> ${escapeHTML(formatearFecha(c.vencimiento))}</div>
+          ${c.notas ? `<div class="meta"><strong>Notas:</strong> <span>${escapeHTML(c.notas)}</span></div>` : ''}
+          <div class="actions">
+            <button class="btn-wa" type="button" onclick="abrirWhatsApp(${idx})">WhatsApp</button>
+            <button class="btn-ghost" type="button" onclick="renovarCliente(${idx}, 30)">+30d</button>
+            <button class="btn-ghost" type="button" onclick="editarCliente(${idx})">Editar</button>
+            <button class="btn-danger" type="button" onclick="eliminarCliente(${idx})">Borrar</button>
+          </div>
+        </article>
+      `).join('');
+    }
+
+    renderDatalistServicios();
+    render();
+  </script>
+</body>
+</html>
