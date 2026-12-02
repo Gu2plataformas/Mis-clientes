@@ -177,6 +177,16 @@
       justify-content: center;
     }
 
+    .btn-mini-add {
+      padding: 4px 9px;
+      font-size: 0.75rem;
+      border-radius: 7px;
+      background: rgba(0, 210, 255, 0.16);
+      color: #7dd3fc;
+      border: 1px solid rgba(56, 189, 248, 0.4);
+      line-height: 1.2;
+    }
+
     .btn-prices {
       background: linear-gradient(135deg, #f59e0b 0%, #d97706 100%);
       color: #1b1102;
@@ -245,11 +255,95 @@
       margin-top: 2px;
     }
 
+    .prices-section-label {
+      font-size: 0.78rem;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      color: #93c5fd;
+      margin: 12px 0 8px;
+    }
+
     .prices-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(185px, 1fr));
+      gap: 10px;
+      margin-bottom: 10px;
+    }
+
+    .custom-price-card {
+      background: rgba(10, 18, 34, 0.72);
+      border: 1px solid rgba(56, 189, 248, 0.3);
+      border-radius: 10px;
+      padding: 8px;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+
+    .custom-price-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 6px;
+      font-size: 0.8rem;
+      font-weight: 700;
+      color: #e2e8f0;
+    }
+
+    .btn-x {
+      padding: 2px 7px;
+      font-size: 0.75rem;
+      border-radius: 6px;
+    }
+
+    .combo-builder-box {
+      margin-top: 14px;
+      padding: 13px;
+      border-radius: 11px;
+      background: #0b1528;
+      border: 1px solid #2b4470;
+    }
+
+    .combo-builder-title {
+      font-size: 0.9rem;
+      font-weight: 800;
+      color: #fbbf24;
+      margin-bottom: 8px;
+    }
+
+    .combo-checks {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 10px;
+    }
+
+    .combo-chip {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 6px 10px;
+      border-radius: 8px;
+      background: #101b30;
+      border: 1px solid #2c436b;
+      font-size: 0.82rem;
+      font-weight: 700;
+      color: #e2e8f0;
+      cursor: pointer;
+    }
+
+    .combo-chip input {
+      width: auto;
+      padding: 0;
+      accent-color: #00d2ff;
+    }
+
+    .combo-builder-row {
       display: grid;
       grid-template-columns: repeat(auto-fit, minmax(175px, 1fr));
       gap: 10px;
-      margin-bottom: 14px;
+      align-items: end;
     }
 
     .prices-footer {
@@ -258,6 +352,7 @@
       align-items: center;
       justify-content: space-between;
       gap: 10px;
+      margin-top: 14px;
     }
 
     .saved-msg {
@@ -358,6 +453,33 @@
       grid-template-columns: repeat(auto-fit, minmax(175px, 1fr));
       gap: 10px;
       align-items: end;
+    }
+
+    .label-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 6px;
+    }
+
+    .nuevo-servicio-box {
+      display: none;
+      margin-top: 12px;
+      padding: 12px;
+      border-radius: 10px;
+      background: #0b1528;
+      border: 1px dashed #38bdf8;
+      gap: 10px;
+      flex-wrap: wrap;
+      align-items: center;
+    }
+
+    .nuevo-servicio-box.open {
+      display: flex;
+    }
+
+    .nuevo-servicio-box input {
+      flex: 1 1 200px;
     }
 
     .form-submit-wrap {
@@ -507,9 +629,9 @@
     }
 
     .svc-otro {
-      background: rgba(148, 163, 184, 0.18);
-      color: #e2e8f0;
-      border: 1px solid rgba(148, 163, 184, 0.38);
+      background: rgba(52, 211, 153, 0.16);
+      color: #6ee7b7;
+      border: 1px solid rgba(52, 211, 153, 0.38);
     }
 
     /* Vista Móvil: tarjetas verticales */
@@ -669,11 +791,12 @@
     <section class="prices-panel" id="pricesPanel">
       <div class="prices-head">
         <div>
-          <div class="prices-title">Configurar importes por plataforma / combo</div>
-          <div class="prices-sub">Cada compañero puede cargar sus propios valores y alias. Se guardan en este navegador.</div>
+          <div class="prices-title">Mis importes — Servicios y combos</div>
+          <div class="prices-sub">Acá figuran los servicios y combos base y también los nuevos que agregues o armes. Poneles su importe y guardá.</div>
         </div>
         <button class="btn-ghost" type="button" onclick="restaurarImportesBase()">Restablecer base</button>
       </div>
+
       <div class="prices-grid">
         <label>
           Alias para pagos
@@ -712,6 +835,30 @@
           <input type="text" id="cfgTriple" placeholder="Ej. $25.000" />
         </label>
       </div>
+
+      <div id="customPricesBlock" style="display:none;">
+        <div class="prices-section-label">Servicios y combos agregados por vos</div>
+        <div class="prices-grid" id="customPricesGrid"></div>
+      </div>
+
+      <div class="combo-builder-box">
+        <div class="combo-builder-title">Armar combo o sumar servicio y asignarle importe</div>
+        <div class="combo-checks" id="comboChecks"></div>
+        <div class="combo-builder-row">
+          <label>
+            Nombre del servicio o combo
+            <input type="text" id="comboNombreInput" placeholder="Marcá servicios o escribí uno" />
+          </label>
+          <label>
+            Importe correspondiente
+            <input type="text" id="comboImporteInput" placeholder="Ej. $18.000" />
+          </label>
+          <div class="form-submit-wrap">
+            <button class="btn-primary" type="button" onclick="guardarComboOServicioEnImportes()">Guardar en Mis importes</button>
+          </div>
+        </div>
+      </div>
+
       <div class="prices-footer">
         <span class="saved-msg" id="pricesSavedMsg"></span>
         <div class="actions">
@@ -735,18 +882,12 @@
           <input type="tel" id="whatsapp" placeholder="Ej. 549343..." required />
         </label>
         <label>
-          Servicio / Combo
+          <span class="label-row">
+            <span>Servicio / Combo</span>
+            <button class="btn-mini-add" type="button" onclick="toggleNuevoServicio()">+ Agregar servicio</button>
+          </span>
           <input type="text" id="servicio" list="serviciosSugeridos" placeholder="Ej. AURIX TV + STELLA TV" required />
-          <datalist id="serviciosSugeridos">
-            <option value="AURIX TV"></option>
-            <option value="MIA TV (3 dispositivos)"></option>
-            <option value="MIA TV (5 dispositivos)"></option>
-            <option value="STELLA TV"></option>
-            <option value="AURIX TV + MIA TV"></option>
-            <option value="AURIX TV + STELLA TV"></option>
-            <option value="MIA TV + STELLA TV"></option>
-            <option value="AURIX TV + STELLA TV + MIA TV"></option>
-          </datalist>
+          <datalist id="serviciosSugeridos"></datalist>
         </label>
         <label>
           Vencimiento
@@ -757,6 +898,13 @@
           <button class="btn-ghost" type="button" id="btnCancelar" onclick="cancelarEdicion()" style="display:none">Cancelar</button>
         </div>
       </form>
+
+      <div class="nuevo-servicio-box" id="nuevoServicioBox">
+        <input type="text" id="nuevoServicioInput" placeholder="Nombre del nuevo servicio (ej. FLOW TV)" />
+        <input type="text" id="nuevoServicioImporteInput" placeholder="Importe (opcional, ej. $11.000)" style="max-width:190px;" />
+        <button class="btn-primary" type="button" onclick="agregarServicioPersonalizado()">Agregar servicio</button>
+        <button class="btn-ghost" type="button" onclick="toggleNuevoServicio(false)">Cerrar</button>
+      </div>
     </section>
 
     <section class="toolbar">
@@ -801,7 +949,26 @@
   <script>
     const STORAGE_KEY = 'mis_clientes_tv_digital_companeros_v1';
     const CONFIG_KEY = 'config_importes_tv_digital_v1';
+    const SERVICIOS_KEY = 'servicios_custom_tv_digital_v1';
     const DIAS_POR_VENCER = 3;
+
+    const SERVICIOS_BASE = [
+      'AURIX TV',
+      'MIA TV (3 dispositivos)',
+      'MIA TV (5 dispositivos)',
+      'STELLA TV',
+      'AURIX TV + MIA TV',
+      'AURIX TV + STELLA TV',
+      'MIA TV + STELLA TV',
+      'AURIX TV + STELLA TV + MIA TV'
+    ];
+
+    const SERVICIOS_INDIVIDUALES_BASE = [
+      'AURIX TV',
+      'MIA TV (3 dispositivos)',
+      'MIA TV (5 dispositivos)',
+      'STELLA TV'
+    ];
 
     const IMPORTES_BASE = {
       alias: 'Gabyu2',
@@ -812,20 +979,98 @@
       aurixMia: '$15.000',
       aurixStella: '$22.000',
       miaStella: '$22.000',
-      triple: '$25.000'
+      triple: '$25.000',
+      personalizados: {}
     };
 
+    let serviciosSugeridos = cargarServiciosSugeridos();
     let configImportes = cargarConfigImportes();
     let clientes = cargarClientes();
     let vistaMovilForzada = false;
+
+    function cargarServiciosSugeridos() {
+      try {
+        const raw = localStorage.getItem(SERVICIOS_KEY);
+        const parsed = raw ? JSON.parse(raw) : [];
+        const extras = Array.isArray(parsed) ? parsed : [];
+        return [...new Set([...SERVICIOS_BASE, ...extras])];
+      } catch {
+        return [...SERVICIOS_BASE];
+      }
+    }
+
+    function guardarServiciosSugeridos() {
+      const extras = serviciosSugeridos.filter(s => !SERVICIOS_BASE.includes(s));
+      localStorage.setItem(SERVICIOS_KEY, JSON.stringify(extras));
+    }
+
+    function renderDatalistServicios() {
+      const dl = document.getElementById('serviciosSugeridos');
+      if (!dl) return;
+      dl.innerHTML = serviciosSugeridos
+        .map(s => `<option value="${escapeHTML(s)}"></option>`)
+        .join('');
+    }
+
+    function toggleNuevoServicio(forzarEstado) {
+      const box = document.getElementById('nuevoServicioBox');
+      const abrir = typeof forzarEstado === 'boolean' ? forzarEstado : !box.classList.contains('open');
+      box.classList.toggle('open', abrir);
+      if (abrir) {
+        document.getElementById('nuevoServicioInput').focus();
+      }
+    }
+
+    function agregarServicioPersonalizado() {
+      const inputSrv = document.getElementById('nuevoServicioInput');
+      const inputImp = document.getElementById('nuevoServicioImporteInput');
+      const nombreSrv = (inputSrv.value || '').trim();
+      if (!nombreSrv) {
+        inputSrv.focus();
+        return;
+      }
+
+      const existe = serviciosSugeridos.some(s => normalizarTexto(s) === normalizarTexto(nombreSrv));
+      if (!existe) {
+        serviciosSugeridos.push(nombreSrv);
+        guardarServiciosSugeridos();
+        renderDatalistServicios();
+      }
+
+      const impLimpio = (inputImp.value || '').trim();
+      if (impLimpio) {
+        configImportes.personalizados = configImportes.personalizados || {};
+        configImportes.personalizados[nombreSrv] = formatearMontoInput(impLimpio, configImportes.aurix);
+        guardarConfigStorage();
+      } else if (!buscarImportePersonalizado(nombreSrv)) {
+        configImportes.personalizados = configImportes.personalizados || {};
+        configImportes.personalizados[nombreSrv] = '';
+        guardarConfigStorage();
+      }
+
+      document.getElementById('servicio').value = nombreSrv;
+      inputSrv.value = '';
+      inputImp.value = '';
+      toggleNuevoServicio(false);
+      renderCustomPricesUI();
+      renderComboBuilderChecks();
+      render();
+    }
 
     function cargarConfigImportes() {
       try {
         const raw = localStorage.getItem(CONFIG_KEY);
         const parsed = raw ? JSON.parse(raw) : {};
-        return { ...IMPORTES_BASE, ...(parsed && typeof parsed === 'object' ? parsed : {}) };
+        const personalizados = (parsed && typeof parsed.personalizados === 'object' && parsed.personalizados !== null)
+          ? parsed.personalizados
+          : {};
+        return {
+          ...IMPORTES_BASE,
+          ...(parsed && typeof parsed === 'object' ? parsed : {}),
+          personalizados
+        };
       } catch {
-        return { ...IMPORTES_BASE };
+        return { ...IMPORTES_BASE, personalizados: {} };
       }
     }
 
@@ -839,6 +1084,124 @@
       return limpio.startsWith('$') ? limpio : `$${limpio}`;
     }
 
+    function leerInputsPersonalizadosDesdeDOM() {
+      const actual = { ...(configImportes.personalizados || {}) };
+      document.querySelectorAll('[data-custom-key]').forEach(inp => {
+        const key = inp.getAttribute('data-custom-key');
+        const val = inp.value.trim();
+        actual[key] = val ? formatearMontoInput(val, '') : '';
+      });
+      return actual;
+    }
+
+    function renderCustomPricesUI() {
+      const block = document.getElementById('customPricesBlock');
+      const grid = document.getElementById('customPricesGrid');
+      const personalizados = configImportes.personalizados || {};
+      const keys = Object.keys(personalizados);
+
+      if (!keys.length) {
+        block.style.display = 'none';
+        grid.innerHTML = '';
+        return;
+      }
+
+      block.style.display = 'block';
+      grid.innerHTML = keys.map(key => `
+        <div class="custom-price-card">
+          <div class="custom-price-top">
+            <span>${escapeHTML(key)}</span>
+            <button class="btn-danger btn-x" type="button" title="Quitar" onclick="quitarServicioOComboPersonalizado(${JSON.stringify(key).replace(/"/g, '&quot;')})">✕</button>
+          </div>
+          <input
+            type="text"
+            data-custom-key="${escapeHTML(key)}"
+            value="${escapeHTML(personalizados[key] || '')}"
+            placeholder="Ej. $18.000"
+          />
+        </div>
+      `).join('');
+    }
+
+    function quitarServicioOComboPersonalizado(key) {
+      if (!configImportes.personalizados || !(key in configImportes.personalizados)) return;
+      delete configImportes.personalizados[key];
+      serviciosSugeridos = serviciosSugeridos.filter(s => s !== key);
+      guardarServiciosSugeridos();
+      guardarConfigStorage();
+      renderDatalistServicios();
+      renderCustomPricesUI();
+      renderComboBuilderChecks();
+      render();
+      document.getElementById('pricesSavedMsg').textContent = `✓ Se quitó "${key}"`;
+    }
+
+    function obtenerCandidatosParaCombo() {
+      const personalizados = Object.keys(configImportes.personalizados || {});
+      const extras = serviciosSugeridos.filter(s => !SERVICIOS_BASE.includes(s));
+      const baseUnicos = SERVICIOS_INDIVIDUALES_BASE.filter(s => !extras.includes(s));
+      return [...new Set([...baseUnicos, ...extras, ...personalizados])];
+    }
+
+    function renderComboBuilderChecks() {
+      const wrap = document.getElementById('comboChecks');
+      if (!wrap) return;
+      const candidatos = obtenerCandidatosParaCombo();
+
+      wrap.innerHTML = candidatos.map(srv => `
+        <label class="combo-chip">
+          <input type="checkbox" value="${escapeHTML(srv)}" onchange="actualizarNombreComboDesdeChecks()" />
+          <span>${escapeHTML(srv)}</span>
+        </label>
+      `).join('');
+    }
+
+    function actualizarNombreComboDesdeChecks() {
+      const marcados = Array.from(document.querySelectorAll('#comboChecks input[type="checkbox"]:checked'))
+        .map(cb => cb.value.trim())
+        .filter(Boolean);
+
+      const inputNombre = document.getElementById('comboNombreInput');
+      if (marcados.length) {
+        inputNombre.value = marcados.join(' + ');
+      }
+    }
+
+    function guardarComboOServicioEnImportes() {
+      const nombreInput = document.getElementById('comboNombreInput');
+      const importeInput = document.getElementById('comboImporteInput');
+      const nombre = (nombreInput.value || '').trim();
+      if (!nombre) {
+        nombreInput.focus();
+        return;
+      }
+
+      const importe = importeInput.value.trim()
+        ? formatearMontoInput(importeInput.value, '')
+        : '';
+
+      configImportes.personalizados = leerInputsPersonalizadosDesdeDOM();
+      configImportes.personalizados[nombre] = importe;
+      guardarConfigStorage();
+
+      if (!serviciosSugeridos.some(s => normalizarTexto(s) === normalizarTexto(nombre))) {
+        serviciosSugeridos.push(nombre);
+        guardarServiciosSugeridos();
+        renderDatalistServicios();
+      }
+
+      nombreInput.value = '';
+      importeInput.value = '';
+      document.querySelectorAll('#comboChecks input[type="checkbox"]').forEach(cb => {
+        cb.checked = false;
+      });
+
+      renderCustomPricesUI();
+      renderComboBuilderChecks();
+      render();
+      document.getElementById('pricesSavedMsg').textContent = `✓ Guardado "${nombre}" en Mis importes`;
+    }
+
     function llenarFormularioImportes() {
       document.getElementById('cfgAlias').value = configImportes.alias || IMPORTES_BASE.alias;
       document.getElementById('cfgAurix').value = configImportes.aurix;
@@ -849,6 +1212,8 @@
       document.getElementById('cfgAurixStella').value = configImportes.aurixStella;
       document.getElementById('cfgMiaStella').value = configImportes.miaStella;
       document.getElementById('cfgTriple').value = configImportes.triple;
+      renderCustomPricesUI();
+      renderComboBuilderChecks();
     }
 
     function togglePanelImportes(forzarEstado) {
@@ -869,7 +1234,8 @@
         aurixMia: formatearMontoInput(document.getElementById('cfgAurixMia').value, IMPORTES_BASE.aurixMia),
         aurixStella: formatearMontoInput(document.getElementById('cfgAurixStella').value, IMPORTES_BASE.aurixStella),
         miaStella: formatearMontoInput(document.getElementById('cfgMiaStella').value, IMPORTES_BASE.miaStella),
-        triple: formatearMontoInput(document.getElementById('cfgTriple').value, IMPORTES_BASE.triple)
+        triple: formatearMontoInput(document.getElementById('cfgTriple').value, IMPORTES_BASE.triple),
+        personalizados: leerInputsPersonalizadosDesdeDOM()
       };
       guardarConfigStorage();
       llenarFormularioImportes();
@@ -878,7 +1244,11 @@
     }
 
     function restaurarImportesBase() {
-      configImportes = { ...IMPORTES_BASE };
+      const personalizadosActuales = { ...(configImportes.personalizados || {}) };
+      configImportes = {
+        ...IMPORTES_BASE,
+        personalizados: personalizadosActuales
+      };
       guardarConfigStorage();
       llenarFormularioImportes();
       render();
@@ -960,7 +1330,25 @@
       return `<span class="svc-wrap">${pills}</span>`;
     }
 
+    function buscarImportePersonalizado(nombreServicio) {
+      const personalizados = configImportes.personalizados || {};
+      if (personalizados[nombreServicio]) {
+        return personalizados[nombreServicio];
+      }
+      const objetivo = normalizarTexto(nombreServicio).replace(/\s+/g, ' ').trim();
+      for (const [clave, monto] of Object.entries(personalizados)) {
+        if (!monto) continue;
+        if (normalizarTexto(clave).replace(/\s+/g, ' ').trim() === objetivo) {
+          return monto;
+        }
+      }
+      return '';
+    }
+
     function obtenerImportePorServicio(nombreServicio) {
+      const personalizado = buscarImportePersonalizado(nombreServicio);
+      if (personalizado) return personalizado;
+
       const s = normalizarTexto(nombreServicio);
       const tipo = detectarTipoCombo(s);
 
@@ -1088,7 +1476,7 @@
       const fechaTexto = formatearFecha(c.vencimiento);
       const servicioLimpio = c.servicio ? c.servicio.trim() : '';
       const tipo = detectarTipoCombo(servicioLimpio);
-      const esCombo = tipo.includes('-') || tipo === 'triple';
+      const esCombo = tipo.includes('-') || tipo === 'triple' || servicioLimpio.includes('+');
       const etiquetaTipo = esCombo ? 'combo' : 'servicio';
       const detalleServicio = servicioLimpio ? ` *${servicioLimpio}*` : '';
       const importe = obtenerImportePorServicio(servicioLimpio);
@@ -1114,7 +1502,8 @@
     function exportarJSON() {
       const paquete = {
         clientes,
-        configImportes
+        configImportes,
+        serviciosSugeridos
       };
       const blob = new Blob([JSON.stringify(paquete, null, 2)], { type: 'application/json' });
       const url = URL.createObjectURL(blob);
@@ -1138,8 +1527,21 @@
           guardarStorage();
 
           if (!Array.isArray(data) && data && data.configImportes && typeof data.configImportes === 'object') {
-            configImportes = { ...IMPORTES_BASE, ...data.configImportes };
+            configImportes = {
+              ...IMPORTES_BASE,
+              ...data.configImportes,
+              personalizados: {
+                ...(IMPORTES_BASE.personalizados || {}),
+                ...((data.configImportes && data.configImportes.personalizados) || {})
+              }
+            };
             guardarConfigStorage();
+          }
+
+          if (!Array.isArray(data) && data && Array.isArray(data.serviciosSugeridos)) {
+            serviciosSugeridos = [...new Set([...SERVICIOS_BASE, ...data.serviciosSugeridos])];
+            guardarServiciosSugeridos();
+            renderDatalistServicios();
           }
 
           render();
@@ -1286,6 +1688,7 @@
       `).join('');
     }
 
+    renderDatalistServicios();
     render();
   </script>
 </body>
