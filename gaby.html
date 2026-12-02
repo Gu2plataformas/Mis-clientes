@@ -462,10 +462,13 @@
       gap: 6px;
     }
 
-    .srv-combo-stack {
-      display: flex;
-      flex-direction: column;
-      gap: 6px;
+    #servicioManual {
+      display: none;
+      margin-top: 6px;
+    }
+
+    #servicioManual.open {
+      display: block;
     }
 
     .nuevo-servicio-box {
@@ -892,13 +895,10 @@
             <span>Servicio / Combo</span>
             <button class="btn-mini-add" type="button" onclick="toggleNuevoServicio()">+ Agregar servicio</button>
           </span>
-          <span class="srv-combo-stack">
-            <select id="servicioSelector" onchange="seleccionarServicioDesplegable()">
-              <option value="">Elegir de la lista...</option>
-            </select>
-            <input type="text" id="servicio" list="serviciosSugeridos" placeholder="O escribir / editar servicio o combo" required oninput="sincronizarSelectorConInput()" />
-          </span>
-          <datalist id="serviciosSugeridos"></datalist>
+          <select id="servicioSelector" required onchange="manejarCambioServicioSelector()">
+            <option value="">Elegir servicio o combo...</option>
+          </select>
+          <input type="text" id="servicioManual" placeholder="Escribí el servicio o combo..." />
         </label>
         <label>
           Vencimiento
@@ -962,6 +962,7 @@
     const CONFIG_KEY = 'config_importes_tv_digital_v1';
     const SERVICIOS_KEY = 'servicios_custom_tv_digital_v1';
     const DIAS_POR_VENCER = 3;
+    const OPCION_MANUAL = '__MANUAL__';
 
     const SERVICIOS_BASE = [
       'AURIX TV',
@@ -1016,43 +1017,73 @@
     }
 
     function renderDatalistServicios() {
-      const dl = document.getElementById('serviciosSugeridos');
-      if (dl) {
-        dl.innerHTML = serviciosSugeridos
-          .map(s => `<option value="${escapeHTML(s)}"></option>`)
-          .join('');
-      }
-
       const sel = document.getElementById('servicioSelector');
-      if (sel) {
-        const valorActual = (document.getElementById('servicio')?.value || '').trim();
-        sel.innerHTML =
-          '<option value="">Elegir de la lista...</option>' +
-          serviciosSugeridos
-            .map(s => `<option value="${escapeHTML(s)}">${escapeHTML(s)}</option>`)
-            .join('');
-        sincronizarSelectorConInput(valorActual);
+      if (!sel) return;
+      const valorActual = obtenerValorServicioFormulario();
+      sel.innerHTML =
+        '<option value="">Elegir servicio o combo...</option>' +
+        serviciosSugeridos
+          .map(s => `<option value="${escapeHTML(s)}">${escapeHTML(s)}</option>`)
+          .join('') +
+        `<option value="${OPCION_MANUAL}">Otro / Escribir manual...</option>`;
+      asignarValorServicioFormulario(valorActual);
+    }
+
+    function manejarCambioServicioSelector() {
+      const sel = document.getElementById('servicioSelector');
+      const manual = document.getElementById('servicioManual');
+      if (!sel || !manual) return;
+
+      if (sel.value === OPCION_MANUAL) {
+        manual.classList.add('open');
+        manual.required = true;
+        manual.focus();
+      } else {
+        manual.classList.remove('open');
+        manual.required = false;
+        manual.value = '';
       }
     }
 
-    function seleccionarServicioDesplegable() {
+    function obtenerValorServicioFormulario() {
       const sel = document.getElementById('servicioSelector');
-      const inp = document.getElementById('servicio');
-      if (!sel || !inp) return;
-      if (sel.value) {
-        inp.value = sel.value;
+      const manual = document.getElementById('servicioManual');
+      if (!sel) return '';
+      if (sel.value === OPCION_MANUAL) {
+        return (manual?.value || '').trim();
       }
+      return (sel.value || '').trim();
     }
 
-    function sincronizarSelectorConInput(forzarValor) {
+    function asignarValorServicioFormulario(valor) {
       const sel = document.getElementById('servicioSelector');
-      const inp = document.getElementById('servicio');
-      if (!sel || !inp) return;
-      const val = typeof forzarValor === 'string' ? forzarValor : inp.value.trim();
+      const manual = document.getElementById('servicioManual');
+      if (!sel || !manual) return;
+
+      const limpio = String(valor || '').trim();
+      if (!limpio) {
+        sel.value = '';
+        manual.classList.remove('open');
+        manual.required = false;
+        manual.value = '';
+        return;
+      }
+
       const match = Array.from(sel.options).find(
-        opt => opt.value && normalizarTexto(opt.value) === normalizarTexto(val)
+        opt => opt.value && opt.value !== OPCION_MANUAL && normalizarTexto(opt.value) === normalizarTexto(limpio)
       );
-      sel.value = match ? match.value : '';
+
+      if (match) {
+        sel.value = match.value;
+        manual.classList.remove('open');
+        manual.required = false;
+        manual.value = '';
+      } else {
+        sel.value = OPCION_MANUAL;
+        manual.classList.add('open');
+        manual.required = true;
+        manual.value = limpio;
+      }
     }
 
     function toggleNuevoServicio(forzarEstado) {
@@ -1091,8 +1122,7 @@
         guardarConfigStorage();
       }
 
-      document.getElementById('servicio').value = nombreSrv;
-      sincronizarSelectorConInput(nombreSrv);
+      asignarValorServicioFormulario(nombreSrv);
       inputSrv.value = '';
       inputImp.value = '';
       toggleNuevoServicio(false);
@@ -1448,7 +1478,7 @@
       const idx = parseInt(document.getElementById('editIndex').value, 10);
       const nombre = document.getElementById('nombre').value.trim();
       const whatsapp = document.getElementById('whatsapp').value.trim();
-      const servicio = document.getElementById('servicio').value.trim();
+      const servicio = obtenerValorServicioFormulario();
       const vencimiento = document.getElementById('vencimiento').value;
 
       if (!nombre || !whatsapp || !servicio || !vencimiento) return;
@@ -1472,8 +1502,7 @@
       document.getElementById('editIndex').value = idx;
       document.getElementById('nombre').value = c.nombre;
       document.getElementById('whatsapp').value = c.whatsapp;
-      document.getElementById('servicio').value = c.servicio;
-      sincronizarSelectorConInput(c.servicio);
+      asignarValorServicioFormulario(c.servicio);
       document.getElementById('vencimiento').value = c.vencimiento;
       document.getElementById('btnSubmit').textContent = 'Guardar cambios';
       document.getElementById('btnCancelar').style.display = 'inline-block';
@@ -1483,7 +1512,7 @@
     function cancelarEdicion() {
       document.getElementById('editIndex').value = '-1';
       document.getElementById('clienteForm').reset();
-      sincronizarSelectorConInput('');
+      asignarValorServicioFormulario('');
       document.getElementById('btnSubmit').textContent = 'Agregar clientes';
       document.getElementById('btnCancelar').style.display = 'none';
     }
