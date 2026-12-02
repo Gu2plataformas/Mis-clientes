@@ -1446,6 +1446,18 @@
       return `${partes[2]}/${partes[1]}/${partes[0]}`;
     }
 
+    function fechaAValorOrden(fechaStr) {
+      const partes = String(fechaStr || '').split('-').map(Number);
+      if (partes.length !== 3 || partes.some(Number.isNaN)) return Number.MAX_SAFE_INTEGER;
+      return (partes[0] * 10000) + (partes[1] * 100) + partes[2];
+    }
+
+    function prioridadEstadoOrden(estadoKey) {
+      if (estadoKey === 'vencido') return 0;
+      if (estadoKey === 'por-vencer') return 1;
+      return 2;
+    }
+
     function obtenerEstado(fechaStr) {
       if (!fechaStr) return { key: 'activo', label: 'Activo', cls: 'b-activo', dot: 'dot-activo' };
       const partes = fechaStr.split('-').map(Number);
@@ -1710,6 +1722,15 @@
             if (!haystack.includes(q)) return false;
           }
           return true;
+        })
+        .sort((a, b) => {
+          const prioDiff = prioridadEstadoOrden(a.st.key) - prioridadEstadoOrden(b.st.key);
+          if (prioDiff !== 0) return prioDiff;
+
+          const fechaDiff = fechaAValorOrden(a.c.vencimiento) - fechaAValorOrden(b.c.vencimiento);
+          if (fechaDiff !== 0) return fechaDiff;
+
+          return a.idx - b.idx;
         });
 
       const tbody = document.getElementById('tbodyClientes');
