@@ -166,6 +166,17 @@
       box-shadow: 0 4px 14px rgba(0, 210, 255, 0.28);
     }
 
+    .btn-add {
+      padding: 11px 18px;
+      font-size: 0.98rem;
+      min-width: 175px;
+      min-height: 42px;
+      white-space: nowrap;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+    }
+
     .btn-prices {
       background: linear-gradient(135deg, #f59e0b 0%, #d97706 100%);
       color: #1b1102;
@@ -347,6 +358,14 @@
       grid-template-columns: repeat(auto-fit, minmax(175px, 1fr));
       gap: 10px;
       align-items: end;
+    }
+
+    .form-submit-wrap {
+      display: flex;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 8px;
+      min-height: 42px;
     }
 
     label {
@@ -733,8 +752,8 @@
           Vencimiento
           <input type="date" id="vencimiento" required />
         </label>
-        <div class="actions">
-          <button class="btn-primary" type="submit" id="btnSubmit">Agregar</button>
+        <div class="form-submit-wrap">
+          <button class="btn-primary btn-add" type="submit" id="btnSubmit">Agregar clientes</button>
           <button class="btn-ghost" type="button" id="btnCancelar" onclick="cancelarEdicion()" style="display:none">Cancelar</button>
         </div>
       </form>
@@ -1031,7 +1050,7 @@
     function cancelarEdicion() {
       document.getElementById('editIndex').value = '-1';
       document.getElementById('clienteForm').reset();
-      document.getElementById('btnSubmit').textContent = 'Agregar';
+      document.getElementById('btnSubmit').textContent = 'Agregar clientes';
       document.getElementById('btnCancelar').style.display = 'none';
     }
 
