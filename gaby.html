@@ -793,7 +793,7 @@
         <button class="btn-mode" type="button" id="btnToggleVista" onclick="alternarVista()">📱 Vista Móvil</button>
         <button class="btn-ghost" type="button" onclick="exportarJSON()">Exportar JSON</button>
         <button class="btn-ghost" type="button" onclick="document.getElementById('importFile').click()">Importar JSON</button>
-        <input id="importFile" type="file" accept=".json,application/json" style="display:none" onchange="importarJSON(event)" />
+        <input id="importFile" type="file" accept="*/*" style="display:none" onchange="importarJSON(event)" />
       </div>
     </header>
 
