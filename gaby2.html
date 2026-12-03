@@ -1588,31 +1588,18 @@
       render();
     }
 
-    function parsearFechaMediodia(fechaStr) {
-      const partes = String(fechaStr || '').split('-').map(Number);
-      if (partes.length === 3 && !partes.some(Number.isNaN)) {
-        return new Date(partes[0], partes[1] - 1, partes[2], 12, 0, 0);
-      }
-      const ahora = new Date();
-      return new Date(ahora.getFullYear(), ahora.getMonth(), ahora.getDate(), 12, 0, 0);
-    }
-
     function renovarCliente(idx, dias = 30) {
       const c = clientes[idx];
       if (!c) return;
-
-      const base = parsearFechaMediodia(c.vencimiento);
+      const base = c.vencimiento ? new Date(`${c.vencimiento}T12:00:00`) : new Date();
       const hoy = new Date();
-      const hoyMediodia = new Date(hoy.getFullYear(), hoy.getMonth(), hoy.getDate(), 12, 0, 0);
-
-      const inicio = base < hoyMediodia ? hoyMediodia : base;
+      hoy.setHours(12, 0, 0, 0);
+      const inicio = base < hoy ? hoy : base;
       inicio.setDate(inicio.getDate() + dias);
-
       const y = inicio.getFullYear();
       const m = String(inicio.getMonth() + 1).padStart(2, '0');
       const d = String(inicio.getDate()).padStart(2, '0');
       c.vencimiento = `${y}-${m}-${d}`;
-
       guardarStorage();
       render();
     }
