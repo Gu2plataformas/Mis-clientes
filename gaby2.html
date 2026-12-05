@@ -48,7 +48,7 @@
       align-items: center;
       justify-content: space-between;
       gap: 14px;
-      margin-bottom: 18px;
+      margin-bottom: 12px;
       padding: 14px 18px;
       background: linear-gradient(135deg, #0f1c34 0%, #162849 100%);
       border: 1px solid #2b4470;
@@ -124,6 +124,52 @@
       display: flex;
       flex-wrap: wrap;
       gap: 8px;
+    }
+
+    /* Barra de fecha de hoy automática */
+    .today-bar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      padding: 10px 16px;
+      margin-bottom: 18px;
+      background: linear-gradient(90deg, rgba(16, 34, 66, 0.92) 0%, rgba(13, 24, 46, 0.92) 100%);
+      border: 1px solid rgba(56, 189, 248, 0.35);
+      border-radius: 12px;
+      box-shadow: 0 4px 14px rgba(0, 0, 0, 0.22);
+    }
+
+    .today-main {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 0.92rem;
+      font-weight: 700;
+      color: #e2e8f0;
+    }
+
+    .today-badge {
+      background: rgba(0, 210, 255, 0.16);
+      color: #7dd3fc;
+      border: 1px solid rgba(56, 189, 248, 0.45);
+      padding: 2px 9px;
+      border-radius: 999px;
+      font-size: 0.78rem;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+    }
+
+    .today-date-text {
+      color: #ffffff;
+      font-weight: 800;
+    }
+
+    .today-sub {
+      font-size: 0.8rem;
+      color: #94a3b8;
     }
 
     button,
@@ -441,15 +487,15 @@
       background: var(--panel);
       border: 1px solid var(--border);
       border-radius: 13px;
-      padding: 15px;
-      margin-bottom: 16px;
+      padding: 16px;
+      margin-bottom: 20px;
       box-shadow: 0 6px 18px rgba(0, 0, 0, 0.22);
     }
 
     .form-grid {
       display: grid;
       grid-template-columns: repeat(auto-fit, minmax(175px, 1fr));
-      gap: 10px;
+      gap: 12px;
       align-items: end;
     }
 
@@ -458,6 +504,43 @@
       align-items: center;
       justify-content: space-between;
       gap: 6px;
+    }
+
+    .date-hint {
+      font-size: 0.74rem;
+      font-weight: 700;
+      color: #7dd3fc;
+    }
+
+    /* Diferenciación visual clara para el campo Notas (carga) */
+    .note-label {
+      color: #fde68a;
+    }
+
+    .note-tag {
+      font-size: 0.72rem;
+      font-weight: 700;
+      color: #fbbf24;
+      background: rgba(245, 158, 11, 0.14);
+      border: 1px solid rgba(245, 158, 11, 0.35);
+      padding: 1px 7px;
+      border-radius: 999px;
+    }
+
+    .note-input {
+      background: #171923 !important;
+      border: 1.5px solid rgba(245, 158, 11, 0.52) !important;
+      color: #fef3c7 !important;
+    }
+
+    .note-input::placeholder {
+      color: #d6b87c;
+      opacity: 0.85;
+    }
+
+    .note-input:focus {
+      outline: 2px solid #f59e0b !important;
+      border-color: #fbbf24 !important;
     }
 
     #servicioManual {
@@ -506,25 +589,28 @@
       color: #cbd5e1;
     }
 
+    /* Sección Buscador de clientes bien diferenciada del formulario */
     .search-section {
-      background: linear-gradient(135deg, #132340 0%, #0d182d 100%);
-      border: 1px solid #38bdf8;
+      background: linear-gradient(135deg, #0e2942 0%, #091729 100%);
+      border: 1.5px solid #00d2ff;
       border-radius: 13px;
-      padding: 15px;
-      margin-bottom: 14px;
-      box-shadow: 0 6px 18px rgba(0, 0, 0, 0.25);
+      padding: 16px;
+      margin-bottom: 16px;
+      box-shadow: 0 8px 22px rgba(0, 210, 255, 0.12);
     }
 
     .search-heading {
-      display: inline-block;
-      font-size: 1rem;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 0.96rem;
       font-weight: 900;
       letter-spacing: 0.02em;
       color: #041326;
       background: linear-gradient(135deg, #00d2ff 0%, #38bdf8 100%);
-      padding: 4px 12px;
+      padding: 5px 13px;
       border-radius: 8px;
-      margin-bottom: 10px;
+      margin-bottom: 11px;
     }
 
     .toolbar {
@@ -533,8 +619,21 @@
       gap: 10px;
     }
 
-    .toolbar input {
-      flex: 1 1 220px;
+    .search-input {
+      flex: 1 1 240px;
+      background: #06101e !important;
+      border: 1.5px solid rgba(0, 210, 255, 0.6) !important;
+      color: #ffffff !important;
+    }
+
+    .search-input::placeholder {
+      color: #7dd3fc;
+      opacity: 0.75;
+    }
+
+    .search-input:focus {
+      outline: 2px solid #00f2fe !important;
+      border-color: #00f2fe !important;
     }
 
     .table-wrap {
@@ -603,7 +702,7 @@
     }
 
     .nota-texto {
-      color: #cbd5e1;
+      color: #fde68a;
       font-size: 0.85rem;
       max-width: 240px;
       word-break: break-word;
@@ -785,6 +884,26 @@
       body:not(.force-mobile) .cards-wrap {
         display: none;
       }
+
+      body:not(.force-mobile) .form-panel,
+      body:not(.force-mobile) .search-section {
+        padding: 18px;
+      }
+    }
+
+    @media (max-width: 600px) {
+      body {
+        padding: 12px;
+      }
+
+      .form-panel {
+        margin-bottom: 22px;
+      }
+
+      .note-input,
+      .search-input {
+        min-height: 44px;
+      }
     }
 
     body.force-mobile .container {
@@ -824,6 +943,14 @@
         <input id="importFile" type="file" accept="*/*" style="display:none" onchange="importarJSON(event)" />
       </div>
     </header>
+
+    <div class="today-bar" aria-live="polite">
+      <div class="today-main">
+        <span class="today-badge">Hoy</span>
+        <span class="today-date-text" id="fechaHoyTexto">Cargando fecha...</span>
+      </div>
+      <span class="today-sub">Actualización automática según el sistema</span>
+    </div>
 
     <section class="prices-panel" id="pricesPanel">
       <div class="prices-head">
@@ -933,12 +1060,18 @@
           <input type="text" id="servicioManual" placeholder="Escribí el servicio o combo..." />
         </label>
         <label>
-          Vencimiento
+          <span class="label-row">
+            <span>Vencimiento</span>
+            <span class="date-hint" id="vencimientoHoyHint"></span>
+          </span>
           <input type="date" id="vencimiento" required />
         </label>
-        <label>
-          Notas
-          <input type="text" id="notas" placeholder="Ej. Paga por transferencia..." />
+        <label class="note-label">
+          <span class="label-row">
+            <span>Notas</span>
+            <span class="note-tag">Nota del cliente</span>
+          </span>
+          <input type="text" id="notas" class="note-input" placeholder="Ej. Paga por transferencia..." />
         </label>
         <div class="form-submit-wrap">
           <button class="btn-primary btn-add" type="submit" id="btnSubmit">Agregar clientes</button>
@@ -955,9 +1088,9 @@
     </section>
 
     <section class="search-section">
-      <div class="search-heading">Buscador de clientes</div>
+      <div class="search-heading">🔎 Buscador de clientes</div>
       <div class="toolbar">
-        <input type="search" id="buscar" placeholder="Buscar por nombre, usuario, servicio, nota o número..." oninput="render()" />
+        <input type="search" id="buscar" class="search-input" placeholder="Buscar por nombre, usuario, servicio, nota o número..." oninput="render()" />
         <select id="filtroEstado" onchange="render()">
           <option value="todos">Todos los estados</option>
           <option value="activo">Activos</option>
@@ -1040,6 +1173,28 @@
     let configImportes = cargarConfigImportes();
     let clientes = cargarClientes();
     let vistaMovilForzada = false;
+
+    function actualizarFechaActualUI() {
+      const ahora = new Date();
+      const fechaLarga = ahora.toLocaleDateString('es-AR', {
+        weekday: 'long',
+        day: 'numeric',
+        month: 'long',
+        year: 'numeric'
+      });
+      const fechaCorta = ahora.toLocaleDateString('es-AR', {
+        day: '2-digit',
+        month: '2-digit',
+        year: 'numeric'
+      });
+
+      const fechaFormateada = fechaLarga.charAt(0).toUpperCase() + fechaLarga.slice(1);
+      const elFecha = document.getElementById('fechaHoyTexto');
+      const elHint = document.getElementById('vencimientoHoyHint');
+
+      if (elFecha) elFecha.textContent = fechaFormateada;
+      if (elHint) elHint.textContent = `Hoy: ${fechaCorta}`;
+    }
 
     function cargarServiciosSugeridos() {
       try {
@@ -1753,6 +1908,7 @@
     }
 
     function render() {
+      actualizarFechaActualUI();
       renderStats();
 
       const q = normalizarTexto(document.getElementById('buscar').value);
@@ -1845,7 +2001,7 @@
             <span class="price-tag">(${escapeHTML(obtenerImportePorServicio(c.servicio))})</span>
           </div>
           <div class="meta"><strong>Vencimiento:</strong> ${escapeHTML(formatearFecha(c.vencimiento))}</div>
-          ${c.notas ? `<div class="meta"><strong>Notas:</strong> <span>${escapeHTML(c.notas)}</span></div>` : ''}
+          ${c.notas ? `<div class="meta"><strong>Notas:</strong> <span class="nota-texto">${escapeHTML(c.notas)}</span></div>` : ''}
           <div class="actions">
             <button class="btn-wa" type="button" onclick="abrirWhatsApp(${idx})">WhatsApp</button>
             <button class="btn-ghost" type="button" onclick="renovarCliente(${idx}, 30)">+30d</button>
