@@ -648,23 +648,25 @@
     table {
       width: 100%;
       border-collapse: collapse;
-      min-width: 940px;
+      min-width: 980px;
     }
 
     th,
     td {
-      padding: 12px 13px;
+      padding: 11px 12px;
       text-align: left;
       border-bottom: 1px solid var(--border);
-      font-size: 0.9rem;
+      font-size: 0.88rem;
+      vertical-align: middle;
     }
 
     th {
       background: #0b1426;
       color: #7dd3fc;
-      font-size: 0.78rem;
+      font-size: 0.76rem;
       text-transform: uppercase;
       letter-spacing: 0.05em;
+      white-space: nowrap;
     }
 
     tbody tr.row-activo {
@@ -698,13 +700,13 @@
     .usuario-tag {
       color: #93c5fd;
       font-weight: 700;
-      font-size: 0.86rem;
+      font-size: 0.85rem;
     }
 
     .nota-texto {
       color: #fde68a;
-      font-size: 0.85rem;
-      max-width: 240px;
+      font-size: 0.84rem;
+      max-width: 210px;
       word-break: break-word;
     }
 
@@ -742,9 +744,10 @@
       display: inline-block;
       padding: 2px 8px;
       border-radius: 7px;
-      font-size: 0.78rem;
+      font-size: 0.76rem;
       font-weight: 800;
       letter-spacing: 0.01em;
+      white-space: nowrap;
     }
 
     .svc-aurix {
@@ -825,6 +828,7 @@
     .price-tag {
       color: #34d399;
       font-weight: 800;
+      white-space: nowrap;
     }
 
     .badge {
@@ -858,13 +862,14 @@
 
     .actions {
       display: flex;
-      flex-wrap: wrap;
-      gap: 6px;
+      flex-wrap: nowrap;
+      gap: 5px;
     }
 
     .actions button {
-      padding: 6px 10px;
-      font-size: 0.82rem;
+      padding: 6px 8px;
+      font-size: 0.78rem;
+      white-space: nowrap;
     }
 
     .empty {
@@ -876,6 +881,7 @@
       border-radius: 13px;
     }
 
+    /* Ajustes específicos para PC (pantalla ancha sin forzar vista móvil) */
     @media (min-width: 820px) {
       body:not(.force-mobile) .table-wrap {
         display: block;
@@ -885,9 +891,34 @@
         display: none;
       }
 
+      body:not(.force-mobile) .today-bar {
+        padding: 7px 14px;
+        margin-bottom: 14px;
+        border-radius: 10px;
+      }
+
+      body:not(.force-mobile) .today-main {
+        font-size: 0.85rem;
+      }
+
+      body:not(.force-mobile) .today-sub {
+        display: none;
+      }
+
       body:not(.force-mobile) .form-panel,
       body:not(.force-mobile) .search-section {
-        padding: 18px;
+        padding: 15px 16px;
+        margin-bottom: 14px;
+      }
+
+      body:not(.force-mobile) th,
+      body:not(.force-mobile) td {
+        padding: 9px 10px;
+        font-size: 0.84rem;
+      }
+
+      body:not(.force-mobile) .nota-texto {
+        max-width: 160px;
       }
     }
 
@@ -904,6 +935,15 @@
       .search-input {
         min-height: 44px;
       }
+
+      .actions {
+        flex-wrap: wrap;
+      }
+
+      .actions button {
+        padding: 6px 10px;
+        font-size: 0.82rem;
+      }
     }
 
     body.force-mobile .container {
@@ -916,6 +956,19 @@
 
     body.force-mobile .cards-wrap {
       display: grid !important;
+    }
+
+    body.force-mobile .today-sub {
+      display: inline;
+    }
+
+    body.force-mobile .actions {
+      flex-wrap: wrap;
+    }
+
+    body.force-mobile .actions button {
+      padding: 6px 10px;
+      font-size: 0.82rem;
     }
   </style>
 </head>
