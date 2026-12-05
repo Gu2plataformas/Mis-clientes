@@ -499,6 +499,18 @@
       align-items: end;
     }
 
+    /* Fondito suave y atenuado para indicar dónde van cargados los datos */
+    .form-input {
+      background: #12213b !important;
+      border: 1px solid rgba(148, 163, 184, 0.28) !important;
+      color: #f8fafc !important;
+    }
+
+    .form-input:focus {
+      outline: 2px solid var(--accent) !important;
+      background: #152746 !important;
+    }
+
     .label-row {
       display: flex;
       align-items: center;
@@ -512,7 +524,7 @@
       color: #7dd3fc;
     }
 
-    /* Diferenciación visual clara para el campo Notas (carga) */
+    /* Fondito suave atenuado cálido para Notas sin contorno remarcado */
     .note-label {
       color: #fde68a;
     }
@@ -520,16 +532,16 @@
     .note-tag {
       font-size: 0.72rem;
       font-weight: 700;
-      color: #fbbf24;
-      background: rgba(245, 158, 11, 0.14);
-      border: 1px solid rgba(245, 158, 11, 0.35);
+      color: #fcd34d;
+      background: rgba(245, 158, 11, 0.12);
+      border: 1px solid rgba(245, 158, 11, 0.24);
       padding: 1px 7px;
       border-radius: 999px;
     }
 
     .note-input {
-      background: #171923 !important;
-      border: 1.5px solid rgba(245, 158, 11, 0.52) !important;
+      background: rgba(245, 158, 11, 0.08) !important;
+      border: 1px solid rgba(245, 158, 11, 0.25) !important;
       color: #fef3c7 !important;
     }
 
@@ -539,8 +551,8 @@
     }
 
     .note-input:focus {
-      outline: 2px solid #f59e0b !important;
-      border-color: #fbbf24 !important;
+      outline: 2px solid rgba(245, 158, 11, 0.75) !important;
+      background: rgba(245, 158, 11, 0.12) !important;
     }
 
     #servicioManual {
@@ -648,24 +660,24 @@
     table {
       width: 100%;
       border-collapse: collapse;
-      min-width: 980px;
+      min-width: 820px;
     }
 
     th,
     td {
-      padding: 11px 12px;
+      padding: 10px 9px;
       text-align: left;
       border-bottom: 1px solid var(--border);
-      font-size: 0.88rem;
+      font-size: 0.86rem;
       vertical-align: middle;
     }
 
     th {
       background: #0b1426;
       color: #7dd3fc;
-      font-size: 0.76rem;
+      font-size: 0.74rem;
       text-transform: uppercase;
-      letter-spacing: 0.05em;
+      letter-spacing: 0.04em;
       white-space: nowrap;
     }
 
@@ -694,19 +706,35 @@
     .cliente-cell {
       display: inline-flex;
       align-items: center;
-      gap: 8px;
+      gap: 7px;
+    }
+
+    .usuario-col {
+      max-width: 145px;
     }
 
     .usuario-tag {
+      display: inline-block;
       color: #93c5fd;
       font-weight: 700;
-      font-size: 0.85rem;
+      font-size: 0.82rem;
+      max-width: 140px;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      white-space: nowrap;
+      vertical-align: middle;
+    }
+
+    .wa-col {
+      white-space: nowrap;
+      font-size: 0.82rem;
+      max-width: 135px;
     }
 
     .nota-texto {
       color: #fde68a;
-      font-size: 0.84rem;
-      max-width: 210px;
+      font-size: 0.82rem;
+      max-width: 140px;
       word-break: break-word;
     }
 
@@ -736,15 +764,15 @@
       display: inline-flex;
       flex-wrap: wrap;
       align-items: center;
-      gap: 5px;
+      gap: 4px;
       vertical-align: middle;
     }
 
     .svc-pill {
       display: inline-block;
-      padding: 2px 8px;
+      padding: 2px 7px;
       border-radius: 7px;
-      font-size: 0.76rem;
+      font-size: 0.74rem;
       font-weight: 800;
       letter-spacing: 0.01em;
       white-space: nowrap;
@@ -829,15 +857,16 @@
       color: #34d399;
       font-weight: 800;
       white-space: nowrap;
+      font-size: 0.8rem;
     }
 
     .badge {
       display: inline-flex;
       align-items: center;
       gap: 6px;
-      padding: 4px 10px;
+      padding: 4px 9px;
       border-radius: 999px;
-      font-size: 0.76rem;
+      font-size: 0.74rem;
       font-weight: 800;
       white-space: nowrap;
     }
@@ -863,12 +892,12 @@
     .actions {
       display: flex;
       flex-wrap: nowrap;
-      gap: 5px;
+      gap: 4px;
     }
 
     .actions button {
-      padding: 6px 8px;
-      font-size: 0.78rem;
+      padding: 5px 7px;
+      font-size: 0.75rem;
       white-space: nowrap;
     }
 
@@ -889,6 +918,10 @@
 
       body:not(.force-mobile) .cards-wrap {
         display: none;
+      }
+
+      body:not(.force-mobile) table {
+        min-width: 820px;
       }
 
       body:not(.force-mobile) .today-bar {
@@ -913,12 +946,20 @@
 
       body:not(.force-mobile) th,
       body:not(.force-mobile) td {
-        padding: 9px 10px;
-        font-size: 0.84rem;
+        padding: 9px 7px;
+        font-size: 0.82rem;
+      }
+
+      body:not(.force-mobile) .usuario-tag {
+        max-width: 125px;
+      }
+
+      body:not(.force-mobile) .wa-col {
+        max-width: 120px;
       }
 
       body:not(.force-mobile) .nota-texto {
-        max-width: 160px;
+        max-width: 125px;
       }
     }
 
@@ -931,6 +972,7 @@
         margin-bottom: 22px;
       }
 
+      .form-input,
       .note-input,
       .search-input {
         min-height: 44px;
@@ -1092,32 +1134,32 @@
         <input type="hidden" id="editIndex" value="-1" />
         <label>
           Nombre / Referencia
-          <input type="text" id="nombre" placeholder="Ej. Cliente" required />
+          <input type="text" id="nombre" class="form-input" placeholder="Ej. Cliente" required />
         </label>
         <label>
           Usuario
-          <input type="text" id="usuario" placeholder="Ej. usuario123" />
+          <input type="text" id="usuario" class="form-input" placeholder="Ej. usuario123" />
         </label>
         <label>
           WhatsApp (con código país)
-          <input type="tel" id="whatsapp" placeholder="Ej. 549343..." required />
+          <input type="tel" id="whatsapp" class="form-input" placeholder="Ej. 549343..." required />
         </label>
         <label>
           <span class="label-row">
             <span>Servicio / Combo</span>
             <button class="btn-mini-add" type="button" onclick="toggleNuevoServicio()">+ Agregar servicio</button>
           </span>
-          <select id="servicioSelector" required onchange="manejarCambioServicioSelector()">
+          <select id="servicioSelector" class="form-input" required onchange="manejarCambioServicioSelector()">
             <option value="">Elegir servicio o combo...</option>
           </select>
-          <input type="text" id="servicioManual" placeholder="Escribí el servicio o combo..." />
+          <input type="text" id="servicioManual" class="form-input" placeholder="Escribí el servicio o combo..." />
         </label>
         <label>
           <span class="label-row">
             <span>Vencimiento</span>
             <span class="date-hint" id="vencimientoHoyHint"></span>
           </span>
-          <input type="date" id="vencimiento" required />
+          <input type="date" id="vencimiento" class="form-input" required />
         </label>
         <label class="note-label">
           <span class="label-row">
@@ -2006,8 +2048,8 @@
               <strong>${escapeHTML(c.nombre)}</strong>
             </span>
           </td>
-          <td><span class="usuario-tag">${c.usuario ? escapeHTML(c.usuario) : '-'}</span></td>
-          <td>${escapeHTML(c.whatsapp)}</td>
+          <td class="usuario-col"><span class="usuario-tag" title="${escapeHTML(c.usuario || '')}">${c.usuario ? escapeHTML(c.usuario) : '-'}</span></td>
+          <td class="wa-col">${escapeHTML(c.whatsapp)}</td>
           <td>
             ${renderServicioColoreado(c.servicio)}
             <span class="price-tag">(${escapeHTML(obtenerImportePorServicio(c.servicio))})</span>
