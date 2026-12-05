@@ -660,7 +660,7 @@
     table {
       width: 100%;
       border-collapse: collapse;
-      min-width: 820px;
+      min-width: 740px;
     }
 
     th,
@@ -710,7 +710,7 @@
     }
 
     .usuario-col {
-      max-width: 145px;
+      max-width: 155px;
     }
 
     .usuario-tag {
@@ -718,23 +718,17 @@
       color: #93c5fd;
       font-weight: 700;
       font-size: 0.82rem;
-      max-width: 140px;
+      max-width: 150px;
       overflow: hidden;
       text-overflow: ellipsis;
       white-space: nowrap;
       vertical-align: middle;
     }
 
-    .wa-col {
-      white-space: nowrap;
-      font-size: 0.82rem;
-      max-width: 135px;
-    }
-
     .nota-texto {
       color: #fde68a;
       font-size: 0.82rem;
-      max-width: 140px;
+      max-width: 155px;
       word-break: break-word;
     }
 
@@ -896,8 +890,8 @@
     }
 
     .actions button {
-      padding: 5px 7px;
-      font-size: 0.75rem;
+      padding: 5px 8px;
+      font-size: 0.76rem;
       white-space: nowrap;
     }
 
@@ -921,7 +915,12 @@
       }
 
       body:not(.force-mobile) table {
-        min-width: 820px;
+        min-width: 740px;
+      }
+
+      body:not(.force-mobile) .col-wa-pc,
+      body:not(.force-mobile) .td-wa-pc {
+        display: none;
       }
 
       body:not(.force-mobile) .today-bar {
@@ -946,20 +945,16 @@
 
       body:not(.force-mobile) th,
       body:not(.force-mobile) td {
-        padding: 9px 7px;
-        font-size: 0.82rem;
+        padding: 9px 8px;
+        font-size: 0.83rem;
       }
 
       body:not(.force-mobile) .usuario-tag {
-        max-width: 125px;
-      }
-
-      body:not(.force-mobile) .wa-col {
-        max-width: 120px;
+        max-width: 140px;
       }
 
       body:not(.force-mobile) .nota-texto {
-        max-width: 125px;
+        max-width: 145px;
       }
     }
 
@@ -1211,7 +1206,7 @@
           <tr>
             <th>Cliente</th>
             <th>Usuario</th>
-            <th>WhatsApp</th>
+            <th class="col-wa-pc">WhatsApp</th>
             <th>Servicio / Combo</th>
             <th>Vencimiento</th>
             <th>Notas</th>
@@ -2049,7 +2044,7 @@
             </span>
           </td>
           <td class="usuario-col"><span class="usuario-tag" title="${escapeHTML(c.usuario || '')}">${c.usuario ? escapeHTML(c.usuario) : '-'}</span></td>
-          <td class="wa-col">${escapeHTML(c.whatsapp)}</td>
+          <td class="td-wa-pc">${escapeHTML(c.whatsapp)}</td>
           <td>
             ${renderServicioColoreado(c.servicio)}
             <span class="price-tag">(${escapeHTML(obtenerImportePorServicio(c.servicio))})</span>
