@@ -1,1 +1,125 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>TV Digital - Gaby</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      margin: 20px;
+      background-color: #f4f6f9;
+      color: #222;
+    }
+    .caja {
+      max-width: 720px;
+      margin: 0 auto 20px auto;
+      background: #fff;
+      padding: 20px;
+      border-radius: 10px;
+      box-shadow: 0 2px 8px rgba(0,0,0,0.08);
+    }
+    input, button {
+      padding: 10px;
+      margin: 6px 0;
+      font-size: 15px;
+    }
+    button {
+      cursor: pointer;
+    }
+    .oculto {
+      display: none;
+    }
+  </style>
+</head>
+<body>
 
+  <!-- Pantalla de acceso -->
+  <div id="vista-login" class="caja">
+    <h2>Iniciar sesión - TV Digital</h2>
+    <input type="email" id="login-email" placeholder="Correo electrónico" style="width: 100%; box-sizing: border-box;">
+    <input type="password" id="login-password" placeholder="Contraseña" style="width: 100%; box-sizing: border-box;">
+    <button id="btn-login" type="button">Entrar</button>
+    <p id="mensaje-auth"></p>
+  </div>
+
+  <!-- Contenido principal de la app (se muestra al iniciar sesión) -->
+  <div id="vista-app" class="caja oculto">
+    <div style="display: flex; justify-content: space-between; align-items: center;">
+      <h1>TV Digital - Gaby</h1>
+      <button id="btn-logout" type="button">Cerrar sesión</button>
+    </div>
+
+    <!-- Acá pegás el HTML de tu panel / lista de clientes -->
+    <div id="app-contenido">
+      <datalist id="lista-servicios"></datalist>
+      <div id="contenedor-clientes"></div>
+    </div>
+  </div>
+
+  <!-- Firebase (versión compatible para HTML directo) -->
+  <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
+  <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-auth-compat.js"></script>
+  <script>
+    const firebaseConfig = {
+      apiKey: "AIzaSyAEwhW10gMnjy-eKz6NdJjWTDNXFuVnJk",
+      authDomain: "clientes-tv-6937d.firebaseapp.com"
+    };
+
+    firebase.initializeApp(firebaseConfig);
+    const auth = firebase.auth();
+
+    const vistaLogin = document.getElementById("vista-login");
+    const vistaApp = document.getElementById("vista-app");
+    const mensajeAuth = document.getElementById("mensaje-auth");
+    const btnLogin = document.getElementById("btn-login");
+    const btnLogout = document.getElementById("btn-logout");
+
+    function iniciarSesion(email, password) {
+      mensajeAuth.textContent = "Ingresando...";
+      return auth.signInWithEmailAndPassword(email, password)
+        .then((credencial) => {
+          mensajeAuth.textContent = "";
+          return credencial.user;
+        })
+        .catch((error) => {
+          mensajeAuth.textContent = "Error: " + error.message;
+          throw error;
+        });
+    }
+
+    function cerrarSesion() {
+      return auth.signOut().catch((error) => {
+        console.error("Error al cerrar sesión:", error.message);
+      });
+    }
+
+    btnLogin.addEventListener("click", () => {
+      const email = document.getElementById("login-email").value.trim();
+      const password = document.getElementById("login-password").value;
+      iniciarSesion(email, password);
+    });
+
+    btnLogout.addEventListener("click", () => {
+      cerrarSesion();
+    });
+
+    auth.onAuthStateChanged((usuario) => {
+      if (usuario) {
+        vistaLogin.classList.add("oculto");
+        vistaApp.classList.remove("oculto");
+        if (typeof renderDatalistServicios === "function") renderDatalistServicios();
+        if (typeof render === "function") render();
+      } else {
+        vistaApp.classList.add("oculto");
+        vistaLogin.classList.remove("oculto");
+      }
+    });
+
+    // =========================================================
+    // ACÁ PEGAS TU CÓDIGO JAVASCRIPT EXISTENTE
+    // (renderDatalistServicios, render, editarCliente, eliminarCliente, etc.)
+    // =========================================================
+  </script>
+</body>
+</html>
