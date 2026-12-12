@@ -37,56 +37,6 @@
       padding: 16px;
     }
 
-    /* Panel de inicio de sesión */
-    #auth-panel {
-      min-height: calc(100vh - 32px);
-      display: none;
-      align-items: center;
-      justify-content: center;
-      padding: 16px;
-    }
-
-    .auth-card {
-      width: 100%;
-      max-width: 400px;
-      background: linear-gradient(145deg, #111f3a 0%, #0b1426 100%);
-      border: 1px solid #2c4470;
-      border-radius: 16px;
-      padding: 24px 20px;
-      box-shadow: 0 14px 34px rgba(0, 0, 0, 0.45);
-      display: flex;
-      flex-direction: column;
-      gap: 16px;
-    }
-
-    .auth-header {
-      display: flex;
-      align-items: center;
-      gap: 12px;
-    }
-
-    .auth-subtitle {
-      font-size: 0.86rem;
-      color: var(--muted);
-    }
-
-    .auth-form {
-      display: flex;
-      flex-direction: column;
-      gap: 12px;
-    }
-
-    .auth-msg {
-      min-height: 1.25em;
-      font-size: 0.84rem;
-      font-weight: 700;
-      color: #fda4af;
-    }
-
-    #app-panel {
-      display: none;
-    }
-
     .container {
       max-width: 1240px;
       margin: 0 auto;
@@ -253,12 +203,6 @@
 
     button:active {
       transform: translateY(0);
-    }
-
-    button:disabled {
-      opacity: 0.55;
-      cursor: not-allowed;
-      transform: none;
     }
 
     .btn-primary {
@@ -555,6 +499,7 @@
       align-items: end;
     }
 
+    /* Fondito suave y atenuado para indicar dónde van cargados los datos */
     .form-input {
       background: #12213b !important;
       border: 1px solid rgba(148, 163, 184, 0.28) !important;
@@ -579,6 +524,7 @@
       color: #7dd3fc;
     }
 
+    /* Fondito suave atenuado cálido para Notas sin contorno remarcado */
     .note-label {
       color: #fde68a;
     }
@@ -655,6 +601,7 @@
       color: #cbd5e1;
     }
 
+    /* Sección Buscador de clientes bien diferenciada del formulario */
     .search-section {
       background: linear-gradient(135deg, #0e2942 0%, #091729 100%);
       border: 1.5px solid #00d2ff;
@@ -957,6 +904,7 @@
       border-radius: 13px;
     }
 
+    /* Ajustes específicos para PC (pantalla ancha sin forzar vista móvil) */
     @media (min-width: 820px) {
       body:not(.force-mobile) .table-wrap {
         display: block;
@@ -1062,256 +1010,218 @@
   </style>
 </head>
 <body>
-  <div id="auth-panel">
-    <div class="auth-card">
-      <div class="auth-header">
-        <div class="brand-icon">TV</div>
-        <div>
+  <div class="container">
+    <header>
+      <div class="brand">
+        <img
+          src="LogoTvDigital1.png"
+          alt="Logo TV Digital"
+          class="brand-logo"
+          onerror="this.style.display='none'; document.getElementById('brandFallback').style.display='flex';"
+        />
+        <div class="brand-fallback" id="brandFallback">
+          <div class="brand-icon">TV</div>
           <div class="brand-title">TV <span>Digital</span></div>
-          <p class="auth-subtitle">Iniciar sesión — Gabyu2</p>
         </div>
+        <span class="brand-label">Gestión de clientes — Gabyu2</span>
       </div>
+      <div class="header-actions">
+        <button class="btn-prices" type="button" onclick="togglePanelImportes()">💰 Mis importes</button>
+        <button class="btn-mode" type="button" id="btnToggleVista" onclick="alternarVista()">📱 Vista Móvil</button>
+        <button class="btn-ghost" type="button" onclick="exportarJSON()">Exportar JSON</button>
+        <button class="btn-ghost" type="button" onclick="document.getElementById('importFile').click()">Importar JSON</button>
+        <input id="importFile" type="file" accept="*/*" style="display:none" onchange="importarJSON(event)" />
+      </div>
+    </header>
 
-      <form class="auth-form" id="login-form">
-        <label>
-          Correo electrónico
-          <input type="email" id="auth-email" class="form-input" placeholder="tu@correo.com" required autocomplete="email" />
-        </label>
-        <label>
-          Contraseña
-          <input type="password" id="auth-password" class="form-input" placeholder="••••••••" required autocomplete="current-password" />
-        </label>
-        <button class="btn-primary" type="submit" id="btn-auth-login">Ingresar</button>
-        <div class="auth-msg" id="auth-msg" aria-live="polite"></div>
-      </form>
+    <div class="today-bar" aria-live="polite">
+      <div class="today-main">
+        <span class="today-badge">Hoy</span>
+        <span class="today-date-text" id="fechaHoyTexto">Cargando fecha...</span>
+      </div>
+      <span class="today-sub">Actualización automática según el sistema</span>
     </div>
-  </div>
 
-  <div id="app-panel">
-    <div class="container">
-      <header>
-        <div class="brand">
-          <img
-            src="LogoTvDigital1.png"
-            alt="Logo TV Digital"
-            class="brand-logo"
-            onerror="this.style.display='none'; document.getElementById('brandFallback').style.display='flex';"
-          />
-          <div class="brand-fallback" id="brandFallback">
-            <div class="brand-icon">TV</div>
-            <div class="brand-title">TV <span>Digital</span></div>
-          </div>
-          <span class="brand-label">Gestión de clientes — Gabyu2</span>
+    <section class="prices-panel" id="pricesPanel">
+      <div class="prices-head">
+        <div>
+          <div class="prices-title">Mis importes — Servicios y combos</div>
+          <div class="prices-sub">Acá figuran los servicios y combos base y también los nuevos que agregues o armes. Poneles su importe y guardá.</div>
         </div>
-        <div class="header-actions">
-          <button class="btn-prices" type="button" onclick="togglePanelImportes()">💰 Mis importes</button>
-          <button class="btn-mode" type="button" id="btnToggleVista" onclick="alternarVista()">📱 Vista Móvil</button>
-          <button class="btn-ghost" type="button" onclick="exportarJSON()">Exportar JSON</button>
-          <button class="btn-ghost" type="button" onclick="document.getElementById('importFile').click()">Importar JSON</button>
-          <input id="importFile" type="file" accept="*/*" style="display:none" onchange="importarJSON(event)" />
-          <button class="btn-danger" type="button" onclick="cerrarSesionFirebase()">Salir</button>
-        </div>
-      </header>
-
-      <div class="today-bar" aria-live="polite">
-        <div class="today-main">
-          <span class="today-badge">Hoy</span>
-          <span class="today-date-text" id="fechaHoyTexto">Cargando fecha...</span>
-        </div>
-        <span class="today-sub">Actualización automática según el sistema</span>
+        <button class="btn-ghost" type="button" onclick="restaurarImportesBase()">Restablecer base</button>
       </div>
 
-      <section class="prices-panel" id="pricesPanel">
-        <div class="prices-head">
-          <div>
-            <div class="prices-title">Mis importes — Servicios y combos</div>
-            <div class="prices-sub">Acá figuran los servicios y combos base y también los nuevos que agregues o armes. Poneles su importe y guardá.</div>
-          </div>
-          <button class="btn-ghost" type="button" onclick="restaurarImportesBase()">Restablecer base</button>
-        </div>
+      <div class="prices-grid">
+        <label>
+          Alias para pagos
+          <input type="text" id="cfgAlias" placeholder="Ej. Gabyu2" />
+        </label>
+        <label>
+          Aurix TV
+          <input type="text" id="cfgAurix" placeholder="Ej. $12.000" />
+        </label>
+        <label>
+          Mia TV (3 disp.)
+          <input type="text" id="cfgMia3" placeholder="Ej. $10.000" />
+        </label>
+        <label>
+          Mia TV (5 disp.)
+          <input type="text" id="cfgMia5" placeholder="Ej. $12.000" />
+        </label>
+        <label>
+          Stella TV
+          <input type="text" id="cfgStella" placeholder="Ej. $16.000" />
+        </label>
+        <label>
+          Aurix + Mia
+          <input type="text" id="cfgAurixMia" placeholder="Ej. $15.000" />
+        </label>
+        <label>
+          Aurix + Stella
+          <input type="text" id="cfgAurixStella" placeholder="Ej. $22.000" />
+        </label>
+        <label>
+          Mia + Stella
+          <input type="text" id="cfgMiaStella" placeholder="Ej. $22.000" />
+        </label>
+        <label>
+          Triple (Aurix + Stella + Mia)
+          <input type="text" id="cfgTriple" placeholder="Ej. $25.000" />
+        </label>
+      </div>
 
-        <div class="prices-grid">
-          <label>
-            Alias para pagos
-            <input type="text" id="cfgAlias" placeholder="Ej. Gabyu2" />
-          </label>
-          <label>
-            Aurix TV
-            <input type="text" id="cfgAurix" placeholder="Ej. $12.000" />
-          </label>
-          <label>
-            Mia TV (3 disp.)
-            <input type="text" id="cfgMia3" placeholder="Ej. $10.000" />
-          </label>
-          <label>
-            Mia TV (5 disp.)
-            <input type="text" id="cfgMia5" placeholder="Ej. $12.000" />
-          </label>
-          <label>
-            Stella TV
-            <input type="text" id="cfgStella" placeholder="Ej. $16.000" />
-          </label>
-          <label>
-            Aurix + Mia
-            <input type="text" id="cfgAurixMia" placeholder="Ej. $15.000" />
-          </label>
-          <label>
-            Aurix + Stella
-            <input type="text" id="cfgAurixStella" placeholder="Ej. $22.000" />
-          </label>
-          <label>
-            Mia + Stella
-            <input type="text" id="cfgMiaStella" placeholder="Ej. $22.000" />
-          </label>
-          <label>
-            Triple (Aurix + Stella + Mia)
-            <input type="text" id="cfgTriple" placeholder="Ej. $25.000" />
-          </label>
-        </div>
+      <div id="customPricesBlock" style="display:none;">
+        <div class="prices-section-label">Servicios y combos agregados por vos</div>
+        <div class="prices-grid" id="customPricesGrid"></div>
+      </div>
 
-        <div id="customPricesBlock" style="display:none;">
-          <div class="prices-section-label">Servicios y combos agregados por vos</div>
-          <div class="prices-grid" id="customPricesGrid"></div>
-        </div>
-
-        <div class="combo-builder-box">
-          <div class="combo-builder-title">Armar combo o sumar servicio y asignarle importe</div>
-          <div class="combo-checks" id="comboChecks"></div>
-          <div class="combo-builder-row">
-            <label>
-              Nombre del servicio o combo
-              <input type="text" id="comboNombreInput" placeholder="Marcá servicios o escribí uno" />
-            </label>
-            <label>
-              Importe correspondiente
-              <input type="text" id="comboImporteInput" placeholder="Ej. $18.000" />
-            </label>
-            <div class="form-submit-wrap">
-              <button class="btn-primary" type="button" onclick="guardarComboOServicioEnImportes()">Guardar en Mis importes</button>
-            </div>
-          </div>
-        </div>
-
-        <div class="prices-footer">
-          <span class="saved-msg" id="pricesSavedMsg"></span>
-          <div class="actions">
-            <button class="btn-primary" type="button" onclick="guardarImportes()">Guardar importes</button>
-            <button class="btn-ghost" type="button" onclick="togglePanelImportes(false)">Cerrar</button>
-          </div>
-        </div>
-      </section>
-
-      <section class="stats" id="stats"></section>
-
-      <section class="form-panel">
-        <form class="form-grid" id="clienteForm" onsubmit="guardarCliente(event)">
-          <input type="hidden" id="editIndex" value="-1" />
+      <div class="combo-builder-box">
+        <div class="combo-builder-title">Armar combo o sumar servicio y asignarle importe</div>
+        <div class="combo-checks" id="comboChecks"></div>
+        <div class="combo-builder-row">
           <label>
-            Nombre / Referencia
-            <input type="text" id="nombre" class="form-input" placeholder="Ej. Cliente" required />
+            Nombre del servicio o combo
+            <input type="text" id="comboNombreInput" placeholder="Marcá servicios o escribí uno" />
           </label>
           <label>
-            Usuario
-            <input type="text" id="usuario" class="form-input" placeholder="Ej. usuario123" />
-          </label>
-          <label>
-            WhatsApp (con código país)
-            <input type="tel" id="whatsapp" class="form-input" placeholder="Ej. 549343..." required />
-          </label>
-          <label>
-            <span class="label-row">
-              <span>Servicio / Combo</span>
-              <button class="btn-mini-add" type="button" onclick="toggleNuevoServicio()">+ Agregar servicio</button>
-            </span>
-            <select id="servicioSelector" class="form-input" required onchange="manejarCambioServicioSelector()">
-              <option value="">Elegir servicio o combo...</option>
-            </select>
-            <input type="text" id="servicioManual" class="form-input" placeholder="Escribí el servicio o combo..." />
-          </label>
-          <label>
-            <span class="label-row">
-              <span>Vencimiento</span>
-              <span class="date-hint" id="vencimientoHoyHint"></span>
-            </span>
-            <input type="date" id="vencimiento" class="form-input" required />
-          </label>
-          <label class="note-label">
-            <span class="label-row">
-              <span>Notas</span>
-              <span class="note-tag">Nota del cliente</span>
-            </span>
-            <input type="text" id="notas" class="note-input" placeholder="Ej. Paga por transferencia..." />
+            Importe correspondiente
+            <input type="text" id="comboImporteInput" placeholder="Ej. $18.000" />
           </label>
           <div class="form-submit-wrap">
-            <button class="btn-primary btn-add" type="submit" id="btnSubmit">Agregar clientes</button>
-            <button class="btn-ghost" type="button" id="btnCancelar" onclick="cancelarEdicion()" style="display:none">Cancelar</button>
+            <button class="btn-primary" type="button" onclick="guardarComboOServicioEnImportes()">Guardar en Mis importes</button>
           </div>
-        </form>
-
-        <div class="nuevo-servicio-box" id="nuevoServicioBox">
-          <input type="text" id="nuevoServicioInput" placeholder="Nombre del nuevo servicio (ej. FLOW TV)" />
-          <input type="text" id="nuevoServicioImporteInput" placeholder="Importe (opcional, ej. $11.000)" style="max-width:190px;" />
-          <button class="btn-primary" type="button" onclick="agregarServicioPersonalizado()">Agregar servicio</button>
-          <button class="btn-ghost" type="button" onclick="toggleNuevoServicio(false)">Cerrar</button>
         </div>
-      </section>
+      </div>
 
-      <section class="search-section">
-        <div class="search-heading">🔎 Buscador de clientes</div>
-        <div class="toolbar">
-          <input type="search" id="buscar" class="search-input" placeholder="Buscar por nombre, usuario, servicio, nota o número..." oninput="render()" />
-          <select id="filtroEstado" onchange="render()">
-            <option value="todos">Todos los estados</option>
-            <option value="activo">Activos</option>
-            <option value="por-vencer">Por vencer (≤ 2 días)</option>
-            <option value="vencido">Vencidos</option>
-          </select>
-          <select id="filtroCombo" onchange="render()">
-            <option value="todos">Todos los servicios/combos</option>
-            <option value="aurix">Aurix TV</option>
-            <option value="mia">Mia TV</option>
-            <option value="stella">Stella TV</option>
-            <option value="aurix-mia">Aurix + Mia</option>
-            <option value="aurix-stella">Aurix + Stella</option>
-            <option value="mia-stella">Mia + Stella</option>
-            <option value="triple">Triple (Aurix + Stella + Mia)</option>
-          </select>
+      <div class="prices-footer">
+        <span class="saved-msg" id="pricesSavedMsg"></span>
+        <div class="actions">
+          <button class="btn-primary" type="button" onclick="guardarImportes()">Guardar importes</button>
+          <button class="btn-ghost" type="button" onclick="togglePanelImportes(false)">Cerrar</button>
         </div>
-      </section>
+      </div>
+    </section>
 
-      <section class="table-wrap">
-        <table>
-          <thead>
-            <tr>
-              <th>Cliente</th>
-              <th>Usuario</th>
-              <th class="col-wa-pc">WhatsApp</th>
-              <th>Servicio / Combo</th>
-              <th>Vencimiento</th>
-              <th>Notas</th>
-              <th>Estado</th>
-              <th>Acciones</th>
-            </tr>
-          </thead>
-          <tbody id="tbodyClientes"></tbody>
-        </table>
-      </section>
+    <section class="stats" id="stats"></section>
 
-      <section class="cards-wrap" id="cardsClientes"></section>
-    </div>
+    <section class="form-panel">
+      <form class="form-grid" id="clienteForm" onsubmit="guardarCliente(event)">
+        <input type="hidden" id="editIndex" value="-1" />
+        <label>
+          Nombre / Referencia
+          <input type="text" id="nombre" class="form-input" placeholder="Ej. Cliente" required />
+        </label>
+        <label>
+          Usuario
+          <input type="text" id="usuario" class="form-input" placeholder="Ej. usuario123" />
+        </label>
+        <label>
+          WhatsApp (con código país)
+          <input type="tel" id="whatsapp" class="form-input" placeholder="Ej. 549343..." required />
+        </label>
+        <label>
+          <span class="label-row">
+            <span>Servicio / Combo</span>
+            <button class="btn-mini-add" type="button" onclick="toggleNuevoServicio()">+ Agregar servicio</button>
+          </span>
+          <select id="servicioSelector" class="form-input" required onchange="manejarCambioServicioSelector()">
+            <option value="">Elegir servicio o combo...</option>
+          </select>
+          <input type="text" id="servicioManual" class="form-input" placeholder="Escribí el servicio o combo..." />
+        </label>
+        <label>
+          <span class="label-row">
+            <span>Vencimiento</span>
+            <span class="date-hint" id="vencimientoHoyHint"></span>
+          </span>
+          <input type="date" id="vencimiento" class="form-input" required />
+        </label>
+        <label class="note-label">
+          <span class="label-row">
+            <span>Notas</span>
+            <span class="note-tag">Nota del cliente</span>
+          </span>
+          <input type="text" id="notas" class="note-input" placeholder="Ej. Paga por transferencia..." />
+        </label>
+        <div class="form-submit-wrap">
+          <button class="btn-primary btn-add" type="submit" id="btnSubmit">Agregar clientes</button>
+          <button class="btn-ghost" type="button" id="btnCancelar" onclick="cancelarEdicion()" style="display:none">Cancelar</button>
+        </div>
+      </form>
+
+      <div class="nuevo-servicio-box" id="nuevoServicioBox">
+        <input type="text" id="nuevoServicioInput" placeholder="Nombre del nuevo servicio (ej. FLOW TV)" />
+        <input type="text" id="nuevoServicioImporteInput" placeholder="Importe (opcional, ej. $11.000)" style="max-width:190px;" />
+        <button class="btn-primary" type="button" onclick="agregarServicioPersonalizado()">Agregar servicio</button>
+        <button class="btn-ghost" type="button" onclick="toggleNuevoServicio(false)">Cerrar</button>
+      </div>
+    </section>
+
+    <section class="search-section">
+      <div class="search-heading">🔎 Buscador de clientes</div>
+      <div class="toolbar">
+        <input type="search" id="buscar" class="search-input" placeholder="Buscar por nombre, usuario, servicio, nota o número..." oninput="render()" />
+        <select id="filtroEstado" onchange="render()">
+          <option value="todos">Todos los estados</option>
+          <option value="activo">Activos</option>
+          <option value="por-vencer">Por vencer (≤ 2 días)</option>
+          <option value="vencido">Vencidos</option>
+        </select>
+        <select id="filtroCombo" onchange="render()">
+          <option value="todos">Todos los servicios/combos</option>
+          <option value="aurix">Aurix TV</option>
+          <option value="mia">Mia TV</option>
+          <option value="stella">Stella TV</option>
+          <option value="aurix-mia">Aurix + Mia</option>
+          <option value="aurix-stella">Aurix + Stella</option>
+          <option value="mia-stella">Mia + Stella</option>
+          <option value="triple">Triple (Aurix + Stella + Mia)</option>
+        </select>
+      </div>
+    </section>
+
+    <section class="table-wrap">
+      <table>
+        <thead>
+          <tr>
+            <th>Cliente</th>
+            <th>Usuario</th>
+            <th class="col-wa-pc">WhatsApp</th>
+            <th>Servicio / Combo</th>
+            <th>Vencimiento</th>
+            <th>Notas</th>
+            <th>Estado</th>
+            <th>Acciones</th>
+          </tr>
+        </thead>
+        <tbody id="tbodyClientes"></tbody>
+      </table>
+    </section>
+
+    <section class="cards-wrap" id="cardsClientes"></section>
   </div>
 
-  <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
-  <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-auth-compat.js"></script>
   <script>
-    const firebaseConfig = {
-      apiKey: "AIzaSyAEwWhW10gMnjy-ekZ6NdJjJWTDNXFuVnJk",
-      authDomain: "clientes-tv-6937d.firebaseapp.com"
-    };
-
-    firebase.initializeApp(firebaseConfig);
-    const auth = firebase.auth();
-
     const STORAGE_KEY = 'mis_clientes_tv_digital_gaby_v1';
     const CONFIG_KEY = 'config_importes_tv_digital_gaby_v1';
     const SERVICIOS_KEY = 'servicios_custom_tv_digital_gaby_v1';
@@ -1353,7 +1263,6 @@
     let configImportes = cargarConfigImportes();
     let clientes = cargarClientes();
     let vistaMovilForzada = false;
-    let appInicializada = false;
 
     function actualizarFechaActualUI() {
       const ahora = new Date();
@@ -2193,58 +2102,31 @@
       `).join('');
     }
 
-    function iniciarAppSiNoEstaLista() {
-      if (!appInicializada) {
-        appInicializada = true;
-        renderDatalistServicios();
-      }
-      render();
-    }
-
-    function cerrarSesionFirebase() {
-      auth.signOut().catch(() => {
-        document.getElementById('auth-msg').textContent = 'No se pudo cerrar la sesión.';
-      });
-    }
-
-    const loginForm = document.getElementById('login-form');
-    if (loginForm) {
-      loginForm.addEventListener('submit', (e) => {
-        e.preventDefault();
-        const email = document.getElementById('auth-email').value.trim();
-        const password = document.getElementById('auth-password').value;
-        const msgEl = document.getElementById('auth-msg');
-        const btnLogin = document.getElementById('btn-auth-login');
-
-        msgEl.textContent = 'Ingresando...';
-        btnLogin.disabled = true;
-
-        auth.signInWithEmailAndPassword(email, password)
-          .then(() => {
-            msgEl.textContent = '';
-          })
-          .catch((err) => {
-            msgEl.textContent = `Error al iniciar sesión: ${err && err.message ? err.message : 'verificá tus datos'}`;
-          })
-          .finally(() => {
-            btnLogin.disabled = false;
-          });
-      });
-    }
-
-    auth.onAuthStateChanged((usuario) => {
-      const authPanel = document.getElementById('auth-panel');
-      const appPanel = document.getElementById('app-panel');
-
-      if (usuario) {
-        authPanel.style.display = 'none';
-        appPanel.style.display = 'block';
-        iniciarAppSiNoEstaLista();
-      } else {
-        appPanel.style.display = 'none';
-        authPanel.style.display = 'flex';
-      }
-    });
+    renderDatalistServicios();
+    render();
   </script>
+<script type="module">
+  // Import the functions you need from the SDKs you need
+  import { initializeApp } from "https://www.gstatic.com/firebasejs/13.5.0/firebase-app.js";
+  import { getAnalytics } from "https://www.gstatic.com/firebasejs/13.5.0/firebase-analytics.js";
+  // TODO: Add SDKs for Firebase products that you want to use
+  // https://firebase.google.com/docs/web/setup#available-libraries
+
+  // Your web app's Firebase configuration
+  // For Firebase JS SDK v7.20.0 and later, measurementId is optional
+  const firebaseConfig = {
+    apiKey: "AIzaSyBHLDqQlwSrXWQYmtOWv6gLSf44GzXRTlc",
+    authDomain: "clientes-de-tv.firebaseapp.com",
+    projectId: "clientes-de-tv",
+    storageBucket: "clientes-de-tv.firebasestorage.app",
+    messagingSenderId: "881467692288",
+    appId: "1:881467692288:web:f5ac7000a659d89db10fe5",
+    measurementId: "G-FH8LM07CVS"
+  };
+
+  // Initialize Firebase
+  const app = initializeApp(firebaseConfig);
+  const analytics = getAnalytics(app);
+</script>
 </body>
 </html>
