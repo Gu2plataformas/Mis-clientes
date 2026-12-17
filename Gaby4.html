@@ -52,7 +52,7 @@
       margin-bottom: 12px;
       padding: 14px 18px;
       background:
-        linear-gradient(135deg, rgba(6, 13, 30, 0.36) 0%, rgba(7, 15, 36, 0.58) 100%),
+        linear-gradient(135deg, rgba(6, 13, 30, 0.18) 0%, rgba(7, 15, 36, 0.36) 100%),
         url('imgdashb.jpg') center/cover no-repeat;
       border: 1px solid rgba(56, 189, 248, 0.42);
       border-radius: 14px;
@@ -79,8 +79,9 @@
       font-size: 1.2rem;
       font-weight: 800;
       letter-spacing: 0.01em;
-      color: #e2e8f0;
-      border-left: 2px solid rgba(56, 189, 248, 0.45);
+      color: #f8fafc;
+      text-shadow: 0 2px 8px rgba(0, 0, 0, 0.85);
+      border-left: 2px solid rgba(56, 189, 248, 0.65);
       padding-left: 14px;
     }
 
@@ -136,7 +137,7 @@
       justify-content: space-between;
       gap: 10px;
       padding: 10px 16px;
-      margin-bottom: 14px;
+      margin-bottom: 12px;
       background: linear-gradient(90deg, rgba(16, 34, 66, 0.92) 0%, rgba(13, 24, 46, 0.92) 100%);
       border: 1px solid rgba(56, 189, 248, 0.35);
       border-radius: 12px;
@@ -178,7 +179,7 @@
       background: linear-gradient(145deg, rgba(45, 34, 17, 0.92) 0%, rgba(16, 27, 48, 0.95) 100%);
       border: 1px solid rgba(245, 158, 11, 0.45);
       border-radius: 13px;
-      padding: 13px 16px;
+      padding: 11px 16px;
       margin-bottom: 16px;
       box-shadow: 0 6px 16px rgba(0, 0, 0, 0.22);
     }
@@ -188,7 +189,12 @@
       align-items: center;
       justify-content: space-between;
       gap: 10px;
-      margin-bottom: 10px;
+    }
+
+    .vencen-hoy-left {
+      display: flex;
+      align-items: center;
+      gap: 10px;
     }
 
     .vencen-hoy-title {
@@ -198,19 +204,36 @@
     }
 
     .vencen-hoy-count {
-      background: rgba(245, 158, 11, 0.18);
+      background: rgba(245, 158, 11, 0.2);
       color: #fcd34d;
-      border: 1px solid rgba(245, 158, 11, 0.45);
-      padding: 2px 10px;
+      border: 1px solid rgba(245, 158, 11, 0.5);
+      padding: 2px 11px;
       border-radius: 999px;
-      font-size: 0.82rem;
-      font-weight: 800;
+      font-size: 0.86rem;
+      font-weight: 900;
+    }
+
+    .btn-desplegar-hoy {
+      padding: 5px 11px;
+      font-size: 0.78rem;
+      border-radius: 8px;
+      background: rgba(245, 158, 11, 0.14);
+      color: #fde68a;
+      border: 1px solid rgba(245, 158, 11, 0.42);
+      white-space: nowrap;
     }
 
     .desglose-grid {
-      display: grid;
+      display: none;
       grid-template-columns: repeat(auto-fit, minmax(155px, 1fr));
       gap: 8px;
+      margin-top: 10px;
+      padding-top: 10px;
+      border-top: 1px solid rgba(245, 158, 11, 0.22);
+    }
+
+    .vencen-hoy-box.open .desglose-grid {
+      display: grid;
     }
 
     .desglose-item {
@@ -1129,10 +1152,13 @@
       <span class="today-sub">Actualización automática según el sistema</span>
     </div>
 
-    <section class="vencen-hoy-box" aria-label="Vencen hoy">
+    <section class="vencen-hoy-box" id="vencenHoyBox" aria-label="Vencen hoy">
       <div class="vencen-hoy-top">
-        <span class="vencen-hoy-title">Vencen Hoy</span>
-        <span class="vencen-hoy-count" id="vencenHoyTotal">0</span>
+        <div class="vencen-hoy-left">
+          <span class="vencen-hoy-title">Vencen Hoy</span>
+          <span class="vencen-hoy-count" id="vencenHoyTotal">0</span>
+        </div>
+        <button type="button" class="btn-desplegar-hoy" id="btnDesplegarHoy" onclick="toggleDesgloseHoy()">Ver desglose ▾</button>
       </div>
       <div class="desglose-grid" id="desgloseHoy"></div>
     </section>
@@ -1371,6 +1397,15 @@
     let configImportes = cargarConfigImportes();
     let clientes = cargarClientes();
     let vistaMovilForzada = false;
+    let desgloseHoyAbierto = false;
+
+    function toggleDesgloseHoy() {
+      desgloseHoyAbierto = !desgloseHoyAbierto;
+      const box = document.getElementById('vencenHoyBox');
+      const btn = document.getElementById('btnDesplegarHoy');
+      if (box) box.classList.toggle('open', desgloseHoyAbierto);
+      if (btn) btn.textContent = desgloseHoyAbierto ? 'Ocultar ▴' : 'Ver desglose ▾';
+    }
 
     function toggleFormulario(forzarEstado) {
       const panel = document.getElementById('formPanel');
