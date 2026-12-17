@@ -8,11 +8,11 @@
     :root {
       --bg: #070d19;
       --bg-grad: radial-gradient(circle at top right, #132547 0%, #070d19 55%);
-      --panel: #101b30;
-      --panel-2: #0a1222;
+      --panel: rgba(13, 24, 45, 0.72);
+      --panel-2: rgba(8, 16, 31, 0.78);
       --text: #f8fafc;
       --muted: #94a3b8;
-      --border: #233554;
+      --border: rgba(56, 189, 248, 0.28);
       --accent: #00d2ff;
       --accent-2: #3b82f6;
       --green: #10b981;
@@ -31,15 +31,15 @@
       font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
       background-color: var(--bg);
       background-image:
-        linear-gradient(rgba(7, 13, 25, 0.22), rgba(7, 13, 25, 0.35)),
-        url("imgdashb.jpg?v=3");
+        linear-gradient(rgba(7, 13, 25, 0.36), rgba(7, 13, 25, 0.48)),
+        url("imgdashb.jpg");
       background-size: cover;
       background-position: center;
       background-repeat: no-repeat;
       min-height: 100vh;
       color: var(--text);
       line-height: 1.45;
-      padding: 16px;
+      padding: 16px 16px 88px;
     }
 
     .container {
@@ -55,8 +55,10 @@
       gap: 14px;
       margin-bottom: 12px;
       padding: 14px 18px;
-      background: linear-gradient(135deg, #0f1c34 0%, #162849 100%);
-      border: 1px solid #2b4470;
+      background: linear-gradient(135deg, rgba(15, 28, 52, 0.78) 0%, rgba(22, 40, 73, 0.76) 100%);
+      backdrop-filter: blur(10px);
+      -webkit-backdrop-filter: blur(10px);
+      border: 1px solid rgba(56, 189, 248, 0.36);
       border-radius: 14px;
       box-shadow: 0 10px 25px rgba(0, 0, 0, 0.35);
     }
@@ -140,7 +142,9 @@
       gap: 10px;
       padding: 10px 16px;
       margin-bottom: 18px;
-      background: linear-gradient(90deg, rgba(16, 34, 66, 0.92) 0%, rgba(13, 24, 46, 0.92) 100%);
+      background: linear-gradient(90deg, rgba(16, 34, 66, 0.78) 0%, rgba(13, 24, 46, 0.78) 100%);
+      backdrop-filter: blur(8px);
+      -webkit-backdrop-filter: blur(8px);
       border: 1px solid rgba(56, 189, 248, 0.35);
       border-radius: 12px;
       box-shadow: 0 4px 14px rgba(0, 0, 0, 0.22);
@@ -253,26 +257,28 @@
     }
 
     .btn-wa {
-      background: linear-gradient(135deg, #25d366 0%, #16a34a 100%);
-      color: #041f0e;
-      border-color: transparent;
+      background: rgba(37, 211, 102, 0.16);
+      color: #4ade80;
+      border-color: rgba(37, 211, 102, 0.45);
     }
 
     .btn-danger {
-      background: rgba(244, 63, 94, 0.18);
+      background: rgba(244, 63, 94, 0.16);
       color: #fda4af;
       border-color: rgba(244, 63, 94, 0.45);
     }
 
     .btn-ghost {
-      background: #16243e;
+      background: rgba(22, 36, 62, 0.78);
       color: #e2e8f0;
-      border-color: #2c436b;
+      border-color: rgba(56, 189, 248, 0.32);
     }
 
     .prices-panel {
       display: none;
-      background: linear-gradient(145deg, #13223d 0%, #0d172a 100%);
+      background: linear-gradient(145deg, rgba(19, 34, 61, 0.85) 0%, rgba(13, 23, 42, 0.85) 100%);
+      backdrop-filter: blur(10px);
+      -webkit-backdrop-filter: blur(10px);
       border: 1px solid #38bdf8;
       border-radius: 13px;
       padding: 16px;
@@ -351,8 +357,8 @@
       margin-top: 14px;
       padding: 13px;
       border-radius: 11px;
-      background: #0b1528;
-      border: 1px solid #2b4470;
+      background: rgba(11, 21, 40, 0.76);
+      border: 1px solid rgba(56, 189, 248, 0.32);
     }
 
     .combo-builder-title {
@@ -375,8 +381,8 @@
       gap: 6px;
       padding: 6px 10px;
       border-radius: 8px;
-      background: #101b30;
-      border: 1px solid #2c436b;
+      background: rgba(16, 27, 48, 0.8);
+      border: 1px solid rgba(56, 189, 248, 0.3);
       font-size: 0.82rem;
       font-weight: 700;
       color: #e2e8f0;
@@ -421,6 +427,8 @@
 
     .stat-card {
       background: var(--panel);
+      backdrop-filter: blur(8px);
+      -webkit-backdrop-filter: blur(8px);
       border: 2px solid var(--border);
       border-radius: 13px;
       padding: 14px;
@@ -449,47 +457,49 @@
     }
 
     .stat-total {
-      background: linear-gradient(145deg, #112240 0%, #0d1930 100%);
-      border-color: rgba(56, 189, 248, 0.35);
+      background: linear-gradient(145deg, rgba(17, 34, 64, 0.72) 0%, rgba(13, 25, 48, 0.72) 100%);
+      border-color: rgba(56, 189, 248, 0.55);
     }
     .stat-total .num { color: #38bdf8; }
     .stat-total.active-filter {
       border-color: #38bdf8;
-      box-shadow: 0 0 18px rgba(56, 189, 248, 0.32);
+      box-shadow: 0 0 18px rgba(56, 189, 248, 0.35);
     }
 
     .stat-activo {
-      background: linear-gradient(145deg, #0d2b26 0%, #0b1f22 100%);
-      border-color: rgba(16, 185, 129, 0.35);
+      background: linear-gradient(145deg, rgba(13, 43, 38, 0.72) 0%, rgba(11, 31, 34, 0.72) 100%);
+      border-color: rgba(16, 185, 129, 0.55);
     }
     .stat-activo .num { color: #34d399; }
     .stat-activo.active-filter {
       border-color: #10b981;
-      box-shadow: 0 0 18px rgba(16, 185, 129, 0.32);
+      box-shadow: 0 0 18px rgba(16, 185, 129, 0.35);
     }
 
     .stat-por-vencer {
-      background: linear-gradient(145deg, #2d2211 0%, #1e1812 100%);
-      border-color: rgba(245, 158, 11, 0.4);
+      background: linear-gradient(145deg, rgba(45, 34, 17, 0.72) 0%, rgba(30, 24, 18, 0.72) 100%);
+      border-color: rgba(245, 158, 11, 0.6);
     }
     .stat-por-vencer .num { color: #fbbf24; }
     .stat-por-vencer.active-filter {
       border-color: #f59e0b;
-      box-shadow: 0 0 18px rgba(245, 158, 11, 0.34);
+      box-shadow: 0 0 18px rgba(245, 158, 11, 0.36);
     }
 
     .stat-vencido {
-      background: linear-gradient(145deg, #2e121d 0%, #1f101a 100%);
-      border-color: rgba(244, 63, 94, 0.4);
+      background: linear-gradient(145deg, rgba(46, 18, 29, 0.72) 0%, rgba(31, 16, 26, 0.72) 100%);
+      border-color: rgba(244, 63, 94, 0.6);
     }
     .stat-vencido .num { color: #fb7185; }
     .stat-vencido.active-filter {
       border-color: #f43f5e;
-      box-shadow: 0 0 18px rgba(244, 63, 94, 0.34);
+      box-shadow: 0 0 18px rgba(244, 63, 94, 0.36);
     }
 
     .form-panel {
       background: var(--panel);
+      backdrop-filter: blur(10px);
+      -webkit-backdrop-filter: blur(10px);
       border: 1px solid var(--border);
       border-radius: 13px;
       padding: 16px;
@@ -505,14 +515,14 @@
     }
 
     .form-input {
-      background: #12213b !important;
-      border: 1px solid rgba(148, 163, 184, 0.28) !important;
+      background: rgba(18, 33, 59, 0.82) !important;
+      border: 1px solid rgba(148, 163, 184, 0.32) !important;
       color: #f8fafc !important;
     }
 
     .form-input:focus {
       outline: 2px solid var(--accent) !important;
-      background: #152746 !important;
+      background: rgba(21, 39, 70, 0.9) !important;
     }
 
     .label-row {
@@ -572,7 +582,7 @@
       margin-top: 12px;
       padding: 12px;
       border-radius: 10px;
-      background: #0b1528;
+      background: rgba(11, 21, 40, 0.82);
       border: 1px dashed #38bdf8;
       gap: 10px;
       flex-wrap: wrap;
@@ -605,8 +615,10 @@
     }
 
     .search-section {
-      background: linear-gradient(135deg, #0e2942 0%, #091729 100%);
-      border: 1.5px solid #00d2ff;
+      background: linear-gradient(135deg, rgba(14, 41, 66, 0.74) 0%, rgba(9, 23, 41, 0.74) 100%);
+      backdrop-filter: blur(8px);
+      -webkit-backdrop-filter: blur(8px);
+      border: 1.5px solid rgba(0, 210, 255, 0.65);
       border-radius: 13px;
       padding: 16px;
       margin-bottom: 16px;
@@ -635,7 +647,7 @@
 
     .search-input {
       flex: 1 1 240px;
-      background: #06101e !important;
+      background: rgba(6, 16, 30, 0.82) !important;
       border: 1.5px solid rgba(0, 210, 255, 0.6) !important;
       color: #ffffff !important;
     }
@@ -653,6 +665,8 @@
     .table-wrap {
       display: none;
       background: var(--panel);
+      backdrop-filter: blur(8px);
+      -webkit-backdrop-filter: blur(8px);
       border: 1px solid var(--border);
       border-radius: 13px;
       overflow-x: auto;
@@ -669,13 +683,13 @@
     td {
       padding: 10px 9px;
       text-align: left;
-      border-bottom: 1px solid var(--border);
+      border-bottom: 1px solid rgba(56, 189, 248, 0.18);
       font-size: 0.86rem;
       vertical-align: middle;
     }
 
     th {
-      background: #0b1426;
+      background: rgba(11, 20, 38, 0.86);
       color: #7dd3fc;
       font-size: 0.74rem;
       text-transform: uppercase;
@@ -689,16 +703,16 @@
 
     tbody tr.row-por-vencer {
       border-left: 4px solid #f59e0b;
-      background: rgba(245, 158, 11, 0.04);
+      background: rgba(245, 158, 11, 0.05);
     }
 
     tbody tr.row-vencido {
       border-left: 4px solid #f43f5e;
-      background: rgba(244, 63, 94, 0.04);
+      background: rgba(244, 63, 94, 0.05);
     }
 
     tbody tr:hover {
-      background: rgba(56, 189, 248, 0.06);
+      background: rgba(56, 189, 248, 0.08);
     }
 
     tr:last-child td {
@@ -805,8 +819,10 @@
     }
 
     .client-card {
-      background: linear-gradient(145deg, #111d35 0%, #0d1628 100%);
-      border: 1px solid #294066;
+      background: linear-gradient(145deg, rgba(17, 29, 53, 0.74) 0%, rgba(13, 22, 40, 0.74) 100%);
+      backdrop-filter: blur(8px);
+      -webkit-backdrop-filter: blur(8px);
+      border: 1px solid rgba(56, 189, 248, 0.32);
       border-radius: 13px;
       padding: 14px;
       display: flex;
@@ -817,14 +833,20 @@
 
     .card-activo {
       border-left: 4px solid #10b981;
+      border-color: rgba(16, 185, 129, 0.55);
+      border-left-width: 4px;
     }
 
     .card-por-vencer {
       border-left: 4px solid #f59e0b;
+      border-color: rgba(245, 158, 11, 0.6);
+      border-left-width: 4px;
     }
 
     .card-vencido {
       border-left: 4px solid #f43f5e;
+      border-color: rgba(244, 63, 94, 0.6);
+      border-left-width: 4px;
     }
 
     .card-top {
@@ -888,13 +910,17 @@
     .actions {
       display: flex;
       flex-wrap: nowrap;
-      gap: 4px;
+      gap: 5px;
+      align-items: center;
     }
 
     .actions button {
-      padding: 5px 8px;
-      font-size: 0.76rem;
+      padding: 6px 9px;
+      font-size: 0.78rem;
       white-space: nowrap;
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
     }
 
     .empty {
@@ -902,8 +928,34 @@
       padding: 28px 14px;
       color: var(--muted);
       background: var(--panel);
+      backdrop-filter: blur(8px);
+      -webkit-backdrop-filter: blur(8px);
       border: 1px dashed var(--border);
       border-radius: 13px;
+    }
+
+    /* Botón flotante para ir a cargar clientes */
+    .fab-add-client {
+      position: fixed;
+      right: 18px;
+      bottom: 18px;
+      z-index: 900;
+      padding: 13px 18px;
+      border-radius: 999px;
+      background: linear-gradient(135deg, #00d2ff 0%, #2563eb 100%);
+      color: #041326;
+      border: 1px solid rgba(255, 255, 255, 0.35);
+      font-size: 0.94rem;
+      font-weight: 900;
+      box-shadow: 0 10px 26px rgba(0, 210, 255, 0.38), 0 6px 14px rgba(0, 0, 0, 0.45);
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .form-highlight {
+      outline: 2px solid #00f2fe !important;
+      box-shadow: 0 0 24px rgba(0, 210, 255, 0.38) !important;
     }
 
     @media (min-width: 820px) {
@@ -961,7 +1013,7 @@
 
     @media (max-width: 600px) {
       body {
-        padding: 12px;
+        padding: 12px 12px 92px;
       }
 
       .form-panel {
@@ -981,6 +1033,13 @@
       .actions button {
         padding: 6px 10px;
         font-size: 0.82rem;
+      }
+
+      .fab-add-client {
+        right: 14px;
+        bottom: 14px;
+        padding: 12px 16px;
+        font-size: 0.88rem;
       }
     }
 
@@ -1125,7 +1184,7 @@
 
     <section class="stats" id="stats"></section>
 
-    <section class="form-panel">
+    <section class="form-panel" id="formPanel">
       <form class="form-grid" id="clienteForm" onsubmit="guardarCliente(event)">
         <input type="hidden" id="editIndex" value="-1" />
         <label>
@@ -1222,6 +1281,10 @@
     <section class="cards-wrap" id="cardsClientes"></section>
   </div>
 
+  <button type="button" class="fab-add-client" onclick="irAFormularioCliente()" title="Ir a agregar cliente">
+    ➕ Agregar cliente
+  </button>
+
   <script>
     const STORAGE_KEY = 'mis_clientes_tv_digital_gaby_v1';
     const CONFIG_KEY = 'config_importes_tv_digital_gaby_v1';
@@ -1264,6 +1327,19 @@
     let configImportes = cargarConfigImportes();
     let clientes = cargarClientes();
     let vistaMovilForzada = false;
+
+    function irAFormularioCliente() {
+      const panel = document.getElementById('formPanel');
+      const nombreInput = document.getElementById('nombre');
+      if (panel) {
+        panel.scrollIntoView({ behavior: 'smooth', block: 'center' });
+        panel.classList.add('form-highlight');
+        setTimeout(() => panel.classList.remove('form-highlight'), 1200);
+      }
+      if (nombreInput) {
+        setTimeout(() => nombreInput.focus({ preventScroll: true }), 250);
+      }
+    }
 
     function actualizarFechaActualUI() {
       const ahora = new Date();
@@ -1998,6 +2074,17 @@
       `;
     }
 
+    function renderAccionesBotones(idx) {
+      return `
+        <div class="actions">
+          <button class="btn-wa" type="button" title="Enviar WhatsApp" aria-label="Enviar WhatsApp" onclick="abrirWhatsApp(${idx})">💬</button>
+          <button class="btn-ghost" type="button" title="Renovar 30 días" aria-label="Renovar 30 días" onclick="renovarCliente(${idx}, 30)">🗓️ +30d</button>
+          <button class="btn-ghost" type="button" title="Editar cliente" aria-label="Editar cliente" onclick="editarCliente(${idx})">✏️</button>
+          <button class="btn-danger" type="button" title="Borrar cliente" aria-label="Borrar cliente" onclick="eliminarCliente(${idx})">🗑️</button>
+        </div>
+      `;
+    }
+
     function render() {
       actualizarFechaActualUI();
       renderStats();
@@ -2058,14 +2145,7 @@
               ${escapeHTML(st.label)}
             </span>
           </td>
-          <td>
-            <div class="actions">
-              <button class="btn-wa" type="button" onclick="abrirWhatsApp(${idx})">WhatsApp</button>
-              <button class="btn-ghost" type="button" onclick="renovarCliente(${idx}, 30)">+30d</button>
-              <button class="btn-ghost" type="button" onclick="editarCliente(${idx})">Editar</button>
-              <button class="btn-danger" type="button" onclick="eliminarCliente(${idx})">Borrar</button>
-            </div>
-          </td>
+          <td>${renderAccionesBotones(idx)}</td>
         </tr>
       `).join('');
 
@@ -2093,12 +2173,7 @@
           </div>
           <div class="meta"><strong>Vencimiento:</strong> ${escapeHTML(formatearFecha(c.vencimiento))}</div>
           ${c.notas ? `<div class="meta"><strong>Notas:</strong> <span class="nota-texto">${escapeHTML(c.notas)}</span></div>` : ''}
-          <div class="actions">
-            <button class="btn-wa" type="button" onclick="abrirWhatsApp(${idx})">WhatsApp</button>
-            <button class="btn-ghost" type="button" onclick="renovarCliente(${idx}, 30)">+30d</button>
-            <button class="btn-ghost" type="button" onclick="editarCliente(${idx})">Editar</button>
-            <button class="btn-danger" type="button" onclick="eliminarCliente(${idx})">Borrar</button>
-          </div>
+          ${renderAccionesBotones(idx)}
         </article>
       `).join('');
     }
