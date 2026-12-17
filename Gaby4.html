@@ -1,536 +1,2112 @@
 <!DOCTYPE html>
 <html lang="es">
 <head>
-<meta charset="UTF-8" />
-<meta name="viewport" content="width=device-width, initial-scale=1.0" />
-<title>TV Digital - Gaby</title>
-<style>
-:root{--line:#26385a;--txt:#f1f5f9;--mut:#94a3b8}
-*{box-sizing:border-box;margin:0;padding:0}
-body{font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;color:var(--txt);min-height:100vh;padding:14px 14px 96px;background:#070d19;line-height:1.4}
-body::before{content:"";position:fixed;inset:0;z-index:-1;background:linear-gradient(rgba(5,10,25,.5),rgba(5,10,25,.78)),url("img%20dashb.jpg") center/cover no-repeat,#070d19}
-.wrap{max-width:1180px;margin:0 auto}
-body.force-mobile .wrap{max-width:480px}
-button,select,input{font:inherit;font-size:.9rem;color:var(--txt);background:#0d1830;border:1px solid var(--line);border-radius:10px;padding:9px 12px}
-button{cursor:pointer;font-weight:600}
-input:focus,select:focus{outline:2px solid #38bdf8;outline-offset:1px}
-.logo{height:54px;max-width:220px;object-fit:contain;display:block}
-.fallback{display:none;font-size:1.5rem;font-weight:900;color:#38bdf8}
-h1{font-size:1.3rem;margin:10px 0 8px}
-.chips{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:10px}
-.chip{display:inline-flex;align-items:center;gap:6px;background:rgba(148,163,184,.1);border:1px solid var(--line);border-radius:999px;padding:5px 12px;font-size:.82rem;color:#cbd5e1}
-.chips button{padding:6px 12px;font-size:.82rem;background:rgba(148,163,184,.1);border-radius:10px}
-.stats{display:grid;grid-template-columns:repeat(2,1fr);gap:12px;margin:14px 0}
-.st{text-align:left;position:relative;padding:14px;border-radius:16px;border:2px solid rgb(var(--c));background:rgba(var(--c),.09);box-shadow:0 0 14px rgba(var(--c),.25)}
-.st.on{box-shadow:0 0 28px rgba(var(--c),.65)}
-.st .n{font-size:1.8rem;font-weight:800;line-height:1.1;color:rgb(var(--c))}
-.st .l{font-size:.85rem;color:#cbd5e1;font-weight:500}
-.st .tg{position:absolute;top:10px;right:10px;font-size:.68rem;padding:2px 9px;border-radius:999px;border:1px solid rgba(var(--c),.6);background:rgba(var(--c),.15);color:rgb(var(--c));font-weight:600}
-.t{--c:56,189,248}.a{--c:52,211,153}.p{--c:251,191,36}.v{--c:251,113,133}
-.search{display:flex;flex-wrap:wrap;gap:10px;margin-bottom:16px}
-.search input{flex:1 1 100%;background:rgba(148,163,184,.08);padding:12px 14px}
-.search select{border-radius:999px;font-size:.84rem;padding:7px 14px;background:rgba(148,163,184,.08)}
-h2{font-size:1.15rem;margin-bottom:10px}
-.list{display:grid;grid-template-columns:1fr;gap:10px}
-.card{background:rgba(22,33,56,.85);border:1px solid var(--line);border-left:4px solid rgb(var(--c));border-radius:12px;padding:12px 14px}
-.card.activo{--c:52,211,153}.card.por-vencer{--c:251,191,36}.card.vencido{--c:251,113,133}
-.top{display:flex;justify-content:space-between;align-items:flex-start;gap:8px;margin-bottom:4px}
-.nm{font-weight:700;font-size:1.05rem;display:flex;align-items:center;gap:8px;word-break:break-word}
-.dot{width:10px;height:10px;border-radius:50%;background:rgb(var(--c));box-shadow:0 0 8px rgb(var(--c));flex-shrink:0}
-.bds{display:flex;gap:6px;align-items:center;flex-wrap:wrap;justify-content:flex-end}
-.badge{font-size:.74rem;font-weight:700;padding:3px 10px;border-radius:999px;border:1px solid rgba(var(--c),.55);background:rgba(var(--c),.15);color:rgb(var(--c));white-space:nowrap}
-.days{font-size:.74rem;padding:3px 9px;border-radius:999px;background:rgba(148,163,184,.15);color:#cbd5e1;white-space:nowrap}
-.meta{font-size:.88rem;color:#cbd5e1;display:flex;flex-wrap:wrap;gap:6px;align-items:center}
-.meta b{font-weight:500;color:var(--mut)}
-.price{color:#34d399;font-weight:700;font-size:.82rem}
-.nota{color:#fde68a}
-.svc{padding:1px 8px;border-radius:7px;font-size:.76rem;font-weight:700;border:1px solid}
-.svc-aurix{background:rgba(56,189,248,.16);color:#7dd3fc;border-color:rgba(56,189,248,.4)}
-.svc-mia{background:rgba(168,85,247,.2);color:#d8b4fe;border-color:rgba(168,85,247,.45)}
-.svc-stella{background:rgba(244,114,182,.2);color:#f9a8d4;border-color:rgba(244,114,182,.45)}
-.svc-otro{background:rgba(52,211,153,.16);color:#6ee7b7;border-color:rgba(52,211,153,.38)}
-.acts{display:flex;justify-content:flex-end;gap:6px;margin-top:6px}
-.acts button{padding:6px 11px;font-size:.82rem;border-radius:8px;background:rgba(148,163,184,.1)}
-.acts .wa{background:#22c55e;border-color:#22c55e;color:#04210d}
-.acts .del{color:#fda4af;border-color:rgba(251,113,133,.45);background:rgba(251,113,133,.12)}
-.empty{text-align:center;padding:26px;color:var(--mut);border:1px dashed var(--line);border-radius:12px}
-.fab{position:fixed;right:18px;bottom:18px;z-index:20;padding:14px 22px;border:0;border-radius:999px;font-size:1rem;font-weight:700;color:#fff;background:linear-gradient(135deg,#2563eb,#38bdf8);box-shadow:0 6px 22px rgba(56,189,248,.45)}
-.prim{background:linear-gradient(135deg,#00d2ff,#3b82f6);color:#041326;border-color:transparent}
-.modal{display:none;position:fixed;inset:0;z-index:30;background:rgba(2,6,15,.75);align-items:flex-end;justify-content:center}
-.modal.open{display:flex}
-.sheet{width:100%;max-width:520px;max-height:92vh;overflow:auto;background:#0f1a2f;border:1px solid var(--line);border-radius:18px 18px 0 0;padding:18px}
-.sheet h3{margin-bottom:12px}
-label{display:flex;flex-direction:column;gap:5px;font-size:.82rem;font-weight:600;color:#cbd5e1;margin-bottom:11px}
-label input,label select{width:100%}
-.lr{display:flex;justify-content:space-between;align-items:center;gap:6px}
-.hint{font-size:.74rem;color:#7dd3fc}
-.mini{padding:3px 9px;font-size:.75rem;color:#7dd3fc;background:rgba(56,189,248,.15);border-color:rgba(56,189,248,.4)}
-#servicioManual{display:none}#servicioManual.open{display:block}
-.nuevo{display:none;gap:8px;flex-wrap:wrap;padding:10px;margin-bottom:11px;border:1px dashed #38bdf8;border-radius:10px}
-.nuevo.open{display:flex}.nuevo input{flex:1 1 150px}
-.fbtn{display:flex;gap:8px;margin-top:4px}.fbtn button{flex:1;padding:12px}
-.prices{display:none;margin:12px 0;padding:14px;border:1px solid #38bdf8;border-radius:14px;background:#0d1830}
-.prices.open{display:block}
-.pg{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:10px;margin:10px 0}
-.pg label{margin:0}
-.pt{font-weight:800;color:#7dd3fc}.sub{font-size:.8rem;color:#cbd5e1}
-.sec{font-size:.78rem;font-weight:700;color:#93c5fd;margin-top:12px}
-.cc{display:flex;flex-wrap:wrap;gap:8px;margin:8px 0}
-.cc label{flex-direction:row;align-items:center;gap:6px;margin:0;padding:6px 10px;border:1px solid var(--line);border-radius:8px;cursor:pointer}
-.cc input{width:auto}
-.pf{display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;margin-top:12px}
-#pricesMsg{color:#34d399;font-weight:700;font-size:.85rem}
-@media(min-width:820px){
- body:not(.force-mobile) .stats{grid-template-columns:repeat(4,1fr)}
- body:not(.force-mobile) .list{grid-template-columns:repeat(auto-fill,minmax(350px,1fr))}
- body:not(.force-mobile) .search input{flex:1 1 280px}
- body:not(.force-mobile) .modal{align-items:center}
- body:not(.force-mobile) .sheet{border-radius:18px}
-}
-</style>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>TV Digital - Gaby</title>
+  <style>
+    :root {
+      --bg: #070d19;
+      --bg-grad: radial-gradient(circle at top right, #132547 0%, #070d19 55%);
+      --panel: #101b30;
+      --panel-2: #0a1222;
+      --text: #f8fafc;
+      --muted: #94a3b8;
+      --border: #233554;
+      --accent: #00d2ff;
+      --accent-2: #3b82f6;
+      --green: #10b981;
+      --amber: #f59e0b;
+      --red: #f43f5e;
+      --wa: #25d366;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      background-color: var(--bg);
+      background-image:
+        linear-gradient(rgba(7, 13, 25, 0.58), rgba(7, 13, 25, 0.72)),
+        url("img-dashb.jpg");
+      background-size: cover;
+      background-position: center;
+      background-repeat: no-repeat;
+      background-attachment: fixed;
+      min-height: 100vh;
+      color: var(--text);
+      line-height: 1.45;
+      padding: 16px;
+    }
+
+    .container {
+      max-width: 1240px;
+      margin: 0 auto;
+    }
+
+    header {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 14px;
+      margin-bottom: 12px;
+      padding: 14px 18px;
+      background: linear-gradient(135deg, #0f1c34 0%, #162849 100%);
+      border: 1px solid #2b4470;
+      border-radius: 14px;
+      box-shadow: 0 10px 25px rgba(0, 0, 0, 0.35);
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      flex-wrap: wrap;
+    }
+
+    .brand-logo {
+      height: 60px;
+      max-width: 240px;
+      width: auto;
+      object-fit: contain;
+      border-radius: 9px;
+      display: block;
+    }
+
+    .brand-label {
+      font-size: 1.2rem;
+      font-weight: 800;
+      letter-spacing: 0.01em;
+      color: #e2e8f0;
+      border-left: 2px solid rgba(56, 189, 248, 0.45);
+      padding-left: 14px;
+    }
+
+    .brand-fallback {
+      display: none;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .brand-icon {
+      width: 48px;
+      height: 48px;
+      border-radius: 12px;
+      background: linear-gradient(135deg, #00d2ff 0%, #2563eb 100%);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: 900;
+      font-size: 1.15rem;
+      color: #041326;
+      box-shadow: 0 0 18px rgba(0, 210, 255, 0.45);
+      letter-spacing: -0.03em;
+      flex-shrink: 0;
+    }
+
+    .brand-title {
+      font-size: 1.45rem;
+      font-weight: 900;
+      letter-spacing: 0.03em;
+      text-transform: uppercase;
+      background: linear-gradient(180deg, #ffffff 15%, #cbd5e1 55%, #64748b 95%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      filter: drop-shadow(0 2px 4px rgba(0, 0, 0, 0.6));
+    }
+
+    .brand-title span {
+      background: linear-gradient(135deg, #38bdf8 0%, #00f2fe 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+
+    .header-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    /* Barra de fecha de hoy automática */
+    .today-bar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      padding: 10px 16px;
+      margin-bottom: 18px;
+      background: linear-gradient(90deg, rgba(16, 34, 66, 0.92) 0%, rgba(13, 24, 46, 0.92) 100%);
+      border: 1px solid rgba(56, 189, 248, 0.35);
+      border-radius: 12px;
+      box-shadow: 0 4px 14px rgba(0, 0, 0, 0.22);
+    }
+
+    .today-main {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 0.92rem;
+      font-weight: 700;
+      color: #e2e8f0;
+    }
+
+    .today-badge {
+      background: rgba(0, 210, 255, 0.16);
+      color: #7dd3fc;
+      border: 1px solid rgba(56, 189, 248, 0.45);
+      padding: 2px 9px;
+      border-radius: 999px;
+      font-size: 0.78rem;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+    }
+
+    .today-date-text {
+      color: #ffffff;
+      font-weight: 800;
+    }
+
+    .today-sub {
+      font-size: 0.8rem;
+      color: #94a3b8;
+    }
+
+    button,
+    select,
+    input {
+      font-family: inherit;
+      font-size: 0.92rem;
+      border-radius: 9px;
+      border: 1px solid var(--border);
+      background: var(--panel-2);
+      color: var(--text);
+      padding: 9px 12px;
+    }
+
+    input:focus,
+    select:focus {
+      outline: 2px solid var(--accent);
+      outline-offset: 1px;
+    }
+
+    button {
+      cursor: pointer;
+      font-weight: 700;
+      transition: transform 0.12s ease, box-shadow 0.15s ease, opacity 0.15s ease;
+    }
+
+    button:hover {
+      opacity: 0.94;
+      transform: translateY(-1px);
+    }
+
+    button:active {
+      transform: translateY(0);
+    }
+
+    .btn-primary {
+      background: linear-gradient(135deg, #00d2ff 0%, #3b82f6 100%);
+      color: #041326;
+      border-color: transparent;
+      box-shadow: 0 4px 14px rgba(0, 210, 255, 0.28);
+    }
+
+    .btn-add {
+      padding: 11px 18px;
+      font-size: 0.98rem;
+      min-width: 175px;
+      min-height: 42px;
+      white-space: nowrap;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .btn-mini-add {
+      padding: 4px 9px;
+      font-size: 0.75rem;
+      border-radius: 7px;
+      background: rgba(0, 210, 255, 0.16);
+      color: #7dd3fc;
+      border: 1px solid rgba(56, 189, 248, 0.4);
+      line-height: 1.2;
+    }
+
+    .btn-prices {
+      background: linear-gradient(135deg, #f59e0b 0%, #d97706 100%);
+      color: #1b1102;
+      border-color: transparent;
+      box-shadow: 0 4px 14px rgba(245, 158, 11, 0.28);
+    }
+
+    .btn-mode {
+      background: linear-gradient(135deg, #6366f1 0%, #8b5cf6 100%);
+      color: #ffffff;
+      border-color: transparent;
+      box-shadow: 0 4px 14px rgba(139, 92, 246, 0.3);
+    }
+
+    .btn-wa {
+      background: linear-gradient(135deg, #25d366 0%, #16a34a 100%);
+      color: #041f0e;
+      border-color: transparent;
+    }
+
+    .btn-danger {
+      background: rgba(244, 63, 94, 0.18);
+      color: #fda4af;
+      border-color: rgba(244, 63, 94, 0.45);
+    }
+
+    .btn-ghost {
+      background: #16243e;
+      color: #e2e8f0;
+      border-color: #2c436b;
+    }
+
+    .prices-panel {
+      display: none;
+      background: linear-gradient(145deg, #13223d 0%, #0d172a 100%);
+      border: 1px solid #38bdf8;
+      border-radius: 13px;
+      padding: 16px;
+      margin-bottom: 18px;
+      box-shadow: 0 10px 24px rgba(0, 0, 0, 0.32);
+    }
+
+    .prices-panel.open {
+      display: block;
+    }
+
+    .prices-head {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      margin-bottom: 12px;
+    }
+
+    .prices-title {
+      font-size: 1rem;
+      font-weight: 800;
+      color: #7dd3fc;
+    }
+
+    .prices-sub {
+      font-size: 0.82rem;
+      color: #cbd5e1;
+      margin-top: 2px;
+    }
+
+    .prices-section-label {
+      font-size: 0.78rem;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      color: #93c5fd;
+      margin: 12px 0 8px;
+    }
+
+    .prices-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(185px, 1fr));
+      gap: 10px;
+      margin-bottom: 10px;
+    }
+
+    .custom-price-card {
+      background: rgba(10, 18, 34, 0.72);
+      border: 1px solid rgba(56, 189, 248, 0.3);
+      border-radius: 10px;
+      padding: 8px;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+
+    .custom-price-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 6px;
+      font-size: 0.8rem;
+      font-weight: 700;
+      color: #e2e8f0;
+    }
+
+    .btn-x {
+      padding: 2px 7px;
+      font-size: 0.75rem;
+      border-radius: 6px;
+    }
+
+    .combo-builder-box {
+      margin-top: 14px;
+      padding: 13px;
+      border-radius: 11px;
+      background: #0b1528;
+      border: 1px solid #2b4470;
+    }
+
+    .combo-builder-title {
+      font-size: 0.9rem;
+      font-weight: 800;
+      color: #fbbf24;
+      margin-bottom: 8px;
+    }
+
+    .combo-checks {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 10px;
+    }
+
+    .combo-chip {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 6px 10px;
+      border-radius: 8px;
+      background: #101b30;
+      border: 1px solid #2c436b;
+      font-size: 0.82rem;
+      font-weight: 700;
+      color: #e2e8f0;
+      cursor: pointer;
+    }
+
+    .combo-chip input {
+      width: auto;
+      padding: 0;
+      accent-color: #00d2ff;
+    }
+
+    .combo-builder-row {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(175px, 1fr));
+      gap: 10px;
+      align-items: end;
+    }
+
+    .prices-footer {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      margin-top: 14px;
+    }
+
+    .saved-msg {
+      font-size: 0.85rem;
+      font-weight: 700;
+      color: #34d399;
+      min-height: 1.2em;
+    }
+
+    .stats {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+      gap: 12px;
+      margin-bottom: 18px;
+    }
+
+    .stat-card {
+      background: var(--panel);
+      border: 2px solid var(--border);
+      border-radius: 13px;
+      padding: 14px;
+      text-align: left;
+      cursor: pointer;
+      position: relative;
+      overflow: hidden;
+      transition: transform 0.14s ease, border-color 0.15s ease, box-shadow 0.15s ease;
+    }
+
+    .stat-card:hover {
+      transform: translateY(-2px);
+    }
+
+    .stat-card .num {
+      font-size: 1.65rem;
+      font-weight: 900;
+      line-height: 1.1;
+      margin-bottom: 4px;
+    }
+
+    .stat-card .lbl {
+      font-size: 0.84rem;
+      font-weight: 700;
+      color: #cbd5e1;
+    }
+
+    .stat-total {
+      background: linear-gradient(145deg, #112240 0%, #0d1930 100%);
+      border-color: rgba(56, 189, 248, 0.35);
+    }
+    .stat-total .num { color: #38bdf8; }
+    .stat-total.active-filter {
+      border-color: #38bdf8;
+      box-shadow: 0 0 18px rgba(56, 189, 248, 0.32);
+    }
+
+    .stat-activo {
+      background: linear-gradient(145deg, #0d2b26 0%, #0b1f22 100%);
+      border-color: rgba(16, 185, 129, 0.35);
+    }
+    .stat-activo .num { color: #34d399; }
+    .stat-activo.active-filter {
+      border-color: #10b981;
+      box-shadow: 0 0 18px rgba(16, 185, 129, 0.32);
+    }
+
+    .stat-por-vencer {
+      background: linear-gradient(145deg, #2d2211 0%, #1e1812 100%);
+      border-color: rgba(245, 158, 11, 0.4);
+    }
+    .stat-por-vencer .num { color: #fbbf24; }
+    .stat-por-vencer.active-filter {
+      border-color: #f59e0b;
+      box-shadow: 0 0 18px rgba(245, 158, 11, 0.34);
+    }
+
+    .stat-vencido {
+      background: linear-gradient(145deg, #2e121d 0%, #1f101a 100%);
+      border-color: rgba(244, 63, 94, 0.4);
+    }
+    .stat-vencido .num { color: #fb7185; }
+    .stat-vencido.active-filter {
+      border-color: #f43f5e;
+      box-shadow: 0 0 18px rgba(244, 63, 94, 0.34);
+    }
+
+    .form-panel {
+      background: var(--panel);
+      border: 1px solid var(--border);
+      border-radius: 13px;
+      padding: 16px;
+      margin-bottom: 20px;
+      box-shadow: 0 6px 18px rgba(0, 0, 0, 0.22);
+    }
+
+    .form-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(175px, 1fr));
+      gap: 12px;
+      align-items: end;
+    }
+
+    .form-input {
+      background: #12213b !important;
+      border: 1px solid rgba(148, 163, 184, 0.28) !important;
+      color: #f8fafc !important;
+    }
+
+    .form-input:focus {
+      outline: 2px solid var(--accent) !important;
+      background: #152746 !important;
+    }
+
+    .label-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 6px;
+    }
+
+    .date-hint {
+      font-size: 0.74rem;
+      font-weight: 700;
+      color: #7dd3fc;
+    }
+
+    .note-label {
+      color: #fde68a;
+    }
+
+    .note-tag {
+      font-size: 0.72rem;
+      font-weight: 700;
+      color: #fcd34d;
+      background: rgba(245, 158, 11, 0.12);
+      border: 1px solid rgba(245, 158, 11, 0.24);
+      padding: 1px 7px;
+      border-radius: 999px;
+    }
+
+    .note-input {
+      background: rgba(245, 158, 11, 0.08) !important;
+      border: 1px solid rgba(245, 158, 11, 0.25) !important;
+      color: #fef3c7 !important;
+    }
+
+    .note-input::placeholder {
+      color: #d6b87c;
+      opacity: 0.85;
+    }
+
+    .note-input:focus {
+      outline: 2px solid rgba(245, 158, 11, 0.75) !important;
+      background: rgba(245, 158, 11, 0.12) !important;
+    }
+
+    #servicioManual {
+      display: none;
+      margin-top: 6px;
+    }
+
+    #servicioManual.open {
+      display: block;
+    }
+
+    .nuevo-servicio-box {
+      display: none;
+      margin-top: 12px;
+      padding: 12px;
+      border-radius: 10px;
+      background: #0b1528;
+      border: 1px dashed #38bdf8;
+      gap: 10px;
+      flex-wrap: wrap;
+      align-items: center;
+    }
+
+    .nuevo-servicio-box.open {
+      display: flex;
+    }
+
+    .nuevo-servicio-box input {
+      flex: 1 1 200px;
+    }
+
+    .form-submit-wrap {
+      display: flex;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 8px;
+      min-height: 42px;
+    }
+
+    label {
+      display: flex;
+      flex-direction: column;
+      gap: 5px;
+      font-size: 0.82rem;
+      font-weight: 600;
+      color: #cbd5e1;
+    }
+
+    .search-section {
+      background: linear-gradient(135deg, #0e2942 0%, #091729 100%);
+      border: 1.5px solid #00d2ff;
+      border-radius: 13px;
+      padding: 16px;
+      margin-bottom: 16px;
+      box-shadow: 0 8px 22px rgba(0, 210, 255, 0.12);
+    }
+
+    .search-heading {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 0.96rem;
+      font-weight: 900;
+      letter-spacing: 0.02em;
+      color: #041326;
+      background: linear-gradient(135deg, #00d2ff 0%, #38bdf8 100%);
+      padding: 5px 13px;
+      border-radius: 8px;
+      margin-bottom: 11px;
+    }
+
+    .toolbar {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+
+    .search-input {
+      flex: 1 1 240px;
+      background: #06101e !important;
+      border: 1.5px solid rgba(0, 210, 255, 0.6) !important;
+      color: #ffffff !important;
+    }
+
+    .search-input::placeholder {
+      color: #7dd3fc;
+      opacity: 0.75;
+    }
+
+    .search-input:focus {
+      outline: 2px solid #00f2fe !important;
+      border-color: #00f2fe !important;
+    }
+
+    .table-wrap {
+      display: none;
+      background: var(--panel);
+      border: 1px solid var(--border);
+      border-radius: 13px;
+      overflow-x: auto;
+      box-shadow: 0 6px 18px rgba(0, 0, 0, 0.25);
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      min-width: 740px;
+    }
+
+    th,
+    td {
+      padding: 10px 9px;
+      text-align: left;
+      border-bottom: 1px solid var(--border);
+      font-size: 0.86rem;
+      vertical-align: middle;
+    }
+
+    th {
+      background: #0b1426;
+      color: #7dd3fc;
+      font-size: 0.74rem;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      white-space: nowrap;
+    }
+
+    tbody tr.row-activo {
+      border-left: 4px solid #10b981;
+    }
+
+    tbody tr.row-por-vencer {
+      border-left: 4px solid #f59e0b;
+      background: rgba(245, 158, 11, 0.04);
+    }
+
+    tbody tr.row-vencido {
+      border-left: 4px solid #f43f5e;
+      background: rgba(244, 63, 94, 0.04);
+    }
+
+    tbody tr:hover {
+      background: rgba(56, 189, 248, 0.06);
+    }
+
+    tr:last-child td {
+      border-bottom: none;
+    }
+
+    .cliente-cell {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+    }
+
+    .usuario-col {
+      max-width: 155px;
+    }
+
+    .usuario-tag {
+      display: inline-block;
+      color: #93c5fd;
+      font-weight: 700;
+      font-size: 0.82rem;
+      max-width: 150px;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      white-space: nowrap;
+      vertical-align: middle;
+    }
+
+    .nota-texto {
+      color: #fde68a;
+      font-size: 0.82rem;
+      max-width: 155px;
+      word-break: break-word;
+    }
+
+    .status-dot {
+      width: 10px;
+      height: 10px;
+      border-radius: 50%;
+      flex-shrink: 0;
+    }
+
+    .dot-activo {
+      background: #10b981;
+      box-shadow: 0 0 8px rgba(16, 185, 129, 0.75);
+    }
+
+    .dot-por-vencer {
+      background: #f59e0b;
+      box-shadow: 0 0 8px rgba(245, 158, 11, 0.8);
+    }
+
+    .dot-vencido {
+      background: #f43f5e;
+      box-shadow: 0 0 8px rgba(244, 63, 94, 0.8);
+    }
+
+    .svc-wrap {
+      display: inline-flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 4px;
+      vertical-align: middle;
+    }
+
+    .svc-pill {
+      display: inline-block;
+      padding: 2px 7px;
+      border-radius: 7px;
+      font-size: 0.74rem;
+      font-weight: 800;
+      letter-spacing: 0.01em;
+      white-space: nowrap;
+    }
+
+    .svc-aurix {
+      background: rgba(56, 189, 248, 0.18);
+      color: #7dd3fc;
+      border: 1px solid rgba(56, 189, 248, 0.42);
+    }
+
+    .svc-mia {
+      background: rgba(168, 85, 247, 0.2);
+      color: #d8b4fe;
+      border: 1px solid rgba(168, 85, 247, 0.45);
+    }
+
+    .svc-stella {
+      background: rgba(244, 114, 182, 0.2);
+      color: #f9a8d4;
+      border: 1px solid rgba(244, 114, 182, 0.45);
+    }
+
+    .svc-otro {
+      background: rgba(52, 211, 153, 0.16);
+      color: #6ee7b7;
+      border: 1px solid rgba(52, 211, 153, 0.38);
+    }
+
+    .cards-wrap {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 11px;
+    }
+
+    .client-card {
+      background: linear-gradient(145deg, #111d35 0%, #0d1628 100%);
+      border: 1px solid #294066;
+      border-radius: 13px;
+      padding: 14px;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      box-shadow: 0 4px 14px rgba(0, 0, 0, 0.25);
+    }
+
+    .card-activo {
+      border-left: 4px solid #10b981;
+    }
+
+    .card-por-vencer {
+      border-left: 4px solid #f59e0b;
+    }
+
+    .card-vencido {
+      border-left: 4px solid #f43f5e;
+    }
+
+    .card-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 8px;
+    }
+
+    .client-name {
+      font-weight: 800;
+      font-size: 1.04rem;
+      color: #ffffff;
+    }
+
+    .meta {
+      font-size: 0.86rem;
+      color: #cbd5e1;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .price-tag {
+      color: #34d399;
+      font-weight: 800;
+      white-space: nowrap;
+      font-size: 0.8rem;
+    }
+
+    .badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 4px 9px;
+      border-radius: 999px;
+      font-size: 0.74rem;
+      font-weight: 800;
+      white-space: nowrap;
+    }
+
+    .b-activo {
+      background: rgba(16, 185, 129, 0.2);
+      color: #6ee7b7;
+      border: 1px solid rgba(16, 185, 129, 0.4);
+    }
+
+    .b-por-vencer {
+      background: rgba(245, 158, 11, 0.22);
+      color: #fcd34d;
+      border: 1px solid rgba(245, 158, 11, 0.45);
+    }
+
+    .b-vencido {
+      background: rgba(244, 63, 94, 0.22);
+      color: #fda4af;
+      border: 1px solid rgba(244, 63, 94, 0.45);
+    }
+
+    .actions {
+      display: flex;
+      flex-wrap: nowrap;
+      gap: 4px;
+    }
+
+    .actions button {
+      padding: 5px 8px;
+      font-size: 0.76rem;
+      white-space: nowrap;
+    }
+
+    .empty {
+      text-align: center;
+      padding: 28px 14px;
+      color: var(--muted);
+      background: var(--panel);
+      border: 1px dashed var(--border);
+      border-radius: 13px;
+    }
+
+    @media (min-width: 820px) {
+      body:not(.force-mobile) .table-wrap {
+        display: block;
+      }
+
+      body:not(.force-mobile) .cards-wrap {
+        display: none;
+      }
+
+      body:not(.force-mobile) table {
+        min-width: 740px;
+      }
+
+      body:not(.force-mobile) .col-wa-pc,
+      body:not(.force-mobile) .td-wa-pc {
+        display: none;
+      }
+
+      body:not(.force-mobile) .today-bar {
+        padding: 7px 14px;
+        margin-bottom: 14px;
+        border-radius: 10px;
+      }
+
+      body:not(.force-mobile) .today-main {
+        font-size: 0.85rem;
+      }
+
+      body:not(.force-mobile) .today-sub {
+        display: none;
+      }
+
+      body:not(.force-mobile) .form-panel,
+      body:not(.force-mobile) .search-section {
+        padding: 15px 16px;
+        margin-bottom: 14px;
+      }
+
+      body:not(.force-mobile) th,
+      body:not(.force-mobile) td {
+        padding: 9px 8px;
+        font-size: 0.83rem;
+      }
+
+      body:not(.force-mobile) .usuario-tag {
+        max-width: 140px;
+      }
+
+      body:not(.force-mobile) .nota-texto {
+        max-width: 145px;
+      }
+    }
+
+    @media (max-width: 600px) {
+      body {
+        padding: 12px;
+        background-attachment: scroll;
+      }
+
+      .form-panel {
+        margin-bottom: 22px;
+      }
+
+      .form-input,
+      .note-input,
+      .search-input {
+        min-height: 44px;
+      }
+
+      .actions {
+        flex-wrap: wrap;
+      }
+
+      .actions button {
+        padding: 6px 10px;
+        font-size: 0.82rem;
+      }
+    }
+
+    body.force-mobile .container {
+      max-width: 480px;
+    }
+
+    body.force-mobile .table-wrap {
+      display: none !important;
+    }
+
+    body.force-mobile .cards-wrap {
+      display: grid !important;
+    }
+
+    body.force-mobile .today-sub {
+      display: inline;
+    }
+
+    body.force-mobile .actions {
+      flex-wrap: wrap;
+    }
+
+    body.force-mobile .actions button {
+      padding: 6px 10px;
+      font-size: 0.82rem;
+    }
+  </style>
 </head>
 <body>
-<div class="wrap">
-  <img src="LogoTvDigital1.png" alt="TV Digital" class="logo" onerror="this.style.display='none';this.nextElementSibling.style.display='block'" />
-  <div class="fallback">📺 TV Digital</div>
-  <h1>Gestión de clientes — Gabyu2</h1>
-  <div class="chips">
-    <span class="chip">📅 <span id="fechaHoyTexto">Cargando...</span></span>
-    <span class="chip">🔄 Actualización automática</span>
-  </div>
-  <div class="chips">
-    <button type="button" onclick="togglePanelImportes()">💰 Mis importes</button>
-    <button type="button" id="btnToggleVista" onclick="alternarVista()">📱 Vista Móvil</button>
-    <button type="button" onclick="exportarJSON()">⬇ Exportar JSON</button>
-    <button type="button" onclick="$('importFile').click()">⬆ Importar JSON</button>
-    <input id="importFile" type="file" accept="*/*" style="display:none" onchange="importarJSON(event)" />
-  </div>
+  <div class="container">
+    <header>
+      <div class="brand">
+        <img
+          src="LogoTvDigital1.png"
+          alt="Logo TV Digital"
+          class="brand-logo"
+          onerror="this.style.display='none'; document.getElementById('brandFallback').style.display='flex';"
+        />
+        <div class="brand-fallback" id="brandFallback">
+          <div class="brand-icon">TV</div>
+          <div class="brand-title">TV <span>Digital</span></div>
+        </div>
+        <span class="brand-label">Gestión de clientes — Gabyu2</span>
+      </div>
+      <div class="header-actions">
+        <button class="btn-prices" type="button" onclick="togglePanelImportes()">💰 Mis importes</button>
+        <button class="btn-mode" type="button" id="btnToggleVista" onclick="alternarVista()">📱 Vista Móvil</button>
+        <button class="btn-ghost" type="button" onclick="exportarJSON()">Exportar JSON</button>
+        <button class="btn-ghost" type="button" onclick="document.getElementById('importFile').click()">Importar JSON</button>
+        <input id="importFile" type="file" accept="*/*" style="display:none" onchange="importarJSON(event)" />
+      </div>
+    </header>
 
-  <section class="prices" id="pricesPanel">
-    <div class="pt">Mis importes — Servicios y combos</div>
-    <div class="sub">Poné el importe de cada servicio y combo, y guardá.</div>
-    <div class="pg" id="pricesGrid"></div>
-    <div id="customBlock" style="display:none"><div class="sec">Servicios y combos agregados por vos</div><div class="pg" id="customGrid"></div></div>
-    <div class="sec">Armar combo o sumar servicio</div>
-    <div class="cc" id="comboChecks"></div>
-    <div class="pg">
-      <label>Nombre del servicio o combo<input type="text" id="comboNombreInput" placeholder="Marcá servicios o escribí uno" /></label>
-      <label>Importe<input type="text" id="comboImporteInput" placeholder="Ej. $18.000" /></label>
-      <label>&nbsp;<button type="button" class="prim" onclick="guardarComboOServicioEnImportes()">Guardar combo</button></label>
+    <div class="today-bar" aria-live="polite">
+      <div class="today-main">
+        <span class="today-badge">Hoy</span>
+        <span class="today-date-text" id="fechaHoyTexto">Cargando fecha...</span>
+      </div>
+      <span class="today-sub">Actualización automática según el sistema</span>
     </div>
-    <div class="pf">
-      <span id="pricesMsg"></span>
-      <div style="display:flex;gap:8px;flex-wrap:wrap">
-        <button type="button" onclick="restaurarImportesBase()">Restablecer base</button>
-        <button type="button" class="prim" onclick="guardarImportes()">Guardar importes</button>
-        <button type="button" onclick="togglePanelImportes(false)">Cerrar</button>
+
+    <section class="prices-panel" id="pricesPanel">
+      <div class="prices-head">
+        <div>
+          <div class="prices-title">Mis importes — Servicios y combos</div>
+          <div class="prices-sub">Acá figuran los servicios y combos base y también los nuevos que agregues o armes. Poneles su importe y guardá.</div>
+        </div>
+        <button class="btn-ghost" type="button" onclick="restaurarImportesBase()">Restablecer base</button>
       </div>
-    </div>
-  </section>
 
-  <section class="stats" id="stats"></section>
-
-  <section class="search">
-    <input type="search" id="buscar" placeholder="🔍 Buscar por nombre, usuario, servicio, nota o número..." oninput="render()" />
-    <select id="filtroEstado" onchange="render()">
-      <option value="todos">Todos los estados</option>
-      <option value="activo">Activos</option>
-      <option value="por-vencer">Por vencer (≤ 2 días)</option>
-      <option value="vencido">Vencidos</option>
-    </select>
-    <select id="filtroCombo" onchange="render()">
-      <option value="todos">Todos los servicios</option>
-      <option value="aurix">Aurix TV</option>
-      <option value="mia">Mia TV</option>
-      <option value="stella">Stella TV</option>
-      <option value="aurix-mia">Aurix + Mia</option>
-      <option value="aurix-stella">Aurix + Stella</option>
-      <option value="mia-stella">Mia + Stella</option>
-      <option value="triple">Triple (Aurix + Stella + Mia)</option>
-    </select>
-  </section>
-
-  <h2>Clientes</h2>
-  <section class="list" id="cardsClientes"></section>
-</div>
-
-<button class="fab" type="button" onclick="abrirModal()">＋ Agregar cliente</button>
-
-<div class="modal" id="modal" onclick="if(event.target===this)cerrarModal()">
-  <div class="sheet">
-    <h3 id="modalTitulo">Agregar cliente</h3>
-    <form id="clienteForm" onsubmit="guardarCliente(event)">
-      <input type="hidden" id="editIndex" value="-1" />
-      <label>Nombre / Referencia<input type="text" id="nombre" placeholder="Ej. Cliente" required /></label>
-      <label>Usuario<input type="text" id="usuario" placeholder="Ej. usuario123" /></label>
-      <label>WhatsApp (con código país)<input type="tel" id="whatsapp" placeholder="Ej. 549343..." required /></label>
-      <label>
-        <span class="lr"><span>Servicio / Combo</span><button type="button" class="mini" onclick="toggleNuevoServicio()">+ Agregar servicio</button></span>
-        <select id="servicioSelector" required onchange="manejarCambioServicioSelector()"><option value="">Elegir servicio o combo...</option></select>
-        <input type="text" id="servicioManual" placeholder="Escribí el servicio o combo..." />
-      </label>
-      <div class="nuevo" id="nuevoServicioBox">
-        <input type="text" id="nuevoServicioInput" placeholder="Nuevo servicio (ej. FLOW TV)" />
-        <input type="text" id="nuevoServicioImporteInput" placeholder="Importe (opcional)" />
-        <button type="button" class="prim" onclick="agregarServicioPersonalizado()">Agregar</button>
-        <button type="button" onclick="toggleNuevoServicio(false)">Cerrar</button>
+      <div class="prices-grid">
+        <label>
+          Alias para pagos
+          <input type="text" id="cfgAlias" placeholder="Ej. Gabyu2" />
+        </label>
+        <label>
+          Aurix TV
+          <input type="text" id="cfgAurix" placeholder="Ej. $12.000" />
+        </label>
+        <label>
+          Mia TV (3 disp.)
+          <input type="text" id="cfgMia3" placeholder="Ej. $10.000" />
+        </label>
+        <label>
+          Mia TV (5 disp.)
+          <input type="text" id="cfgMia5" placeholder="Ej. $12.000" />
+        </label>
+        <label>
+          Stella TV
+          <input type="text" id="cfgStella" placeholder="Ej. $16.000" />
+        </label>
+        <label>
+          Aurix + Mia
+          <input type="text" id="cfgAurixMia" placeholder="Ej. $15.000" />
+        </label>
+        <label>
+          Aurix + Stella
+          <input type="text" id="cfgAurixStella" placeholder="Ej. $22.000" />
+        </label>
+        <label>
+          Mia + Stella
+          <input type="text" id="cfgMiaStella" placeholder="Ej. $22.000" />
+        </label>
+        <label>
+          Triple (Aurix + Stella + Mia)
+          <input type="text" id="cfgTriple" placeholder="Ej. $25.000" />
+        </label>
       </div>
-      <label>
-        <span class="lr"><span>Vencimiento</span><span class="hint" id="vencimientoHoyHint"></span></span>
-        <input type="date" id="vencimiento" required />
-      </label>
-      <label>Notas<input type="text" id="notas" placeholder="Ej. Paga por transferencia..." /></label>
-      <div class="fbtn">
-        <button type="button" onclick="cerrarModal()">Cancelar</button>
-        <button type="submit" class="prim" id="btnSubmit">Agregar</button>
+
+      <div id="customPricesBlock" style="display:none;">
+        <div class="prices-section-label">Servicios y combos agregados por vos</div>
+        <div class="prices-grid" id="customPricesGrid"></div>
       </div>
-    </form>
+
+      <div class="combo-builder-box">
+        <div class="combo-builder-title">Armar combo o sumar servicio y asignarle importe</div>
+        <div class="combo-checks" id="comboChecks"></div>
+        <div class="combo-builder-row">
+          <label>
+            Nombre del servicio o combo
+            <input type="text" id="comboNombreInput" placeholder="Marcá servicios o escribí uno" />
+          </label>
+          <label>
+            Importe correspondiente
+            <input type="text" id="comboImporteInput" placeholder="Ej. $18.000" />
+          </label>
+          <div class="form-submit-wrap">
+            <button class="btn-primary" type="button" onclick="guardarComboOServicioEnImportes()">Guardar en Mis importes</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="prices-footer">
+        <span class="saved-msg" id="pricesSavedMsg"></span>
+        <div class="actions">
+          <button class="btn-primary" type="button" onclick="guardarImportes()">Guardar importes</button>
+          <button class="btn-ghost" type="button" onclick="togglePanelImportes(false)">Cerrar</button>
+        </div>
+      </div>
+    </section>
+
+    <section class="stats" id="stats"></section>
+
+    <section class="form-panel">
+      <form class="form-grid" id="clienteForm" onsubmit="guardarCliente(event)">
+        <input type="hidden" id="editIndex" value="-1" />
+        <label>
+          Nombre / Referencia
+          <input type="text" id="nombre" class="form-input" placeholder="Ej. Cliente" required />
+        </label>
+        <label>
+          Usuario
+          <input type="text" id="usuario" class="form-input" placeholder="Ej. usuario123" />
+        </label>
+        <label>
+          WhatsApp (con código país)
+          <input type="tel" id="whatsapp" class="form-input" placeholder="Ej. 549343..." required />
+        </label>
+        <label>
+          <span class="label-row">
+            <span>Servicio / Combo</span>
+            <button class="btn-mini-add" type="button" onclick="toggleNuevoServicio()">+ Agregar servicio</button>
+          </span>
+          <select id="servicioSelector" class="form-input" required onchange="manejarCambioServicioSelector()">
+            <option value="">Elegir servicio o combo...</option>
+          </select>
+          <input type="text" id="servicioManual" class="form-input" placeholder="Escribí el servicio o combo..." />
+        </label>
+        <label>
+          <span class="label-row">
+            <span>Vencimiento</span>
+            <span class="date-hint" id="vencimientoHoyHint"></span>
+          </span>
+          <input type="date" id="vencimiento" class="form-input" required />
+        </label>
+        <label class="note-label">
+          <span class="label-row">
+            <span>Notas</span>
+            <span class="note-tag">Nota del cliente</span>
+          </span>
+          <input type="text" id="notas" class="note-input" placeholder="Ej. Paga por transferencia..." />
+        </label>
+        <div class="form-submit-wrap">
+          <button class="btn-primary btn-add" type="submit" id="btnSubmit">Agregar clientes</button>
+          <button class="btn-ghost" type="button" id="btnCancelar" onclick="cancelarEdicion()" style="display:none">Cancelar</button>
+        </div>
+      </form>
+
+      <div class="nuevo-servicio-box" id="nuevoServicioBox">
+        <input type="text" id="nuevoServicioInput" placeholder="Nombre del nuevo servicio (ej. FLOW TV)" />
+        <input type="text" id="nuevoServicioImporteInput" placeholder="Importe (opcional, ej. $11.000)" style="max-width:190px;" />
+        <button class="btn-primary" type="button" onclick="agregarServicioPersonalizado()">Agregar servicio</button>
+        <button class="btn-ghost" type="button" onclick="toggleNuevoServicio(false)">Cerrar</button>
+      </div>
+    </section>
+
+    <section class="search-section">
+      <div class="search-heading">🔎 Buscador de clientes</div>
+      <div class="toolbar">
+        <input type="search" id="buscar" class="search-input" placeholder="Buscar por nombre, usuario, servicio, nota o número..." oninput="render()" />
+        <select id="filtroEstado" onchange="render()">
+          <option value="todos">Todos los estados</option>
+          <option value="activo">Activos</option>
+          <option value="por-vencer">Por vencer (≤ 2 días)</option>
+          <option value="vencido">Vencidos</option>
+        </select>
+        <select id="filtroCombo" onchange="render()">
+          <option value="todos">Todos los servicios/combos</option>
+          <option value="aurix">Aurix TV</option>
+          <option value="mia">Mia TV</option>
+          <option value="stella">Stella TV</option>
+          <option value="aurix-mia">Aurix + Mia</option>
+          <option value="aurix-stella">Aurix + Stella</option>
+          <option value="mia-stella">Mia + Stella</option>
+          <option value="triple">Triple (Aurix + Stella + Mia)</option>
+        </select>
+      </div>
+    </section>
+
+    <section class="table-wrap">
+      <table>
+        <thead>
+          <tr>
+            <th>Cliente</th>
+            <th>Usuario</th>
+            <th class="col-wa-pc">WhatsApp</th>
+            <th>Servicio / Combo</th>
+            <th>Vencimiento</th>
+            <th>Notas</th>
+            <th>Estado</th>
+            <th>Acciones</th>
+          </tr>
+        </thead>
+        <tbody id="tbodyClientes"></tbody>
+      </table>
+    </section>
+
+    <section class="cards-wrap" id="cardsClientes"></section>
   </div>
-</div>
 
-<script>
-const $ = id => document.getElementById(id);
-const STORAGE_KEY='mis_clientes_tv_digital_gaby_v1', CONFIG_KEY='config_importes_tv_digital_gaby_v1', SERVICIOS_KEY='servicios_custom_tv_digital_gaby_v1';
-const DIAS_POR_VENCER=2, OPCION_MANUAL='__MANUAL__';
-const SERVICIOS_BASE=['AURIX TV','MIA TV (3 dispositivos)','MIA TV (5 dispositivos)','STELLA TV','AURIX TV + MIA TV','AURIX TV + STELLA TV','MIA TV + STELLA TV','AURIX TV + STELLA TV + MIA TV'];
-const INDIVIDUALES=['AURIX TV','MIA TV (3 dispositivos)','MIA TV (5 dispositivos)','STELLA TV'];
-const IMPORTES_BASE={alias:'Gabyu2',aurix:'$12.000',mia3:'$10.000',mia5:'$12.000',stella:'$16.000',aurixMia:'$15.000',aurixStella:'$22.000',miaStella:'$22.000',triple:'$25.000',personalizados:{}};
-const CAMPOS=[['aurix','Aurix TV'],['mia3','Mia TV (3 disp.)'],['mia5','Mia TV (5 disp.)'],['stella','Stella TV'],['aurixMia','Aurix + Mia'],['aurixStella','Aurix + Stella'],['miaStella','Mia + Stella'],['triple','Triple (Aurix + Stella + Mia)']];
+  <script>
+    const STORAGE_KEY = 'mis_clientes_tv_digital_gaby_v1';
+    const CONFIG_KEY = 'config_importes_tv_digital_gaby_v1';
+    const SERVICIOS_KEY = 'servicios_custom_tv_digital_gaby_v1';
+    const DIAS_POR_VENCER = 2;
+    const OPCION_MANUAL = '__MANUAL__';
 
-let serviciosSugeridos=cargarServiciosSugeridos(), configImportes=cargarConfigImportes(), clientes=cargarClientes(), vistaMovilForzada=false;
+    const SERVICIOS_BASE = [
+      'AURIX TV',
+      'MIA TV (3 dispositivos)',
+      'MIA TV (5 dispositivos)',
+      'STELLA TV',
+      'AURIX TV + MIA TV',
+      'AURIX TV + STELLA TV',
+      'MIA TV + STELLA TV',
+      'AURIX TV + STELLA TV + MIA TV'
+    ];
 
-function escapeHTML(s){return String(s||'').replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;')}
-function normalizarTexto(t){return String(t||'').toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'')}
+    const SERVICIOS_INDIVIDUALES_BASE = [
+      'AURIX TV',
+      'MIA TV (3 dispositivos)',
+      'MIA TV (5 dispositivos)',
+      'STELLA TV'
+    ];
 
-function actualizarFechaActualUI(){
-  const d=new Date();
-  const l=d.toLocaleDateString('es-AR',{weekday:'long',day:'numeric',month:'long',year:'numeric'});
-  $('fechaHoyTexto').textContent=l.charAt(0).toUpperCase()+l.slice(1);
-  $('vencimientoHoyHint').textContent='Hoy: '+d.toLocaleDateString('es-AR',{day:'2-digit',month:'2-digit',year:'numeric'});
-}
+    const IMPORTES_BASE = {
+      alias: 'Gabyu2',
+      aurix: '$12.000',
+      mia3: '$10.000',
+      mia5: '$12.000',
+      stella: '$16.000',
+      aurixMia: '$15.000',
+      aurixStella: '$22.000',
+      miaStella: '$22.000',
+      triple: '$25.000',
+      personalizados: {}
+    };
 
-/* ---------- Servicios ---------- */
-function cargarServiciosSugeridos(){
-  try{const p=JSON.parse(localStorage.getItem(SERVICIOS_KEY)||'[]');return [...new Set([...SERVICIOS_BASE,...(Array.isArray(p)?p:[])])]}catch{return [...SERVICIOS_BASE]}
-}
-function guardarServiciosSugeridos(){localStorage.setItem(SERVICIOS_KEY,JSON.stringify(serviciosSugeridos.filter(s=>!SERVICIOS_BASE.includes(s))))}
-function renderDatalistServicios(){
-  const sel=$('servicioSelector'), actual=obtenerValorServicioFormulario();
-  sel.innerHTML='<option value="">Elegir servicio o combo...</option>'+serviciosSugeridos.map(s=>`<option value="${escapeHTML(s)}">${escapeHTML(s)}</option>`).join('')+`<option value="${OPCION_MANUAL}">Otro / Escribir manual...</option>`;
-  asignarValorServicioFormulario(actual);
-}
-function manejarCambioServicioSelector(){
-  const m=$('servicioManual'), man=$('servicioSelector').value===OPCION_MANUAL;
-  m.classList.toggle('open',man); m.required=man;
-  if(man) m.focus(); else m.value='';
-}
-function obtenerValorServicioFormulario(){
-  const sel=$('servicioSelector');
-  return (sel.value===OPCION_MANUAL?$('servicioManual').value:sel.value||'').trim();
-}
-function asignarValorServicioFormulario(v){
-  const sel=$('servicioSelector'), m=$('servicioManual'), l=String(v||'').trim();
-  const match=l&&Array.from(sel.options).find(o=>o.value&&o.value!==OPCION_MANUAL&&normalizarTexto(o.value)===normalizarTexto(l));
-  if(!l){sel.value='';m.value=''}
-  else if(match){sel.value=match.value;m.value=''}
-  else{sel.value=OPCION_MANUAL;m.value=l}
-  const man=sel.value===OPCION_MANUAL;
-  m.classList.toggle('open',man); m.required=man;
-}
-function toggleNuevoServicio(f){
-  const b=$('nuevoServicioBox'), a=typeof f==='boolean'?f:!b.classList.contains('open');
-  b.classList.toggle('open',a); if(a)$('nuevoServicioInput').focus();
-}
-function agregarServicioPersonalizado(){
-  const nombre=$('nuevoServicioInput').value.trim(), imp=$('nuevoServicioImporteInput').value.trim();
-  if(!nombre){$('nuevoServicioInput').focus();return}
-  if(!serviciosSugeridos.some(s=>normalizarTexto(s)===normalizarTexto(nombre))){serviciosSugeridos.push(nombre);guardarServiciosSugeridos();renderDatalistServicios()}
-  configImportes.personalizados=configImportes.personalizados||{};
-  if(imp) configImportes.personalizados[nombre]=formatearMontoInput(imp,'');
-  else if(!buscarImportePersonalizado(nombre)) configImportes.personalizados[nombre]='';
-  guardarConfigStorage();
-  asignarValorServicioFormulario(nombre);
-  $('nuevoServicioInput').value='';$('nuevoServicioImporteInput').value='';
-  toggleNuevoServicio(false); renderCustomPricesUI(); renderComboBuilderChecks(); render();
-}
+    let serviciosSugeridos = cargarServiciosSugeridos();
+    let configImportes = cargarConfigImportes();
+    let clientes = cargarClientes();
+    let vistaMovilForzada = false;
 
-/* ---------- Importes ---------- */
-function cargarConfigImportes(){
-  try{
-    const p=JSON.parse(localStorage.getItem(CONFIG_KEY)||'{}')||{};
-    const per=(p.personalizados&&typeof p.personalizados==='object')?p.personalizados:{};
-    return {...IMPORTES_BASE,...p,personalizados:per};
-  }catch{return {...IMPORTES_BASE,personalizados:{}}}
-}
-function guardarConfigStorage(){localStorage.setItem(CONFIG_KEY,JSON.stringify(configImportes))}
-function formatearMontoInput(v,r){const l=String(v||'').trim();if(!l)return r;return l.startsWith('$')?l:'$'+l}
-function leerInputsPersonalizadosDesdeDOM(){
-  const a={...(configImportes.personalizados||{})};
-  document.querySelectorAll('[data-custom-key]').forEach(i=>{const v=i.value.trim();a[i.dataset.customKey]=v?formatearMontoInput(v,''):''});
-  return a;
-}
-function renderCustomPricesUI(){
-  const per=configImportes.personalizados||{}, keys=Object.keys(per);
-  $('customBlock').style.display=keys.length?'block':'none';
-  $('customGrid').innerHTML=keys.map(k=>`<label><span class="lr"><span>${escapeHTML(k)}</span><button type="button" class="mini" data-k="${escapeHTML(k)}" onclick="quitarServicioOComboPersonalizado(this.dataset.k)">✕</button></span><input type="text" data-custom-key="${escapeHTML(k)}" value="${escapeHTML(per[k]||'')}" placeholder="Ej. $18.000" /></label>`).join('');
-}
-function quitarServicioOComboPersonalizado(k){
-  if(!configImportes.personalizados||!(k in configImportes.personalizados))return;
-  delete configImportes.personalizados[k];
-  serviciosSugeridos=serviciosSugeridos.filter(s=>s!==k);
-  guardarServiciosSugeridos();guardarConfigStorage();renderDatalistServicios();renderCustomPricesUI();renderComboBuilderChecks();render();
-  $('pricesMsg').textContent=`✓ Se quitó "${k}"`;
-}
-function renderComboBuilderChecks(){
-  const extras=serviciosSugeridos.filter(s=>!SERVICIOS_BASE.includes(s));
-  const cand=[...new Set([...INDIVIDUALES,...extras,...Object.keys(configImportes.personalizados||{})])];
-  $('comboChecks').innerHTML=cand.map(s=>`<label><input type="checkbox" value="${escapeHTML(s)}" onchange="actualizarNombreComboDesdeChecks()" />${escapeHTML(s)}</label>`).join('');
-}
-function actualizarNombreComboDesdeChecks(){
-  const m=Array.from(document.querySelectorAll('#comboChecks input:checked')).map(c=>c.value.trim()).filter(Boolean);
-  if(m.length)$('comboNombreInput').value=m.join(' + ');
-}
-function guardarComboOServicioEnImportes(){
-  const nombre=$('comboNombreInput').value.trim(), imp=$('comboImporteInput').value.trim();
-  if(!nombre){$('comboNombreInput').focus();return}
-  configImportes.personalizados=leerInputsPersonalizadosDesdeDOM();
-  configImportes.personalizados[nombre]=imp?formatearMontoInput(imp,''):'';
-  guardarConfigStorage();
-  if(!serviciosSugeridos.some(s=>normalizarTexto(s)===normalizarTexto(nombre))){serviciosSugeridos.push(nombre);guardarServiciosSugeridos();renderDatalistServicios()}
-  $('comboNombreInput').value='';$('comboImporteInput').value='';
-  renderCustomPricesUI();renderComboBuilderChecks();render();
-  $('pricesMsg').textContent=`✓ Guardado "${nombre}"`;
-}
-function llenarFormularioImportes(){
-  $('pricesGrid').innerHTML=`<label>Alias para pagos<input type="text" id="cfgAlias" placeholder="Ej. Gabyu2" /></label>`+CAMPOS.map(([k,t])=>`<label>${t}<input type="text" id="cfg_${k}" placeholder="${IMPORTES_BASE[k]}" /></label>`).join('');
-  $('cfgAlias').value=configImportes.alias||IMPORTES_BASE.alias;
-  CAMPOS.forEach(([k])=>{$('cfg_'+k).value=configImportes[k]});
-  renderCustomPricesUI();renderComboBuilderChecks();
-}
-function togglePanelImportes(f){
-  const p=$('pricesPanel'), a=typeof f==='boolean'?f:!p.classList.contains('open');
-  p.classList.toggle('open',a); $('pricesMsg').textContent='';
-  if(a)llenarFormularioImportes();
-}
-function guardarImportes(){
-  const n={alias:$('cfgAlias').value.trim()||IMPORTES_BASE.alias};
-  CAMPOS.forEach(([k])=>{n[k]=formatearMontoInput($('cfg_'+k).value,IMPORTES_BASE[k])});
-  n.personalizados=leerInputsPersonalizadosDesdeDOM();
-  configImportes=n;guardarConfigStorage();llenarFormularioImportes();render();
-  $('pricesMsg').textContent='✓ Importes guardados';
-}
-function restaurarImportesBase(){
-  configImportes={...IMPORTES_BASE,personalizados:{...(configImportes.personalizados||{})}};
-  guardarConfigStorage();llenarFormularioImportes();render();
-  $('pricesMsg').textContent='✓ Valores base restaurados';
-}
+    function actualizarFechaActualUI() {
+      const ahora = new Date();
+      const fechaLarga = ahora.toLocaleDateString('es-AR', {
+        weekday: 'long',
+        day: 'numeric',
+        month: 'long',
+        year: 'numeric'
+      });
+      const fechaCorta = ahora.toLocaleDateString('es-AR', {
+        day: '2-digit',
+        month: '2-digit',
+        year: 'numeric'
+      });
 
-/* ---------- Vista ---------- */
-function alternarVista(){
-  vistaMovilForzada=!vistaMovilForzada;
-  document.body.classList.toggle('force-mobile',vistaMovilForzada);
-  $('btnToggleVista').textContent=vistaMovilForzada?'💻 Vista PC':'📱 Vista Móvil';
-}
-function filtrarDesdeTarjeta(e){
-  const s=$('filtroEstado');
-  s.value=(s.value===e&&e!=='todos')?'todos':e;
-  render();
-}
+      const fechaFormateada = fechaLarga.charAt(0).toUpperCase() + fechaLarga.slice(1);
+      const elFecha = document.getElementById('fechaHoyTexto');
+      const elHint = document.getElementById('vencimientoHoyHint');
 
-/* ---------- Datos ---------- */
-function cargarClientes(){
-  try{
-    const p=JSON.parse(localStorage.getItem(STORAGE_KEY)||'[]');
-    if(!Array.isArray(p))return [];
-    return p.map(i=>({...i,usuario:String(i?.usuario??i?.user??'').trim(),notas:String(i?.notas??i?.nota??i?.observaciones??'').trim()}));
-  }catch{return []}
-}
-function guardarStorage(){localStorage.setItem(STORAGE_KEY,JSON.stringify(clientes))}
+      if (elFecha) elFecha.textContent = fechaFormateada;
+      if (elHint) elHint.textContent = `Hoy: ${fechaCorta}`;
+    }
 
-function detectarTipoCombo(n){
-  const s=normalizarTexto(n), a=s.includes('aurix'), m=s.includes('mia'), st=s.includes('stella');
-  if(a&&m&&st)return 'triple'; if(m&&st)return 'mia-stella'; if(a&&st)return 'aurix-stella'; if(a&&m)return 'aurix-mia';
-  if(st)return 'stella'; if(m)return 'mia'; if(a)return 'aurix'; return 'otro';
-}
-function clasePorParteServicio(p){
-  p=normalizarTexto(p);
-  return p.includes('aurix')?'svc-aurix':p.includes('mia')?'svc-mia':p.includes('stella')?'svc-stella':'svc-otro';
-}
-function renderServicioColoreado(n){
-  const l=String(n||'').trim(); if(!l)return '<span class="svc svc-otro">-</span>';
-  const partes=l.split(/\s*\+\s*|\s*,\s*|\s+y\s+/i).map(x=>x.trim()).filter(Boolean);
-  return (partes.length?partes:[l]).map(p=>`<span class="svc ${clasePorParteServicio(p)}">${escapeHTML(p)}</span>`).join('');
-}
-function buscarImportePersonalizado(n){
-  const per=configImportes.personalizados||{};
-  if(per[n])return per[n];
-  const o=normalizarTexto(n).replace(/\s+/g,' ').trim();
-  for(const [k,m] of Object.entries(per)){if(m&&normalizarTexto(k).replace(/\s+/g,' ').trim()===o)return m}
-  return '';
-}
-function obtenerImportePorServicio(n){
-  const p=buscarImportePersonalizado(n); if(p)return p;
-  const s=normalizarTexto(n), t=detectarTipoCombo(s);
-  if(t==='triple')return configImportes.triple;
-  if(t==='aurix-stella')return configImportes.aurixStella;
-  if(t==='mia-stella')return configImportes.miaStella;
-  if(t==='aurix-mia')return configImportes.aurixMia;
-  if(t==='stella')return configImportes.stella;
-  if(t==='mia')return (/\b5\b/.test(s)||s.includes('5 disp')||s.includes('cinco'))?configImportes.mia5:configImportes.mia3;
-  return configImportes.aurix;
-}
-function formatearFecha(f){const p=String(f||'').split('-');return p.length!==3?(f||'-'):`${p[2]}/${p[1]}/${p[0]}`}
-function fechaAValorOrden(f){const p=String(f||'').split('-').map(Number);return(p.length!==3||p.some(isNaN))?Number.MAX_SAFE_INTEGER:p[0]*10000+p[1]*100+p[2]}
-function prioridadEstadoOrden(k){return k==='vencido'?0:k==='por-vencer'?1:2}
-function obtenerEstado(f){
-  const act={key:'activo',label:'Activo',dias:null};
-  if(!f)return act;
-  const p=f.split('-').map(Number); if(p.length!==3||p.some(isNaN))return act;
-  const hoy=new Date();hoy.setHours(0,0,0,0);
-  const v=new Date(p[0],p[1]-1,p[2]);v.setHours(0,0,0,0);
-  const d=Math.round((v-hoy)/86400000);
-  if(d<0)return {key:'vencido',label:'Vencido',dias:d};
-  if(d<=DIAS_POR_VENCER)return {key:'por-vencer',label:'Por vencer',dias:d};
-  return {...act,dias:d};
-}
+    function cargarServiciosSugeridos() {
+      try {
+        const raw = localStorage.getItem(SERVICIOS_KEY);
+        const parsed = raw ? JSON.parse(raw) : [];
+        const extras = Array.isArray(parsed) ? parsed : [];
+        return [...new Set([...SERVICIOS_BASE, ...extras])];
+      } catch {
+        return [...SERVICIOS_BASE];
+      }
+    }
 
-/* ---------- Modal / CRUD ---------- */
-function abrirModal(){
-  $('editIndex').value='-1';$('clienteForm').reset();asignarValorServicioFormulario('');
-  $('modalTitulo').textContent='Agregar cliente';$('btnSubmit').textContent='Agregar';
-  $('modal').classList.add('open');$('nombre').focus();
-}
-function cerrarModal(){$('modal').classList.remove('open');toggleNuevoServicio(false)}
-function guardarCliente(e){
-  e.preventDefault();
-  const idx=parseInt($('editIndex').value,10);
-  const item={nombre:$('nombre').value.trim(),usuario:$('usuario').value.trim(),whatsapp:$('whatsapp').value.trim(),servicio:obtenerValorServicioFormulario(),vencimiento:$('vencimiento').value,notas:$('notas').value.trim()};
-  if(!item.nombre||!item.whatsapp||!item.servicio||!item.vencimiento)return;
-  if(idx>=0&&clientes[idx])clientes[idx]=item;else clientes.push(item);
-  guardarStorage();cerrarModal();render();
-}
-function editarCliente(idx){
-  const c=clientes[idx]; if(!c)return;
-  $('editIndex').value=idx;$('nombre').value=c.nombre;$('usuario').value=c.usuario||'';$('whatsapp').value=c.whatsapp;
-  asignarValorServicioFormulario(c.servicio);$('vencimiento').value=c.vencimiento;$('notas').value=c.notas||'';
-  $('modalTitulo').textContent='Editar cliente';$('btnSubmit').textContent='Guardar cambios';
-  $('modal').classList.add('open');
-}
-function eliminarCliente(idx){
-  const c=clientes[idx]; if(!c||!confirm(`¿Eliminar a "${c.nombre}"?`))return;
-  clientes.splice(idx,1);guardarStorage();render();
-}
-function renovarCliente(idx,dias=30){
-  const c=clientes[idx]; if(!c)return;
-  const base=c.vencimiento?new Date(`${c.vencimiento}T12:00:00`):new Date();
-  const hoy=new Date();hoy.setHours(12,0,0,0);
-  const ini=base<hoy?hoy:base; ini.setDate(ini.getDate()+dias);
-  c.vencimiento=`${ini.getFullYear()}-${String(ini.getMonth()+1).padStart(2,'0')}-${String(ini.getDate()).padStart(2,'0')}`;
-  guardarStorage();render();
-}
-function abrirWhatsApp(idx){
-  const c=clientes[idx]; if(!c)return;
-  const tel=String(c.whatsapp||'').replace(/\D/g,''); if(!tel)return;
-  const sv=c.servicio?c.servicio.trim():'', tipo=detectarTipoCombo(sv);
-  const esCombo=tipo.includes('-')||tipo==='triple'||sv.includes('+');
-  const alias=configImportes.alias||IMPORTES_BASE.alias, imp=obtenerImportePorServicio(sv);
-  const tipoTxt=esCombo?'combo':'servicio', detalle=sv?` *${sv}*`:'', fecha=formatearFecha(c.vencimiento);
-  const msg=(obtenerEstado(c.vencimiento).key==='vencido')
-    ?['¡Hola! Buen día 😊',
-      `Te escribimos para avisarte que el *${fecha}* venció tu ${tipoTxt}${detalle} de TV Digital.`,'',
-      'Si querés seguir disfrutándolo, podés renovarlo con estos datos:',
-      `*Alias:* ${alias}`,`*Importe:* ${imp}`,'',
-      'Cuando hagas el pago, avisanos y lo reactivamos enseguida.',
-      '*Nota:* Si no deseás continuar, no hay problema, desestimá este mensaje.','','¡Muchas gracias! 🙌'].join('\n')
-    :['¡Hola! Buen día.',
-      `Te recordamos que el *${fecha}* vence tu ${tipoTxt}${detalle} de TV Digital.`,'',
-      'Datos para el pago:',`*Alias:* ${alias}`,`*Importe:* ${imp}`,'',
-      '*Nota:* Si no deseás continuar con el servicio, por favor desestimá este mensaje.','','¡Muchas gracias!'].join('\n');
-  window.open(`https://wa.me/${tel}?text=${encodeURIComponent(msg)}`,'_blank');
-}
+    function guardarServiciosSugeridos() {
+      const extras = serviciosSugeridos.filter(s => !SERVICIOS_BASE.includes(s));
+      localStorage.setItem(SERVICIOS_KEY, JSON.stringify(extras));
+    }
 
-/* ---------- Exportar / Importar ---------- */
-function exportarJSON(){
-  const blob=new Blob([JSON.stringify({clientes,configImportes,serviciosSugeridos},null,2)],{type:'application/json'});
-  const url=URL.createObjectURL(blob), a=document.createElement('a');
-  a.href=url;a.download=`clientes-tv-digital-gaby-${new Date().toISOString().slice(0,10)}.json`;a.click();URL.revokeObjectURL(url);
-}
-function importarJSON(ev){
-  const file=ev.target.files&&ev.target.files[0]; if(!file)return;
-  const r=new FileReader();
-  r.onload=()=>{
-    try{
-      const data=JSON.parse(r.result);
-      const raw=Array.isArray(data)?data:(data&&Array.isArray(data.clientes)?data.clientes:null);
-      if(!raw)throw new Error('Formato inválido');
-      clientes=raw.map(i=>{
-        if(!i||typeof i!=='object')return null;
-        const nombre=String(i.nombre||i.name||'').trim(), whatsapp=String(i.whatsapp||i.wsp||i.telefono||i.tel||'').trim();
-        if(!nombre||!whatsapp)return null;
-        return {nombre,usuario:String(i.usuario??i.user??'').trim(),whatsapp,servicio:String(i.servicio||i.service||i.combo||'').trim(),vencimiento:String(i.vencimiento||i.date||i.fecha||'').trim(),notas:String(i.notas??i.nota??i.observaciones??'').trim()};
-      }).filter(Boolean);
-      guardarStorage();
-      if(!Array.isArray(data)&&data.configImportes&&typeof data.configImportes==='object'){
-        configImportes={...IMPORTES_BASE,...data.configImportes,personalizados:{...(data.configImportes.personalizados||{})}};
+    function renderDatalistServicios() {
+      const sel = document.getElementById('servicioSelector');
+      if (!sel) return;
+      const valorActual = obtenerValorServicioFormulario();
+      sel.innerHTML =
+        '<option value="">Elegir servicio o combo...</option>' +
+        serviciosSugeridos
+          .map(s => `<option value="${escapeHTML(s)}">${escapeHTML(s)}</option>`)
+          .join('') +
+        `<option value="${OPCION_MANUAL}">Otro / Escribir manual...</option>`;
+      asignarValorServicioFormulario(valorActual);
+    }
+
+    function manejarCambioServicioSelector() {
+      const sel = document.getElementById('servicioSelector');
+      const manual = document.getElementById('servicioManual');
+      if (!sel || !manual) return;
+
+      if (sel.value === OPCION_MANUAL) {
+        manual.classList.add('open');
+        manual.required = true;
+        manual.focus();
+      } else {
+        manual.classList.remove('open');
+        manual.required = false;
+        manual.value = '';
+      }
+    }
+
+    function obtenerValorServicioFormulario() {
+      const sel = document.getElementById('servicioSelector');
+      const manual = document.getElementById('servicioManual');
+      if (!sel) return '';
+      if (sel.value === OPCION_MANUAL) {
+        return (manual?.value || '').trim();
+      }
+      return (sel.value || '').trim();
+    }
+
+    function asignarValorServicioFormulario(valor) {
+      const sel = document.getElementById('servicioSelector');
+      const manual = document.getElementById('servicioManual');
+      if (!sel || !manual) return;
+
+      const limpio = String(valor || '').trim();
+      if (!limpio) {
+        sel.value = '';
+        manual.classList.remove('open');
+        manual.required = false;
+        manual.value = '';
+        return;
+      }
+
+      const match = Array.from(sel.options).find(
+        opt => opt.value && opt.value !== OPCION_MANUAL && normalizarTexto(opt.value) === normalizarTexto(limpio)
+      );
+
+      if (match) {
+        sel.value = match.value;
+        manual.classList.remove('open');
+        manual.required = false;
+        manual.value = '';
+      } else {
+        sel.value = OPCION_MANUAL;
+        manual.classList.add('open');
+        manual.required = true;
+        manual.value = limpio;
+      }
+    }
+
+    function toggleNuevoServicio(forzarEstado) {
+      const box = document.getElementById('nuevoServicioBox');
+      const abrir = typeof forzarEstado === 'boolean' ? forzarEstado : !box.classList.contains('open');
+      box.classList.toggle('open', abrir);
+      if (abrir) {
+        document.getElementById('nuevoServicioInput').focus();
+      }
+    }
+
+    function agregarServicioPersonalizado() {
+      const inputSrv = document.getElementById('nuevoServicioInput');
+      const inputImp = document.getElementById('nuevoServicioImporteInput');
+      const nombreSrv = (inputSrv.value || '').trim();
+      if (!nombreSrv) {
+        inputSrv.focus();
+        return;
+      }
+
+      const existe = serviciosSugeridos.some(s => normalizarTexto(s) === normalizarTexto(nombreSrv));
+      if (!existe) {
+        serviciosSugeridos.push(nombreSrv);
+        guardarServiciosSugeridos();
+        renderDatalistServicios();
+      }
+
+      const impLimpio = (inputImp.value || '').trim();
+      if (impLimpio) {
+        configImportes.personalizados = configImportes.personalizados || {};
+        configImportes.personalizados[nombreSrv] = formatearMontoInput(impLimpio, configImportes.aurix);
+        guardarConfigStorage();
+      } else if (!buscarImportePersonalizado(nombreSrv)) {
+        configImportes.personalizados = configImportes.personalizados || {};
+        configImportes.personalizados[nombreSrv] = '';
         guardarConfigStorage();
       }
-      if(!Array.isArray(data)&&Array.isArray(data.serviciosSugeridos)){
-        serviciosSugeridos=[...new Set([...SERVICIOS_BASE,...data.serviciosSugeridos])];
-        guardarServiciosSugeridos();renderDatalistServicios();
-      }
+
+      asignarValorServicioFormulario(nombreSrv);
+      inputSrv.value = '';
+      inputImp.value = '';
+      toggleNuevoServicio(false);
+      renderCustomPricesUI();
+      renderComboBuilderChecks();
       render();
-    }catch{alert('No se pudo importar el archivo JSON.')}
-    finally{ev.target.value=''}
-  };
-  r.readAsText(file);
-}
+    }
 
-/* ---------- Render ---------- */
-function renderStats(){
-  let a=0,p=0,v=0;
-  clientes.forEach(c=>{const k=obtenerEstado(c.vencimiento).key;if(k==='activo')a++;else if(k==='por-vencer')p++;else v++});
-  const e=$('filtroEstado').value;
-  const b=(cl,f,n,l,tg)=>`<button type="button" class="st ${cl} ${e===f?'on':''}" onclick="filtrarDesdeTarjeta('${f}')"><span class="tg">${tg}</span><div class="n">${n}</div><div class="l">${l}</div></button>`;
-  $('stats').innerHTML=b('t','todos',clientes.length,'Total clientes','Todos')+b('a','activo',a,'Activos','✔ Activos')+b('p','por-vencer',p,'Por vencer','❗ Por vencer')+b('v','vencido',v,'Vencidos','⏱ Vencidos');
-}
-function textoDias(st){
-  if(st.key!=='por-vencer')return '';
-  return `<span class="days">${st.dias===0?'Hoy':st.dias+(st.dias===1?' día':' días')}</span>`;
-}
-function render(){
-  actualizarFechaActualUI();renderStats();
-  const q=normalizarTexto($('buscar').value), ef=$('filtroEstado').value, cf=$('filtroCombo').value;
-  const f=clientes.map((c,idx)=>({c,idx,st:obtenerEstado(c.vencimiento),tipo:detectarTipoCombo(c.servicio)}))
-    .filter(({c,st,tipo})=>{
-      if(ef!=='todos'&&st.key!==ef)return false;
-      if(cf!=='todos'&&tipo!==cf)return false;
-      if(q&&!normalizarTexto(`${c.nombre} ${c.usuario||''} ${c.whatsapp} ${c.servicio} ${formatearFecha(c.vencimiento)} ${c.notas||''}`).includes(q))return false;
-      return true;
-    })
-    .sort((a,b)=>(prioridadEstadoOrden(a.st.key)-prioridadEstadoOrden(b.st.key))||(fechaAValorOrden(a.c.vencimiento)-fechaAValorOrden(b.c.vencimiento))||(a.idx-b.idx));
-  const box=$('cardsClientes');
-  if(!f.length){box.innerHTML='<div class="empty">No hay clientes para mostrar.</div>';return}
-  box.innerHTML=f.map(({c,idx,st})=>`
-    <article class="card ${st.key}">
-      <div class="top">
-        <div class="nm"><span class="dot"></span>${escapeHTML(c.nombre)}</div>
-        <div class="bds"><span class="badge">${st.label}</span>${textoDias(st)}</div>
-      </div>
-      ${c.usuario?`<div class="meta"><b>Usuario:</b> ${escapeHTML(c.usuario)}</div>`:''}
-      <div class="meta"><b>Servicio:</b> ${renderServicioColoreado(c.servicio)} <span class="price">(${escapeHTML(obtenerImportePorServicio(c.servicio))})</span></div>
-      <div class="meta"><b>Vencimiento:</b> ${escapeHTML(formatearFecha(c.vencimiento))}</div>
-      ${c.notas?`<div class="meta"><b>Notas:</b> <span class="nota">${escapeHTML(c.notas)}</span></div>`:''}
-      <div class="acts">
-        <button class="wa" type="button" title="WhatsApp" onclick="abrirWhatsApp(${idx})">💬</button>
-        <button type="button" onclick="renovarCliente(${idx},30)">📅 +30d</button>
-        <button type="button" title="Editar" onclick="editarCliente(${idx})">✏️</button>
-        <button class="del" type="button" title="Borrar" onclick="eliminarCliente(${idx})">🗑️</button>
-      </div>
-    </article>`).join('');
-}
+    function cargarConfigImportes() {
+      try {
+        const raw = localStorage.getItem(CONFIG_KEY);
+        const parsed = raw ? JSON.parse(raw) : {};
+        const personalizados = (parsed && typeof parsed.personalizados === 'object' && parsed.personalizados !== null)
+          ? parsed.personalizados
+          : {};
+        return {
+          ...IMPORTES_BASE,
+          ...(parsed && typeof parsed === 'object' ? parsed : {}),
+          personalizados
+        };
+      } catch {
+        return { ...IMPORTES_BASE, personalizados: {} };
+      }
+    }
 
-renderDatalistServicios();
-render();
-</script>
+    function guardarConfigStorage() {
+      localStorage.setItem(CONFIG_KEY, JSON.stringify(configImportes));
+    }
+
+    function formatearMontoInput(valor, respaldo) {
+      const limpio = String(valor || '').trim();
+      if (!limpio) return respaldo;
+      return limpio.startsWith('$') ? limpio : `$${limpio}`;
+    }
+
+    function leerInputsPersonalizadosDesdeDOM() {
+      const actual = { ...(configImportes.personalizados || {}) };
+      document.querySelectorAll('[data-custom-key]').forEach(inp => {
+        const key = inp.getAttribute('data-custom-key');
+        const val = inp.value.trim();
+        actual[key] = val ? formatearMontoInput(val, '') : '';
+      });
+      return actual;
+    }
+
+    function renderCustomPricesUI() {
+      const block = document.getElementById('customPricesBlock');
+      const grid = document.getElementById('customPricesGrid');
+      const personalizados = configImportes.personalizados || {};
+      const keys = Object.keys(personalizados);
+
+      if (!keys.length) {
+        block.style.display = 'none';
+        grid.innerHTML = '';
+        return;
+      }
+
+      block.style.display = 'block';
+      grid.innerHTML = keys.map(key => `
+        <div class="custom-price-card">
+          <div class="custom-price-top">
+            <span>${escapeHTML(key)}</span>
+            <button class="btn-danger btn-x" type="button" title="Quitar" onclick="quitarServicioOComboPersonalizado(${JSON.stringify(key).replace(/"/g, '&quot;')})">✕</button>
+          </div>
+          <input
+            type="text"
+            data-custom-key="${escapeHTML(key)}"
+            value="${escapeHTML(personalizados[key] || '')}"
+            placeholder="Ej. $18.000"
+          />
+        </div>
+      `).join('');
+    }
+
+    function quitarServicioOComboPersonalizado(key) {
+      if (!configImportes.personalizados || !(key in configImportes.personalizados)) return;
+      delete configImportes.personalizados[key];
+      serviciosSugeridos = serviciosSugeridos.filter(s => s !== key);
+      guardarServiciosSugeridos();
+      guardarConfigStorage();
+      renderDatalistServicios();
+      renderCustomPricesUI();
+      renderComboBuilderChecks();
+      render();
+      document.getElementById('pricesSavedMsg').textContent = `✓ Se quitó "${key}"`;
+    }
+
+    function obtenerCandidatosParaCombo() {
+      const personalizados = Object.keys(configImportes.personalizados || {});
+      const extras = serviciosSugeridos.filter(s => !SERVICIOS_BASE.includes(s));
+      const baseUnicos = SERVICIOS_INDIVIDUALES_BASE.filter(s => !extras.includes(s));
+      return [...new Set([...baseUnicos, ...extras, ...personalizados])];
+    }
+
+    function renderComboBuilderChecks() {
+      const wrap = document.getElementById('comboChecks');
+      if (!wrap) return;
+      const candidatos = obtenerCandidatosParaCombo();
+
+      wrap.innerHTML = candidatos.map(srv => `
+        <label class="combo-chip">
+          <input type="checkbox" value="${escapeHTML(srv)}" onchange="actualizarNombreComboDesdeChecks()" />
+          <span>${escapeHTML(srv)}</span>
+        </label>
+      `).join('');
+    }
+
+    function actualizarNombreComboDesdeChecks() {
+      const marcados = Array.from(document.querySelectorAll('#comboChecks input[type="checkbox"]:checked'))
+        .map(cb => cb.value.trim())
+        .filter(Boolean);
+
+      const inputNombre = document.getElementById('comboNombreInput');
+      if (marcados.length) {
+        inputNombre.value = marcados.join(' + ');
+      }
+    }
+
+    function guardarComboOServicioEnImportes() {
+      const nombreInput = document.getElementById('comboNombreInput');
+      const importeInput = document.getElementById('comboImporteInput');
+      const nombre = (nombreInput.value || '').trim();
+      if (!nombre) {
+        nombreInput.focus();
+        return;
+      }
+
+      const importe = importeInput.value.trim()
+        ? formatearMontoInput(importeInput.value, '')
+        : '';
+
+      configImportes.personalizados = leerInputsPersonalizadosDesdeDOM();
+      configImportes.personalizados[nombre] = importe;
+      guardarConfigStorage();
+
+      if (!serviciosSugeridos.some(s => normalizarTexto(s) === normalizarTexto(nombre))) {
+        serviciosSugeridos.push(nombre);
+        guardarServiciosSugeridos();
+        renderDatalistServicios();
+      }
+
+      nombreInput.value = '';
+      importeInput.value = '';
+      document.querySelectorAll('#comboChecks input[type="checkbox"]').forEach(cb => {
+        cb.checked = false;
+      });
+
+      renderCustomPricesUI();
+      renderComboBuilderChecks();
+      render();
+      document.getElementById('pricesSavedMsg').textContent = `✓ Guardado "${nombre}" en Mis importes`;
+    }
+
+    function llenarFormularioImportes() {
+      document.getElementById('cfgAlias').value = configImportes.alias || IMPORTES_BASE.alias;
+      document.getElementById('cfgAurix').value = configImportes.aurix;
+      document.getElementById('cfgMia3').value = configImportes.mia3;
+      document.getElementById('cfgMia5').value = configImportes.mia5;
+      document.getElementById('cfgStella').value = configImportes.stella;
+      document.getElementById('cfgAurixMia').value = configImportes.aurixMia;
+      document.getElementById('cfgAurixStella').value = configImportes.aurixStella;
+      document.getElementById('cfgMiaStella').value = configImportes.miaStella;
+      document.getElementById('cfgTriple').value = configImportes.triple;
+      renderCustomPricesUI();
+      renderComboBuilderChecks();
+    }
+
+    function togglePanelImportes(forzarEstado) {
+      const panel = document.getElementById('pricesPanel');
+      const abrir = typeof forzarEstado === 'boolean' ? forzarEstado : !panel.classList.contains('open');
+      panel.classList.toggle('open', abrir);
+      document.getElementById('pricesSavedMsg').textContent = '';
+      if (abrir) llenarFormularioImportes();
+    }
+
+    function guardarImportes() {
+      configImportes = {
+        alias: document.getElementById('cfgAlias').value.trim() || IMPORTES_BASE.alias,
+        aurix: formatearMontoInput(document.getElementById('cfgAurix').value, IMPORTES_BASE.aurix),
+        mia3: formatearMontoInput(document.getElementById('cfgMia3').value, IMPORTES_BASE.mia3),
+        mia5: formatearMontoInput(document.getElementById('cfgMia5').value, IMPORTES_BASE.mia5),
+        stella: formatearMontoInput(document.getElementById('cfgStella').value, IMPORTES_BASE.stella),
+        aurixMia: formatearMontoInput(document.getElementById('cfgAurixMia').value, IMPORTES_BASE.aurixMia),
+        aurixStella: formatearMontoInput(document.getElementById('cfgAurixStella').value, IMPORTES_BASE.aurixStella),
+        miaStella: formatearMontoInput(document.getElementById('cfgMiaStella').value, IMPORTES_BASE.miaStella),
+        triple: formatearMontoInput(document.getElementById('cfgTriple').value, IMPORTES_BASE.triple),
+        personalizados: leerInputsPersonalizadosDesdeDOM()
+      };
+      guardarConfigStorage();
+      llenarFormularioImportes();
+      render();
+      document.getElementById('pricesSavedMsg').textContent = '✓ Importes guardados';
+    }
+
+    function restaurarImportesBase() {
+      const personalizadosActuales = { ...(configImportes.personalizados || {}) };
+      configImportes = {
+        ...IMPORTES_BASE,
+        personalizados: personalizadosActuales
+      };
+      guardarConfigStorage();
+      llenarFormularioImportes();
+      render();
+      document.getElementById('pricesSavedMsg').textContent = '✓ Valores base restaurados';
+    }
+
+    function alternarVista() {
+      vistaMovilForzada = !vistaMovilForzada;
+      document.body.classList.toggle('force-mobile', vistaMovilForzada);
+      const btn = document.getElementById('btnToggleVista');
+      btn.textContent = vistaMovilForzada ? '💻 Vista PC' : '📱 Vista Móvil';
+    }
+
+    function filtrarDesdeTarjeta(estado) {
+      const selectEstado = document.getElementById('filtroEstado');
+      selectEstado.value = (selectEstado.value === estado && estado !== 'todos') ? 'todos' : estado;
+      render();
+    }
+
+    function cargarClientes() {
+      try {
+        const raw = localStorage.getItem(STORAGE_KEY);
+        const parsed = raw ? JSON.parse(raw) : [];
+        if (!Array.isArray(parsed)) return [];
+        return parsed.map(item => ({
+          ...item,
+          usuario: String(item?.usuario ?? item?.user ?? '').trim(),
+          notas: String(item?.notas ?? item?.nota ?? item?.observaciones ?? '').trim()
+        }));
+      } catch {
+        return [];
+      }
+    }
+
+    function guardarStorage() {
+      localStorage.setItem(STORAGE_KEY, JSON.stringify(clientes));
+    }
+
+    function normalizarTexto(txt) {
+      return String(txt || '')
+        .toLowerCase()
+        .normalize('NFD')
+        .replace(/[\u0300-\u036f]/g, '');
+    }
+
+    function detectarTipoCombo(nombreServicio) {
+      const s = normalizarTexto(nombreServicio);
+      const tieneAurix = s.includes('aurix');
+      const tieneMia = s.includes('mia');
+      const tieneStella = s.includes('stella');
+
+      if (tieneAurix && tieneMia && tieneStella) return 'triple';
+      if (tieneMia && tieneStella) return 'mia-stella';
+      if (tieneAurix && tieneStella) return 'aurix-stella';
+      if (tieneAurix && tieneMia) return 'aurix-mia';
+      if (tieneStella) return 'stella';
+      if (tieneMia) return 'mia';
+      if (tieneAurix) return 'aurix';
+      return 'otro';
+    }
+
+    function clasePorParteServicio(parte) {
+      const p = normalizarTexto(parte);
+      if (p.includes('aurix')) return 'svc-aurix';
+      if (p.includes('mia')) return 'svc-mia';
+      if (p.includes('stella')) return 'svc-stella';
+      return 'svc-otro';
+    }
+
+    function renderServicioColoreado(nombreServicio) {
+      const limpio = String(nombreServicio || '').trim();
+      if (!limpio) return '<span class="svc-pill svc-otro">-</span>';
+
+      const partes = limpio
+        .split(/\s*\+\s*|\s*,\s*|\s+y\s+/i)
+        .map(x => x.trim())
+        .filter(Boolean);
+
+      const lista = partes.length ? partes : [limpio];
+      const pills = lista
+        .map(parte => `<span class="svc-pill ${clasePorParteServicio(parte)}">${escapeHTML(parte)}</span>`)
+        .join('');
+
+      return `<span class="svc-wrap">${pills}</span>`;
+    }
+
+    function buscarImportePersonalizado(nombreServicio) {
+      const personalizados = configImportes.personalizados || {};
+      if (personalizados[nombreServicio]) {
+        return personalizados[nombreServicio];
+      }
+      const objetivo = normalizarTexto(nombreServicio).replace(/\s+/g, ' ').trim();
+      for (const [clave, monto] of Object.entries(personalizados)) {
+        if (!monto) continue;
+        if (normalizarTexto(clave).replace(/\s+/g, ' ').trim() === objetivo) {
+          return monto;
+        }
+      }
+      return '';
+    }
+
+    function obtenerImportePorServicio(nombreServicio) {
+      const personalizado = buscarImportePersonalizado(nombreServicio);
+      if (personalizado) return personalizado;
+
+      const s = normalizarTexto(nombreServicio);
+      const tipo = detectarTipoCombo(s);
+
+      if (tipo === 'triple') return configImportes.triple;
+      if (tipo === 'aurix-stella') return configImportes.aurixStella;
+      if (tipo === 'mia-stella') return configImportes.miaStella;
+      if (tipo === 'aurix-mia') return configImportes.aurixMia;
+      if (tipo === 'stella') return configImportes.stella;
+      if (tipo === 'mia') {
+        if (/\b5\b/.test(s) || s.includes('5 disp') || s.includes('cinco')) {
+          return configImportes.mia5;
+        }
+        return configImportes.mia3;
+      }
+      return configImportes.aurix;
+    }
+
+    function formatearFecha(fechaStr) {
+      const partes = String(fechaStr || '').split('-');
+      if (partes.length !== 3) return fechaStr || '-';
+      return `${partes[2]}/${partes[1]}/${partes[0]}`;
+    }
+
+    function fechaAValorOrden(fechaStr) {
+      const partes = String(fechaStr || '').split('-').map(Number);
+      if (partes.length !== 3 || partes.some(Number.isNaN)) return Number.MAX_SAFE_INTEGER;
+      return (partes[0] * 10000) + (partes[1] * 100) + partes[2];
+    }
+
+    function prioridadEstadoOrden(estadoKey) {
+      if (estadoKey === 'vencido') return 0;
+      if (estadoKey === 'por-vencer') return 1;
+      return 2;
+    }
+
+    function obtenerEstado(fechaStr) {
+      if (!fechaStr) return { key: 'activo', label: 'Activo', cls: 'b-activo', dot: 'dot-activo' };
+      const partes = fechaStr.split('-').map(Number);
+      if (partes.length !== 3 || partes.some(Number.isNaN)) {
+        return { key: 'activo', label: 'Activo', cls: 'b-activo', dot: 'dot-activo' };
+      }
+
+      const hoy = new Date();
+      hoy.setHours(0, 0, 0, 0);
+
+      const vence = new Date(partes[0], partes[1] - 1, partes[2]);
+      vence.setHours(0, 0, 0, 0);
+
+      const diffDias = Math.round((vence - hoy) / (1000 * 60 * 60 * 24));
+
+      if (diffDias < 0) return { key: 'vencido', label: 'Vencido', cls: 'b-vencido', dot: 'dot-vencido' };
+      if (diffDias <= DIAS_POR_VENCER) {
+        return {
+          key: 'por-vencer',
+          label: diffDias === 0 ? 'Vence hoy' : `Vence en ${diffDias}d`,
+          cls: 'b-por-vencer',
+          dot: 'dot-por-vencer'
+        };
+      }
+      return { key: 'activo', label: 'Activo', cls: 'b-activo', dot: 'dot-activo' };
+    }
+
+    function guardarCliente(e) {
+      e.preventDefault();
+      const idx = parseInt(document.getElementById('editIndex').value, 10);
+      const nombre = document.getElementById('nombre').value.trim();
+      const usuario = document.getElementById('usuario').value.trim();
+      const whatsapp = document.getElementById('whatsapp').value.trim();
+      const servicio = obtenerValorServicioFormulario();
+      const vencimiento = document.getElementById('vencimiento').value;
+      const notas = document.getElementById('notas').value.trim();
+
+      if (!nombre || !whatsapp || !servicio || !vencimiento) return;
+
+      const item = { nombre, usuario, whatsapp, servicio, vencimiento, notas };
+
+      if (idx >= 0 && clientes[idx]) {
+        clientes[idx] = item;
+      } else {
+        clientes.push(item);
+      }
+
+      guardarStorage();
+      cancelarEdicion();
+      render();
+    }
+
+    function editarCliente(idx) {
+      const c = clientes[idx];
+      if (!c) return;
+      document.getElementById('editIndex').value = idx;
+      document.getElementById('nombre').value = c.nombre;
+      document.getElementById('usuario').value = c.usuario || '';
+      document.getElementById('whatsapp').value = c.whatsapp;
+      asignarValorServicioFormulario(c.servicio);
+      document.getElementById('vencimiento').value = c.vencimiento;
+      document.getElementById('notas').value = c.notas || '';
+      document.getElementById('btnSubmit').textContent = 'Guardar cambios';
+      document.getElementById('btnCancelar').style.display = 'inline-block';
+      document.getElementById('nombre').focus();
+    }
+
+    function cancelarEdicion() {
+      document.getElementById('editIndex').value = '-1';
+      document.getElementById('clienteForm').reset();
+      asignarValorServicioFormulario('');
+      document.getElementById('btnSubmit').textContent = 'Agregar clientes';
+      document.getElementById('btnCancelar').style.display = 'none';
+    }
+
+    function eliminarCliente(idx) {
+      const c = clientes[idx];
+      if (!c) return;
+      if (!confirm(`¿Eliminar a "${c.nombre}"?`)) return;
+      clientes.splice(idx, 1);
+      guardarStorage();
+      render();
+    }
+
+    function renovarCliente(idx, dias = 30) {
+      const c = clientes[idx];
+      if (!c) return;
+      const base = c.vencimiento ? new Date(`${c.vencimiento}T12:00:00`) : new Date();
+      const hoy = new Date();
+      hoy.setHours(12, 0, 0, 0);
+      const inicio = base < hoy ? hoy : base;
+      inicio.setDate(inicio.getDate() + dias);
+      const y = inicio.getFullYear();
+      const m = String(inicio.getMonth() + 1).padStart(2, '0');
+      const d = String(inicio.getDate()).padStart(2, '0');
+      c.vencimiento = `${y}-${m}-${d}`;
+      guardarStorage();
+      render();
+    }
+
+    function abrirWhatsApp(idx) {
+      const c = clientes[idx];
+      if (!c) return;
+      const tel = String(c.whatsapp || '').replace(/\D/g, '');
+      if (!tel) return;
+
+      const fechaTexto = formatearFecha(c.vencimiento);
+      const servicioLimpio = c.servicio ? c.servicio.trim() : '';
+      const tipo = detectarTipoCombo(servicioLimpio);
+      const esCombo = tipo.includes('-') || tipo === 'triple' || servicioLimpio.includes('+');
+      const etiquetaTipo = esCombo ? 'combo' : 'servicio';
+      const detalleServicio = servicioLimpio ? ` *${servicioLimpio}*` : '';
+      const importe = obtenerImportePorServicio(servicioLimpio);
+      const aliasTexto = configImportes.alias || IMPORTES_BASE.alias;
+
+      const mensaje = [
+        '¡Hola! Buen día.',
+        `Te recordamos que el *${fechaTexto}* vence tu ${etiquetaTipo}${detalleServicio} de TV Digital.`,
+        '',
+        'Datos para el pago:',
+        `*Alias:* ${aliasTexto}`,
+        `*Importe:* ${importe}`,
+        '',
+        '*Nota:* Si no deseás continuar con el servicio, por favor desestimá este mensaje.',
+        '',
+        '¡Muchas gracias!'
+      ].join('\n');
+
+      const url = `https://wa.me/${tel}?text=${encodeURIComponent(mensaje)}`;
+      window.open(url, '_blank');
+    }
+
+    function exportarJSON() {
+      const paquete = {
+        clientes,
+        configImportes,
+        serviciosSugeridos
+      };
+      const blob = new Blob([JSON.stringify(paquete, null, 2)], { type: 'application/json' });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url;
+      a.download = `clientes-tv-digital-gaby-${new Date().toISOString().slice(0, 10)}.json`;
+      a.click();
+      URL.revokeObjectURL(url);
+    }
+
+    function importarJSON(event) {
+      const file = event.target.files && event.target.files[0];
+      if (!file) return;
+      const reader = new FileReader();
+      reader.onload = () => {
+        try {
+          const data = JSON.parse(reader.result);
+          const listaRaw = Array.isArray(data)
+            ? data
+            : (data && Array.isArray(data.clientes) ? data.clientes : null);
+
+          if (!listaRaw) throw new Error('Formato inválido');
+
+          clientes = listaRaw
+            .map(item => {
+              if (!item || typeof item !== 'object') return null;
+
+              const nombreFinal = String(item.nombre || item.name || '').trim();
+              const usuario = String(item.usuario ?? item.user ?? '').trim();
+              const whatsapp = String(item.whatsapp || item.wsp || item.telefono || item.tel || '').trim();
+              const servicio = String(item.servicio || item.service || item.combo || '').trim();
+              const vencimiento = String(item.vencimiento || item.date || item.fecha || '').trim();
+              const notas = String(item.notas ?? item.nota ?? item.observaciones ?? '').trim();
+
+              if (!nombreFinal || !whatsapp) return null;
+              return { nombre: nombreFinal, usuario, whatsapp, servicio, vencimiento, notas };
+            })
+            .filter(Boolean);
+
+          guardarStorage();
+
+          if (!Array.isArray(data) && data && data.configImportes && typeof data.configImportes === 'object') {
+            configImportes = {
+              ...IMPORTES_BASE,
+              ...data.configImportes,
+              personalizados: {
+                ...(IMPORTES_BASE.personalizados || {}),
+                ...((data.configImportes && data.configImportes.personalizados) || {})
+              }
+            };
+            guardarConfigStorage();
+          }
+
+          if (!Array.isArray(data) && data && Array.isArray(data.serviciosSugeridos)) {
+            serviciosSugeridos = [...new Set([...SERVICIOS_BASE, ...data.serviciosSugeridos])];
+            guardarServiciosSugeridos();
+            renderDatalistServicios();
+          }
+
+          render();
+        } catch {
+          alert('No se pudo importar el archivo JSON.');
+        } finally {
+          event.target.value = '';
+        }
+      };
+      reader.readAsText(file);
+    }
+
+    function escapeHTML(str) {
+      return String(str || '')
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;');
+    }
+
+    function renderStats() {
+      let activos = 0;
+      let porVencer = 0;
+      let vencidos = 0;
+
+      clientes.forEach(c => {
+        const st = obtenerEstado(c.vencimiento).key;
+        if (st === 'activo') activos++;
+        else if (st === 'por-vencer') porVencer++;
+        else if (st === 'vencido') vencidos++;
+      });
+
+      const estadoActual = document.getElementById('filtroEstado').value;
+
+      document.getElementById('stats').innerHTML = `
+        <button type="button" class="stat-card stat-total ${estadoActual === 'todos' ? 'active-filter' : ''}" onclick="filtrarDesdeTarjeta('todos')">
+          <div class="num">${clientes.length}</div>
+          <div class="lbl">Total clientes</div>
+        </button>
+        <button type="button" class="stat-card stat-activo ${estadoActual === 'activo' ? 'active-filter' : ''}" onclick="filtrarDesdeTarjeta('activo')">
+          <div class="num">${activos}</div>
+          <div class="lbl">Activos</div>
+        </button>
+        <button type="button" class="stat-card stat-por-vencer ${estadoActual === 'por-vencer' ? 'active-filter' : ''}" onclick="filtrarDesdeTarjeta('por-vencer')">
+          <div class="num">${porVencer}</div>
+          <div class="lbl">Por vencer</div>
+        </button>
+        <button type="button" class="stat-card stat-vencido ${estadoActual === 'vencido' ? 'active-filter' : ''}" onclick="filtrarDesdeTarjeta('vencido')">
+          <div class="num">${vencidos}</div>
+          <div class="lbl">Vencidos</div>
+        </button>
+      `;
+    }
+
+    function render() {
+      actualizarFechaActualUI();
+      renderStats();
+
+      const q = normalizarTexto(document.getElementById('buscar').value);
+      const estadoFiltro = document.getElementById('filtroEstado').value;
+      const comboFiltro = document.getElementById('filtroCombo').value;
+
+      const filtrados = clientes
+        .map((c, idx) => ({ c, idx, st: obtenerEstado(c.vencimiento), tipo: detectarTipoCombo(c.servicio) }))
+        .filter(({ c, st, tipo }) => {
+          if (estadoFiltro !== 'todos' && st.key !== estadoFiltro) return false;
+          if (comboFiltro !== 'todos' && tipo !== comboFiltro) return false;
+          if (q) {
+            const haystack = normalizarTexto(`${c.nombre} ${c.usuario || ''} ${c.whatsapp} ${c.servicio} ${formatearFecha(c.vencimiento)} ${c.notas || ''}`);
+            if (!haystack.includes(q)) return false;
+          }
+          return true;
+        })
+        .sort((a, b) => {
+          const prioDiff = prioridadEstadoOrden(a.st.key) - prioridadEstadoOrden(b.st.key);
+          if (prioDiff !== 0) return prioDiff;
+
+          const fechaDiff = fechaAValorOrden(a.c.vencimiento) - fechaAValorOrden(b.c.vencimiento);
+          if (fechaDiff !== 0) return fechaDiff;
+
+          return a.idx - b.idx;
+        });
+
+      const tbody = document.getElementById('tbodyClientes');
+      const cards = document.getElementById('cardsClientes');
+
+      if (!filtrados.length) {
+        tbody.innerHTML = `<tr><td colspan="8" style="text-align:center;color:var(--muted);padding:24px;">No hay clientes para mostrar.</td></tr>`;
+        cards.innerHTML = `<div class="empty">No hay clientes para mostrar.</div>`;
+        return;
+      }
+
+      tbody.innerHTML = filtrados.map(({ c, idx, st }) => `
+        <tr class="row-${st.key}">
+          <td>
+            <span class="cliente-cell">
+              <span class="status-dot ${st.dot}" title="${escapeHTML(st.label)}"></span>
+              <strong>${escapeHTML(c.nombre)}</strong>
+            </span>
+          </td>
+          <td class="usuario-col"><span class="usuario-tag" title="${escapeHTML(c.usuario || '')}">${c.usuario ? escapeHTML(c.usuario) : '-'}</span></td>
+          <td class="td-wa-pc">${escapeHTML(c.whatsapp)}</td>
+          <td>
+            ${renderServicioColoreado(c.servicio)}
+            <span class="price-tag">(${escapeHTML(obtenerImportePorServicio(c.servicio))})</span>
+          </td>
+          <td>${escapeHTML(formatearFecha(c.vencimiento))}</td>
+          <td><span class="nota-texto">${c.notas ? escapeHTML(c.notas) : '-'}</span></td>
+          <td>
+            <span class="badge ${st.cls}">
+              <span class="status-dot ${st.dot}"></span>
+              ${escapeHTML(st.label)}
+            </span>
+          </td>
+          <td>
+            <div class="actions">
+              <button class="btn-wa" type="button" onclick="abrirWhatsApp(${idx})">WhatsApp</button>
+              <button class="btn-ghost" type="button" onclick="renovarCliente(${idx}, 30)">+30d</button>
+              <button class="btn-ghost" type="button" onclick="editarCliente(${idx})">Editar</button>
+              <button class="btn-danger" type="button" onclick="eliminarCliente(${idx})">Borrar</button>
+            </div>
+          </td>
+        </tr>
+      `).join('');
+
+      cards.innerHTML = filtrados.map(({ c, idx, st }) => `
+        <article class="client-card card-${st.key}">
+          <div class="card-top">
+            <div>
+              <div class="client-name">
+                <span class="cliente-cell">
+                  <span class="status-dot ${st.dot}"></span>
+                  <span>${escapeHTML(c.nombre)}</span>
+                </span>
+              </div>
+            </div>
+            <span class="badge ${st.cls}">
+              <span class="status-dot ${st.dot}"></span>
+              ${escapeHTML(st.label)}
+            </span>
+          </div>
+          ${c.usuario ? `<div class="meta"><strong>Usuario:</strong> <span class="usuario-tag">${escapeHTML(c.usuario)}</span></div>` : ''}
+          <div class="meta">
+            <strong>Servicio:</strong>
+            ${renderServicioColoreado(c.servicio)}
+            <span class="price-tag">(${escapeHTML(obtenerImportePorServicio(c.servicio))})</span>
+          </div>
+          <div class="meta"><strong>Vencimiento:</strong> ${escapeHTML(formatearFecha(c.vencimiento))}</div>
+          ${c.notas ? `<div class="meta"><strong>Notas:</strong> <span class="nota-texto">${escapeHTML(c.notas)}</span></div>` : ''}
+          <div class="actions">
+            <button class="btn-wa" type="button" onclick="abrirWhatsApp(${idx})">WhatsApp</button>
+            <button class="btn-ghost" type="button" onclick="renovarCliente(${idx}, 30)">+30d</button>
+            <button class="btn-ghost" type="button" onclick="editarCliente(${idx})">Editar</button>
+            <button class="btn-danger" type="button" onclick="eliminarCliente(${idx})">Borrar</button>
+          </div>
+        </article>
+      `).join('');
+    }
+
+    renderDatalistServicios();
+    render();
+  </script>
 </body>
 </html>
