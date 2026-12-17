@@ -1,3 +1,420 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>TV Digital — Panel de Clientes</title>
+  <style>
+    :root {
+      --bg: #070d19;
+      --bg-grad: radial-gradient(circle at top, #10203d 0%, #070d19 65%);
+      --card: rgba(15, 23, 42, 0.88);
+      --text: #f8fafc;
+      --muted: #94a3b8;
+      --border: #233554;
+      --accent: #00d2ff;
+      --accent-2: #3b82f6;
+      --green: #10b981;
+      --amber: #f59e0b;
+      --red: #f43f5e;
+      --wa: #25d366;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      background: var(--bg);
+      background-image: var(--bg-grad);
+      min-height: 100vh;
+      color: var(--text);
+      line-height: 1.45;
+      padding: 16px;
+    }
+
+    .container {
+      max-width: 1240px;
+      margin: 0 auto;
+    }
+
+    header {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 14px;
+      margin-bottom: 14px;
+      padding: 18px 20px;
+      background:
+        linear-gradient(135deg, rgba(6, 13, 30, 0.56) 0%, rgba(7, 15, 36, 0.78) 100%),
+        url('imgdashb.jpg') center/cover no-repeat;
+      border: 1px solid rgba(56, 189, 248, 0.42);
+      border-radius: 14px;
+    }
+
+    .brand h1 {
+      font-size: 1.35rem;
+      font-weight: 800;
+      letter-spacing: 0.3px;
+    }
+
+    .brand p {
+      color: var(--muted);
+      font-size: 0.9rem;
+    }
+
+    .top-controls {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      align-items: center;
+    }
+
+    input, select, button {
+      font-family: inherit;
+      font-size: 0.9rem;
+    }
+
+    .search-input, .filter-select {
+      background: rgba(15, 23, 42, 0.9);
+      color: var(--text);
+      border: 1px solid var(--border);
+      border-radius: 9px;
+      padding: 8px 12px;
+      outline: none;
+    }
+
+    .search-input:focus, .filter-select:focus {
+      border-color: var(--accent);
+    }
+
+    .vencen-hoy-box {
+      background: var(--card);
+      border: 1px solid rgba(245, 158, 11, 0.45);
+      border-radius: 12px;
+      padding: 14px 16px;
+      margin-bottom: 14px;
+    }
+
+    .vencen-hoy-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 10px;
+      gap: 10px;
+    }
+
+    .vencen-hoy-title {
+      font-weight: 700;
+      color: var(--amber);
+      font-size: 1rem;
+    }
+
+    .vencen-hoy-total {
+      background: rgba(245, 158, 11, 0.16);
+      color: var(--amber);
+      border: 1px solid rgba(245, 158, 11, 0.35);
+      padding: 2px 10px;
+      border-radius: 999px;
+      font-size: 0.85rem;
+      font-weight: 700;
+    }
+
+    .desglose-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+      gap: 8px;
+    }
+
+    .desglose-item {
+      background: rgba(2, 6, 23, 0.65);
+      border: 1px solid var(--border);
+      border-radius: 9px;
+      padding: 8px 10px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 0.85rem;
+    }
+
+    .desglose-item strong {
+      color: var(--accent);
+      font-size: 0.95rem;
+    }
+
+    .form-panel {
+      display: none;
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 16px;
+      margin-bottom: 16px;
+    }
+
+    .form-panel.open {
+      display: block;
+    }
+
+    .form-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+      gap: 10px;
+      margin-top: 10px;
+    }
+
+    .form-grid label {
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+      font-size: 0.82rem;
+      color: var(--muted);
+    }
+
+    .form-grid input, .form-grid select {
+      background: #0b1324;
+      color: var(--text);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 8px 10px;
+    }
+
+    .form-actions {
+      display: flex;
+      gap: 8px;
+      margin-top: 12px;
+      flex-wrap: wrap;
+    }
+
+    .btn-primary {
+      background: var(--accent);
+      color: #04101f;
+      border: none;
+      border-radius: 8px;
+      padding: 8px 14px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    .btn-secondary {
+      background: transparent;
+      color: var(--text);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 8px 14px;
+      cursor: pointer;
+    }
+
+    .table-wrap {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      overflow-x: auto;
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      min-width: 720px;
+    }
+
+    th, td {
+      padding: 10px 12px;
+      text-align: left;
+      border-bottom: 1px solid rgba(35, 53, 84, 0.65);
+      font-size: 0.88rem;
+    }
+
+    th {
+      color: var(--muted);
+      font-size: 0.78rem;
+      text-transform: uppercase;
+      letter-spacing: 0.4px;
+      background: rgba(2, 6, 23, 0.5);
+    }
+
+    .badge {
+      display: inline-block;
+      padding: 3px 8px;
+      border-radius: 999px;
+      font-size: 0.76rem;
+      font-weight: 700;
+    }
+
+    .badge-hoy {
+      background: rgba(245, 158, 11, 0.18);
+      color: var(--amber);
+      border: 1px solid rgba(245, 158, 11, 0.4);
+    }
+
+    .badge-activo {
+      background: rgba(16, 185, 129, 0.18);
+      color: var(--green);
+      border: 1px solid rgba(16, 185, 129, 0.4);
+    }
+
+    .badge-vencido {
+      background: rgba(244, 63, 94, 0.18);
+      color: var(--red);
+      border: 1px solid rgba(244, 63, 94, 0.4);
+    }
+
+    .row-actions {
+      display: flex;
+      gap: 6px;
+      align-items: center;
+      flex-wrap: wrap;
+    }
+
+    .btn-wa {
+      background: var(--wa);
+      color: #062814;
+      border: none;
+      border-radius: 8px;
+      width: 34px;
+      height: 32px;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      text-decoration: none;
+    }
+
+    .btn-30d {
+      background: rgba(16, 185, 129, 0.16);
+      color: var(--green);
+      border: 1px solid rgba(16, 185, 129, 0.35);
+      border-radius: 8px;
+      padding: 6px 10px;
+      cursor: pointer;
+      font-weight: 600;
+    }
+
+    .btn-editar {
+      background: rgba(59, 130, 246, 0.16);
+      color: var(--accent-2);
+      border: 1px solid rgba(59, 130, 246, 0.35);
+      border-radius: 8px;
+      padding: 6px 10px;
+      cursor: pointer;
+      font-weight: 600;
+    }
+
+    .btn-borrar {
+      background: rgba(244, 63, 94, 0.16);
+      color: var(--red);
+      border: 1px solid rgba(244, 63, 94, 0.35);
+      border-radius: 8px;
+      padding: 6px 10px;
+      cursor: pointer;
+      font-weight: 600;
+    }
+
+    .fab-btn {
+      position: fixed;
+      right: 20px;
+      bottom: 20px;
+      z-index: 999;
+      width: 56px;
+      height: 56px;
+      border-radius: 50%;
+      border: none;
+      background: var(--accent);
+      color: #04101f;
+      font-size: 28px;
+      font-weight: 800;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      box-shadow: 0 8px 24px rgba(0, 0, 0, 0.45);
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <header>
+      <div class="brand">
+        <h1>TV Digital — GabyU2</h1>
+        <p>Gestión de suscripciones y vencimientos</p>
+      </div>
+      <div class="top-controls">
+        <input id="searchInput" class="search-input" type="text" placeholder="Buscar cliente o servicio..." />
+        <select id="estadoFilter" class="filter-select">
+          <option value="todos">Todos los estados</option>
+          <option value="hoy">Vencen hoy</option>
+          <option value="activo">Activos</option>
+          <option value="vencido">Vencidos</option>
+        </select>
+      </div>
+    </header>
+
+    <section class="vencen-hoy-box" aria-label="Vencen hoy">
+      <div class="vencen-hoy-header">
+        <span class="vencen-hoy-title">Vencen Hoy</span>
+        <span id="vencenHoyTotal" class="vencen-hoy-total">0</span>
+      </div>
+      <div id="desgloseHoy" class="desglose-grid"></div>
+    </section>
+
+    <section id="formPanel" class="form-panel">
+      <h2 id="formTitle">Nuevo cliente</h2>
+      <form id="clienteForm">
+        <input type="hidden" id="editIndex" />
+        <div class="form-grid">
+          <label>
+            Nombre del cliente
+            <input type="text" id="nombre" required placeholder="Ej: Juan Pérez" />
+          </label>
+          <label>
+            WhatsApp (con código país)
+            <input type="text" id="telefono" required placeholder="Ej: 549343..." />
+          </label>
+          <label>
+            Plataforma / Combo
+            <select id="servicio">
+              <option value="Aurix">Aurix</option>
+              <option value="Mia TV">Mia TV</option>
+              <option value="Estela TV">Estela TV</option>
+              <option value="Aurix + Mia TV">Aurix + Mia TV</option>
+              <option value="Aurix + Estela TV">Aurix + Estela TV</option>
+              <option value="Mia TV + Estela TV">Mia TV + Estela TV</option>
+              <option value="Aurix + Mia TV + Estela TV">Aurix + Mia TV + Estela TV</option>
+            </select>
+          </label>
+          <label>
+            Fecha de vencimiento
+            <input type="date" id="vencimiento" required />
+          </label>
+        </div>
+        <div class="form-actions">
+          <button type="submit" class="btn-primary">Guardar</button>
+          <button type="button" id="cancelFormBtn" class="btn-secondary">Cancelar</button>
+        </div>
+      </form>
+    </section>
+
+    <div class="table-wrap">
+      <table>
+        <thead>
+          <tr>
+            <th>Cliente</th>
+            <th>Servicio</th>
+            <th>Vencimiento</th>
+            <th>Estado</th>
+            <th>Acciones</th>
+          </tr>
+        </thead>
+        <tbody id="clientesBody"></tbody>
+      </table>
+    </div>
+  </div>
+
+  <button id="fabToggleBtn" class="fab-btn" type="button" title="Agregar cliente">+</button>
+
   <script>
     const STORAGE_KEY = 'gaby4_clientes_v1';
 
