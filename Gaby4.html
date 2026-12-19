@@ -696,8 +696,8 @@
       background: linear-gradient(135deg, #0e2942 0%, #091729 100%);
       border: 1.5px solid rgba(56, 189, 248, 0.55);
       border-radius: 13px;
-      padding: 16px;
-      margin-bottom: 16px;
+      padding: 11px 12px;
+      margin-bottom: 12px;
       box-shadow: 0 8px 22px rgba(0, 210, 255, 0.12);
     }
 
@@ -705,25 +705,28 @@
       display: inline-flex;
       align-items: center;
       gap: 6px;
-      font-size: 0.96rem;
+      font-size: 0.86rem;
       font-weight: 800;
       letter-spacing: 0.02em;
       color: #bae6fd;
       background: rgba(0, 210, 255, 0.12);
       border: 1px solid rgba(56, 189, 248, 0.45);
-      padding: 5px 13px;
+      padding: 4px 10px;
       border-radius: 8px;
-      margin-bottom: 11px;
+      margin-bottom: 8px;
     }
 
     .toolbar {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 10px;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 8px;
     }
 
     .search-input {
-      flex: 1 1 240px;
+      grid-column: 1 / -1;
+      min-height: 40px;
+      padding: 8px 11px;
+      font-size: 0.88rem;
       background: #06101e !important;
       border: 1.5px solid rgba(0, 210, 255, 0.6) !important;
       color: #ffffff !important;
@@ -737,6 +740,17 @@
     .search-input:focus {
       outline: 2px solid #00f2fe !important;
       border-color: #00f2fe !important;
+    }
+
+    .toolbar select {
+      min-width: 0;
+      width: 100%;
+      min-height: 38px;
+      padding: 7px 9px;
+      font-size: 0.82rem;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
     }
 
     .table-wrap {
@@ -1057,6 +1071,15 @@
         margin-bottom: 14px;
       }
 
+      body:not(.force-mobile) .toolbar {
+        grid-template-columns: minmax(240px, 1.8fr) minmax(170px, 1fr) minmax(210px, 1.2fr);
+        align-items: center;
+      }
+
+      body:not(.force-mobile) .search-input {
+        grid-column: auto;
+      }
+
       body:not(.force-mobile) th,
       body:not(.force-mobile) td {
         padding: 9px 8px;
@@ -1112,6 +1135,14 @@
 
     body.force-mobile .today-sub {
       display: inline;
+    }
+
+    body.force-mobile .toolbar {
+      grid-template-columns: 1fr 1fr;
+    }
+
+    body.force-mobile .search-input {
+      grid-column: 1 / -1;
     }
 
     body.force-mobile .actions {
@@ -1315,7 +1346,7 @@
           <option value="vencido">Vencidos</option>
         </select>
         <select id="filtroCombo" onchange="render()">
-          <option value="todos">Todos los servicios/combos</option>
+          <option value="todos">Todos los servicios</option>
           <option value="aurix">Aurix TV</option>
           <option value="mia">Mia TV</option>
           <option value="stella">Stella TV</option>
