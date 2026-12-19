@@ -294,6 +294,10 @@
     }
 
     .btn-add {
+      background: linear-gradient(135deg, #10b981 0%, #059669 100%);
+      color: #041f14;
+      border-color: transparent;
+      box-shadow: 0 4px 14px rgba(16, 185, 129, 0.28);
       padding: 11px 18px;
       font-size: 0.98rem;
       min-width: 175px;
@@ -690,7 +694,7 @@
 
     .search-section {
       background: linear-gradient(135deg, #0e2942 0%, #091729 100%);
-      border: 1.5px solid #00d2ff;
+      border: 1.5px solid rgba(56, 189, 248, 0.55);
       border-radius: 13px;
       padding: 16px;
       margin-bottom: 16px;
@@ -702,10 +706,11 @@
       align-items: center;
       gap: 6px;
       font-size: 0.96rem;
-      font-weight: 900;
+      font-weight: 800;
       letter-spacing: 0.02em;
-      color: #041326;
-      background: linear-gradient(135deg, #00d2ff 0%, #38bdf8 100%);
+      color: #bae6fd;
+      background: rgba(0, 210, 255, 0.12);
+      border: 1px solid rgba(56, 189, 248, 0.45);
       padding: 5px 13px;
       border-radius: 8px;
       margin-bottom: 11px;
@@ -1285,7 +1290,7 @@
           <input type="text" id="notas" class="note-input" placeholder="Ej. Paga por transferencia..." />
         </label>
         <div class="form-submit-wrap">
-          <button class="btn-primary btn-add" type="submit" id="btnSubmit">Agregar clientes</button>
+          <button class="btn-add" type="submit" id="btnSubmit">Agregar cliente</button>
           <button class="btn-ghost" type="button" id="btnCancelar" onclick="cancelarEdicion()" style="display:none">Cancelar</button>
           <button class="btn-ghost" type="button" onclick="toggleFormulario(false)">Cerrar</button>
         </div>
@@ -2028,7 +2033,7 @@
       document.getElementById('editIndex').value = '-1';
       document.getElementById('clienteForm').reset();
       asignarValorServicioFormulario('');
-      document.getElementById('btnSubmit').textContent = 'Agregar clientes';
+      document.getElementById('btnSubmit').textContent = 'Agregar cliente';
       document.getElementById('btnCancelar').style.display = 'none';
     }
 
